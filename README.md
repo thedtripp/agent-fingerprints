@@ -44,7 +44,7 @@ Supporting pieces in this repo:
 
 ## Coverage
 
-Initial release: OpenAI (GPTBot, ChatGPT-User, OAI-SearchBot) and Anthropic (ClaudeBot, Claude-User), the records whose identity can be verified against a published IP feed today. More operators are added as their records are verified. A record only enters the dataset with citable sources; agents nobody can source stay out until someone can.
+Current release: 11 records across 7 operators (OpenAI, Anthropic, Perplexity, Common Crawl, Apple, Mistral, DuckDuckGo), every one verifiable against a published IP feed today. More operators are added as their records are verified. A record only enters the dataset with citable sources; agents nobody can source stay out until someone can.
 
 ## Contributing
 
