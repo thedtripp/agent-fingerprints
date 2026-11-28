@@ -10,7 +10,5 @@
 
 - [ ] Build the capture harness (`docs/capture-harness-spec.md`): drive the
   client matrix through plzbot.me and import the captured fingerprints.
-- [ ] Flip this repo public and enable GitHub Pages on `docs/` once Daniel
-  approves the contents.
 - [ ] First real plzbot admin export: import observed JA4s (ChatGPT-User is
   already captured) and review the diff.
