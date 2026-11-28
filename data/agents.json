@@ -1,0 +1,323 @@
+[
+  {
+    "category": "training-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-27",
+    "id": "openai-gptbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://openai.com/gptbot.json",
+        "snapshot_file": "data/ip-snapshots/openai-gptbot-2026-11-27.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
+      },
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-27",
+          "pattern": "GPTBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot"
+          ],
+          "source": "https://developers.openai.com/api/docs/bots"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-27",
+    "name": "GPTBot",
+    "operator": {
+      "name": "OpenAI",
+      "url": "https://openai.com"
+    },
+    "purpose": "Collects web content for OpenAI model training.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.openai.com/api/docs/bots"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "training-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-27",
+    "id": "anthropic-claudebot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://claude.com/crawling/bots.json",
+        "snapshot_file": "data/ip-snapshots/anthropic-claudebot-2026-11-27.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed. The feed is shared by Anthropic's bots and does not say which of the three Anthropic bots a range belongs to."
+      },
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-27",
+          "pattern": "ClaudeBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)"
+          ],
+          "source": "https://claude.com/crawling/bots.json"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-27",
+    "name": "ClaudeBot",
+    "operator": {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com"
+    },
+    "purpose": "Collects web content for Anthropic model training.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://claude.com/crawling/bots.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-27",
+    "id": "openai-chatgpt-user",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://openai.com/chatgpt-user.json",
+        "snapshot_file": "data/ip-snapshots/openai-chatgpt-user-2026-11-27.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
+      },
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-27",
+          "pattern": "ChatGPT-User/\\d+\\.\\d+",
+          "samples": [],
+          "source": "https://developers.openai.com/api/docs/bots"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-27",
+    "name": "ChatGPT-User",
+    "operator": {
+      "name": "OpenAI",
+      "url": "https://openai.com"
+    },
+    "purpose": "Fetches pages in response to user requests in ChatGPT.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://developers.openai.com/api/docs/bots"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-27",
+    "id": "openai-oai-searchbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://openai.com/searchbot.json",
+        "snapshot_file": "data/ip-snapshots/openai-oai-searchbot-2026-11-27.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
+      },
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-27",
+          "pattern": "OAI-SearchBot/\\d+\\.\\d+",
+          "samples": [],
+          "source": "https://developers.openai.com/api/docs/bots"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-27",
+    "name": "OAI-SearchBot",
+    "operator": {
+      "name": "OpenAI",
+      "url": "https://openai.com"
+    },
+    "purpose": "Crawls web content for OpenAI's search features.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://developers.openai.com/api/docs/bots"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-27",
+    "id": "anthropic-claude-user",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://claude.com/crawling/bots.json",
+        "snapshot_file": "data/ip-snapshots/anthropic-claude-user-2026-11-27.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed. The feed is shared by Anthropic's bots and does not say which of the three Anthropic bots a range belongs to."
+      },
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-27",
+          "pattern": "Claude-User/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)"
+          ],
+          "source": "https://claude.com/crawling/bots.json"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-27",
+    "name": "Claude-User",
+    "operator": {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com"
+    },
+    "purpose": "Fetches pages in response to user requests in Claude.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://claude.com/crawling/bots.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  }
+]
