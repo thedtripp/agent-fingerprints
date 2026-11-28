@@ -18,6 +18,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "agents.json"
 OUT = ROOT / "docs" / "preview.html"
+OUT_INDEX = ROOT / "docs" / "index.html"
 
 TIER_ORDER = ["vendor-verified", "documented", "observed", "unverified", "disputed"]
 
@@ -592,7 +593,8 @@ Agent Fingerprints is an open dataset, released under the MIT License.</footer>
 </body></html>"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
-    print(f"wrote {OUT} ({OUT.stat().st_size} bytes, {len(records)} records)")
+    OUT_INDEX.write_text(page, encoding="utf-8")
+    print(f"wrote {OUT} and {OUT_INDEX} ({OUT.stat().st_size} bytes, {len(records)} records)")
 
 
 if __name__ == "__main__":
