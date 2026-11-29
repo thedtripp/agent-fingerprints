@@ -2,12 +2,17 @@
 """Generate docs/agentdex.html: the dataset's coverage dashboard, as a collection page.
 
 Crawlers cannot be summoned, only encountered. So each agent in the census
-(data/census.json) is in one of three states:
+(data/census.json) carries the highest of three nested tiers it has reached:
 
-  known   in the census; the dataset has no record, and it has not been seen
+  known   in the census (every agent in the census is known)
   seen    spotted in plzbot captures (data/sightings.json), or the dataset has
           a record for it that is not complete yet
   caught  the dataset holds a complete record (see is_complete below)
+
+The tiers nest: a caught agent has also been seen, and a seen or caught agent
+is also known. The page counters follow the nesting: known counts every
+agent in the census, seen counts seen and caught agents, and caught counts
+only complete records. Each card still shows the single highest tier.
 
 A record is complete when it has a source, a tier that is not unverified or
 disputed, at least one user-agent sample, and at least one way to verify a
@@ -205,12 +210,13 @@ def render(rows, total_records, outside):
 <nav class="top"><a href="index.html">&larr; Dataset</a></nav>
 <header class="page">
 <h1>Agentdex</h1>
-<p class="tagline">Crawlers can't be summoned, only encountered. Every agent we know about is <strong>known</strong>,
-<strong>seen</strong>, or <strong>caught</strong>. Caught means the dataset holds a complete, sourced record for it.</p>
+<p class="tagline">Crawlers can't be summoned, only encountered. Every agent in the census is <strong>known</strong>.
+<strong>Seen</strong> means it has shown up in captures or has a partial record, and <strong>caught</strong> means the
+dataset holds a complete, sourced record for it. Caught counts as seen, and both count as known.</p>
 <div class="hero"><div class="big">{counts["caught"]} <small>of {total} caught</small></div>
 <div class="bar" style="margin-top:8px"><span style="width:{pct:.1f}%"></span></div>
 <p class="muted" style="margin:8px 0 0"><span class="pill st-caught">Caught {counts["caught"]}</span>
-<span class="pill st-seen">Seen {counts["seen"]}</span> <span class="pill st-known">Known {counts["known"]}</span></p></div>
+<span class="pill st-seen">Seen {counts["seen"] + counts["caught"]}</span> <span class="pill st-known">Known {total}</span></p></div>
 </header>
 
 <section class="block"><h3>Completion by kind of agent</h3>{fn_rows}</section>
@@ -244,7 +250,7 @@ def main():
     outside = sum(1 for rec in records if rec["id"] not in matched_ids)
     OUT.write_text(render(rows, len(records), outside), encoding="utf-8")
     _, counts, _ = summarize(rows)
-    print(f"wrote {OUT}: {counts['caught']} caught, {counts['seen']} seen, {counts['known']} known of {len(rows)}")
+    print(f"wrote {OUT}: {counts['caught']} caught, {counts['seen'] + counts['caught']} seen, {len(rows)} known of {len(rows)}")
     return 0
 
 
