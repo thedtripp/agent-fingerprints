@@ -1,0 +1,6 @@
+# capture-harness output (summaries only, but a local working dir, not dataset)
+harness-out/
+# importer review queue is local until a human triages it
+docs/import-candidates.json
+__pycache__/
+*.pyc

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate a static HTML preview of the Agent Fingerprints dataset.
 
-Reads data/agents.json and writes docs/preview.html: a header with dataset
+Reads data/agents.json and writes docs/index.html: a header with dataset
 stats, a searchable index (one row per agent, with verification tier badges
 and signal-coverage dots), and a drill-down detail view per agent with
 declared identity, observed identity, verification, sources, and raw JSON.
@@ -9,7 +9,7 @@ declared identity, observed identity, verification, sources, and raw JSON.
 The output is a single self-contained file: all CSS and JS are inline, there
 are no external assets, and it works from file:// and on GitHub Pages.
 View switching is done in JavaScript and deep-links via the URL hash
-(e.g. preview.html#openai-gptbot).
+(e.g. index.html#openai-gptbot).
 """
 import html
 import json
@@ -17,8 +17,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "agents.json"
-OUT = ROOT / "docs" / "preview.html"
-OUT_INDEX = ROOT / "docs" / "index.html"
+OUT = ROOT / "docs" / "index.html"
 
 TIER_ORDER = ["vendor-verified", "documented", "observed", "unverified", "disputed"]
 
@@ -339,6 +338,21 @@ def render_observed(ident):
             val = tls.get(key)
             rows.append(field(label, f"<code>{esc(val)}</code>" if val else '<span class="muted">Not recorded</span>'))
         parts.append(f'<dl class="fields">{"".join(rows)}</dl>')
+        observations = tls.get("observations") or []
+        if observations:
+            parts.append("<h4>Measured per client version</h4>")
+            for o in observations:
+                alt = o.get("alternate_ja4") or []
+                bits = [f"<strong>{esc(o.get('client_version'))}</strong>"]
+                if o.get("runtime"):
+                    bits.append(esc(o["runtime"]))
+                bits.append(f"HTTP {esc(o.get('http_version') or '?')}")
+                bits.append(f"captured {esc(o.get('captured_on'))}")
+                line = f'<div class="ua"><div>{" &middot; ".join(bits)}</div>'
+                line += f'<div class="sample">JA4 {esc(o.get("ja4"))}</div>'
+                if alt:
+                    line += f'<div class="src">Also seen in the same run: {esc(", ".join(alt))}</div>'
+                parts.append(line + "</div>")
     else:
         parts.append(
             '<p class="note">Not captured yet. No TLS fingerprint has been measured '
@@ -561,6 +575,7 @@ def main():
 <h1>Agent Fingerprints</h1>
 <p class="tagline">An open dataset of fingerprints for AI agent traffic, one record per agent,
 joining every public signal that identifies it: user agents, IP ranges, TLS, Web Bot Auth, and MCP identity.</p>
+<p class="tagline" style="margin-top:-8px"><a href="agentdex.html">Agentdex: how much of the agent landscape is covered &rarr;</a></p>
 <div class="stats">
 <span><strong>{len(records)}</strong> records</span>
 <span class="sep"><strong>{len(operators)}</strong> operators</span>
@@ -593,8 +608,7 @@ Agent Fingerprints is an open dataset, released under the MIT License.</footer>
 </body></html>"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
-    OUT_INDEX.write_text(page, encoding="utf-8")
-    print(f"wrote {OUT} and {OUT_INDEX} ({OUT.stat().st_size} bytes, {len(records)} records)")
+    print(f"wrote {OUT} ({OUT.stat().st_size} bytes, {len(records)} records)")
 
 
 if __name__ == "__main__":

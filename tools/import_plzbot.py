@@ -19,6 +19,15 @@ Source shapes (from thedtripp/plzbot.me, src/server/admin.ts):
 An export file may be a bare array, a list-endpoint object, or such an
 object/array with detail docs appended (under "details" or in the array).
 
+MCP handshakes: an export item whose doc carries a `derived.mcp_client`
+attribute (written by plzbot's /mcp endpoint when a client sends `initialize`)
+holds the client's self-declared name, version, protocol version and
+capabilities. Those go into the matching record's identity.mcp, together with
+a capability fingerprint (sorted capability names plus their true flags, e.g.
+"elicitation;roots{listChanged};sampling"). They are claims by the client, so
+they are recorded as observed, never as vendor-declared. List-endpoint rows
+carry no doc, so MCP data needs the detail documents.
+
 Merging is OBSERVED data only: declared user_agents entries are never
 modified. A matched fingerprint contributes its JA4 / HTTP/2 fingerprint
 to identity.tls, and its user-agent string as a NEW user_agents entry
@@ -27,6 +36,12 @@ IP addresses and hostnames from the export are never written anywhere.
 
 Usage:
   python3 tools/import_plzbot.py EXPORT.json [--dry-run] [--repo PATH]
+                                 [--create-mcp-clients]
+
+  --create-mcp-clients  also create a new `mcp-client` record (tier observed)
+                        for each MCP client name no record knows yet. Without
+                        it, unknown MCP clients only land in
+                        docs/import-candidates.json for review.
 
 Exit code 0 on success (including "nothing to change"), 1 on failure.
 If the merged dataset would fail tools/validate.py, nothing is written.
@@ -34,15 +49,20 @@ If the merged dataset would fail tools/validate.py, nothing is written.
 
 import argparse
 import copy
+import datetime
 import json
 import re
-import subprocess
+import shutil
 import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import validate  # noqa: E402
+
 PLZBOT_SOURCE = "plzbot.me admin export"
-DEFAULT_DATE = "2026-11-28"  # fallback capture date if a record has none
+MCP_SOURCE = "plzbot.me admin export (MCP handshake)"
+DEFAULT_DATE = datetime.date.today().isoformat()  # fallback capture date if a record has none
 
 
 # --------------------------------------------------------------------------
@@ -141,14 +161,44 @@ def extract(item):
 
     http2 = _http2_fingerprint(doc) if doc else None
 
+    mcp = None
+    for attr in doc.get("derived") or []:
+        if isinstance(attr, dict) and attr.get("id") == "derived.mcp_client":
+            value = attr.get("value")
+            if isinstance(value, dict) and isinstance(value.get("name"), str) and value["name"]:
+                mcp = value
+
     stamp = item.get("seen_at")
     if not (isinstance(stamp, str) and stamp):
         stamp = (doc.get("request") or {}).get("receivedAt") or doc.get("generatedAt")
     date = stamp[:10] if isinstance(stamp, str) and len(stamp) >= 10 else DEFAULT_DATE
 
-    if not (ua or agent or ja4):
+    if not (ua or agent or ja4 or mcp):
         return None
-    return {"ua": ua, "agent": agent, "ja4": ja4, "http2": http2, "date": date}
+    visit_id = item.get("id") if isinstance(item.get("id"), str) else None
+    return {"ua": ua, "agent": agent, "ja4": ja4, "http2": http2, "date": date, "mcp": mcp,
+            "visit_id": visit_id}
+
+
+def capability_fingerprint(caps):
+    """Canonical string for an MCP capabilities object, or None when empty.
+
+    Sorted top-level capability names; each followed by its sorted true flags
+    in braces. {"roots": {"listChanged": true}, "sampling": {}} becomes
+    "roots{listChanged};sampling".
+    """
+    if not isinstance(caps, dict) or not caps:
+        return None
+    parts = []
+    for name in sorted(caps):
+        value = caps[name]
+        flags = sorted(k for k, v in value.items() if v is True) if isinstance(value, dict) else []
+        parts.append(name + ("{" + ",".join(flags) + "}" if flags else ""))
+    return ";".join(parts)
+
+
+def slug(text):
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", (text or "").lower())).strip("-")
 
 
 # --------------------------------------------------------------------------
@@ -165,6 +215,15 @@ def match_by_name(agent_name, records):
     target = _norm(agent_name)
     for record in records:
         if target in (_norm(record.get("name")), _norm(record.get("id", "").split("-")[-1])):
+            return record
+    return None
+
+
+def match_by_mcp_name(name, records):
+    target = (name or "").strip().lower()
+    for record in records:
+        mcp = (record.get("identity") or {}).get("mcp")
+        if isinstance(mcp, dict) and target in [n.lower() for n in mcp.get("client_info_names") or []]:
             return record
     return None
 
@@ -191,18 +250,87 @@ def match_by_pattern(ua, records):
 # Merge
 # --------------------------------------------------------------------------
 
-def merge(records, extracted):
+HARNESS_CATEGORIES = ("automation-stack", "framework-identity")
+
+
+def new_mcp_record(mcp, fp, records):
+    """A minimal observed record for an MCP client no record knows yet."""
+    base = f"mcp-{slug(mcp['name'])}" or "mcp-client"
+    taken = {r["id"] for r in records}
+    rid, n = base, 2
+    while rid in taken:
+        rid, n = f"{base}-{n}", n + 1
+    return {
+        "category": "mcp-client",
+        "declared_vs_observed": {"discrepancies": []},
+        "first_seen": fp["date"],
+        "id": rid,
+        "identity": {
+            "headers": None, "ip_ranges": None, "rdns": None,
+            "mcp": {"capability_fingerprint": None, "client_info_names": [],
+                    "client_info_versions_observed": [], "transports": []},
+            "tls": {"ja4": None, "ja4h": None, "http2_fingerprint": None,
+                    "capture_status": "not-captured"},
+            "user_agents": [],
+            "web_bot_auth": None,
+        },
+        "last_verified": fp["date"],
+        "name": mcp.get("title") or mcp["name"],
+        "operator": {"name": "Unknown", "url": None},
+        "purpose": (f"MCP client that names itself {mcp['name']!r} in the initialize handshake. "
+                    "The operator has not been researched yet; the name is the client's own claim."),
+        "sources": [MCP_SOURCE],
+        "status": "active",
+        "verification": {"methods": ["mcp-handshake"], "tier": "observed",
+                         "spoofing_notes": "clientInfo.name is chosen by the client and can be copied; compare the capability fingerprint and TLS fingerprint too."},
+    }
+
+
+def merge_mcp(record, mcp, stats):
+    """Fold a handshake into record.identity.mcp. Observed claims only."""
+    identity = record.setdefault("identity", {})
+    block = identity.get("mcp")
+    if not isinstance(block, dict):
+        block = {"capability_fingerprint": None, "client_info_names": [],
+                 "client_info_versions_observed": [], "transports": []}
+        identity["mcp"] = block
+    before = copy.deepcopy(block)
+    if mcp["name"] not in block.setdefault("client_info_names", []):
+        block["client_info_names"].append(mcp["name"])
+    version = mcp.get("version")
+    if version and version not in block.setdefault("client_info_versions_observed", []):
+        block["client_info_versions_observed"].append(version)
+    cap = capability_fingerprint(mcp.get("capabilities"))
+    if cap:
+        block["capability_fingerprint"] = cap
+    if "streamable-http" not in block.setdefault("transports", []):
+        block["transports"].append("streamable-http")
+    if block != before:
+        stats["mcp_merged"] += 1
+    sources = record.setdefault("sources", [])
+    if MCP_SOURCE not in sources:
+        sources.append(MCP_SOURCE)
+
+
+def merge(records, extracted, create_mcp=False):
     """Merge extracted fingerprints into records (mutated in place).
 
-    Returns (stats, candidates). Never touches declared entries.
+    Returns (stats, candidates). Never touches declared entries. Records in
+    HARNESS_CATEGORIES are owned by tools/capture_harness.py and are never
+    changed here: arbitrary visitor traffic that happens to look like curl or
+    Node says nothing about the versioned captures those records hold.
     """
     stats = {"read": len(extracted), "matched": 0, "tls_merged": 0,
-             "ua_entries_added": 0, "unmatched": 0}
+             "ua_entries_added": 0, "unmatched": 0, "harness_owned": 0,
+             "mcp_merged": 0, "mcp_created": 0}
     candidates = []
     seen_candidates = set()
 
     for fp in extracted:
-        record = match_by_name(fp["agent"], records)
+        mcp = fp.get("mcp")
+        record = match_by_mcp_name(mcp["name"], records) if mcp else None
+        if record is None:
+            record = match_by_name(fp["agent"], records)
         declared_entry = None
         if fp["ua"]:
             pat_record, pat_entry = match_by_pattern(fp["ua"], records)
@@ -211,20 +339,38 @@ def merge(records, extracted):
             elif pat_record is record:
                 declared_entry = pat_entry
 
+        if record is not None and record.get("category") in HARNESS_CATEGORIES:
+            stats["harness_owned"] += 1
+            continue
+
+        if record is None and mcp and create_mcp:
+            record = new_mcp_record(mcp, fp, records)
+            records.append(record)
+            stats["mcp_created"] += 1
+
         if record is None:
             stats["unmatched"] += 1
-            key = (fp["ja4"], fp["ua"])
+            key = (fp["ja4"], fp["ua"], (mcp or {}).get("name"))
             if key not in seen_candidates:
                 seen_candidates.add(key)
-                candidates.append({
+                cand = {
                     "ja4": fp["ja4"],
                     "user_agent": fp["ua"],
                     "reason": "no plzbot agent-name or user-agent pattern match",
-                })
+                }
+                if mcp:
+                    cand["mcp_client"] = {
+                        "name": mcp["name"], "version": mcp.get("version"),
+                        "capability_fingerprint": capability_fingerprint(mcp.get("capabilities")),
+                    }
+                    cand["reason"] = "MCP client not in the dataset (use --create-mcp-clients)"
+                candidates.append(cand)
             continue
 
         stats["matched"] += 1
         identity = record.setdefault("identity", {})
+        if mcp:
+            merge_mcp(record, mcp, stats)
 
         # --- TLS layer (observed) ---
         tls = identity.get("tls")
@@ -265,26 +411,62 @@ def merge(records, extracted):
 
 
 # --------------------------------------------------------------------------
+# Sightings (feeds the Agentdex "seen" state)
+# --------------------------------------------------------------------------
+
+MAX_VISIT_IDS = 5000
+
+
+def census_token_in(ua, tokens):
+    """The longest census token that occurs in a user-agent string, or None."""
+    if not ua:
+        return None
+    low = ua.lower()
+    best = None
+    for token in tokens:
+        if len(token) >= 4 and token.lower() in low and (best is None or len(token) > len(best)):
+            best = token
+    return best
+
+
+def record_sightings(sightings, tokens, extracted):
+    """Tally census tokens seen in exported user agents. Returns the number of new sightings.
+
+    Stores only counts, dates and visit UUIDs (so re-importing an overlapping
+    export does not double count). Never stores an IP address or hostname.
+    """
+    entries = sightings.setdefault("entries", {})
+    new = 0
+    for fp in extracted:
+        token = census_token_in(fp["ua"], tokens)
+        if not token:
+            continue
+        e = entries.setdefault(token, {"count": 0, "first_seen": fp["date"], "last_seen": fp["date"], "visit_ids": []})
+        if fp["visit_id"] and fp["visit_id"] in e["visit_ids"]:
+            continue
+        e["count"] += 1
+        e["first_seen"] = min(e["first_seen"], fp["date"])
+        e["last_seen"] = max(e["last_seen"], fp["date"])
+        if fp["visit_id"]:
+            e["visit_ids"] = (e["visit_ids"] + [fp["visit_id"]])[-MAX_VISIT_IDS:]
+        new += 1
+    return new
+
+
+# --------------------------------------------------------------------------
 # Validation gate
 # --------------------------------------------------------------------------
 
 def validates(repo_root, records):
-    """Run the repo's own validate.py against a temp copy of the layout."""
+    """Run the repo's validator on a temp copy of schema/ and data/ holding the merged records."""
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        (tmp / "schema").mkdir()
-        (tmp / "data").mkdir()
-        (tmp / "tools").mkdir()
-        (tmp / "schema" / "agent.schema.json").write_text(
-            (repo_root / "schema" / "agent.schema.json").read_text())
-        (tmp / "tools" / "validate.py").write_text(
-            (repo_root / "tools" / "validate.py").read_text())
+        shutil.copytree(repo_root / "schema", tmp / "schema")
+        shutil.copytree(repo_root / "data", tmp / "data")  # snapshots must resolve
         (tmp / "data" / "agents.json").write_text(
             json.dumps(records, indent=2, sort_keys=True) + "\n")
-        proc = subprocess.run(
-            [sys.executable, str(tmp / "tools" / "validate.py")],
-            capture_output=True, text=True)
-        return proc.returncode == 0, proc.stdout + proc.stderr
+        failures, _, _ = validate.check(tmp)
+        return not failures, "\n".join(f"  - {f}" for f in failures)
 
 
 # --------------------------------------------------------------------------
@@ -296,6 +478,8 @@ def main() -> int:
                         help="report what would change; write nothing")
     parser.add_argument("--repo", default=str(Path(__file__).resolve().parent.parent),
                         help="dataset repo root (default: this repo)")
+    parser.add_argument("--create-mcp-clients", action="store_true",
+                        help="create an mcp-client record for each unknown MCP client name")
     args = parser.parse_args()
 
     repo = Path(args.repo)
@@ -307,13 +491,25 @@ def main() -> int:
 
     records = json.loads(data_path.read_text())
     merged = copy.deepcopy(records)
-    stats, candidates = merge(merged, extracted)
+    stats, candidates = merge(merged, extracted, create_mcp=args.create_mcp_clients)
+
+    census_path = repo / "data" / "census.json"
+    sightings_path = repo / "data" / "sightings.json"
+    tokens = ([e["token"] for e in json.loads(census_path.read_text())["entries"]]
+              if census_path.exists() else [])
+    sightings = json.loads(sightings_path.read_text()) if sightings_path.exists() else {}
+    sightings_before = copy.deepcopy(sightings)
+    new_sightings = record_sightings(sightings, tokens, extracted)
 
     changed = merged != records
+    print(f"census sightings added: {new_sightings}")
     print(f"fingerprints read: {stats['read']}")
-    print(f"matched: {stats['matched']}  unmatched: {stats['unmatched']}")
+    print(f"matched: {stats['matched']}  unmatched: {stats['unmatched']}  "
+          f"left to the harness: {stats['harness_owned']}")
     print(f"tls merges: {stats['tls_merged']}  observed UA entries added: "
           f"{stats['ua_entries_added']}")
+    print(f"mcp handshakes merged: {stats['mcp_merged']}  mcp clients created: "
+          f"{stats['mcp_created']}")
     print(f"dataset changed: {changed}")
 
     if args.dry_run:
@@ -329,6 +525,10 @@ def main() -> int:
         data_path.write_text(json.dumps(merged, indent=2, sort_keys=True) + "\n")
         print("agents.json updated and validated")
 
+    if sightings != sightings_before:
+        sightings_path.write_text(json.dumps(sightings, indent=2, sort_keys=True) + "\n")
+        print("sightings.json updated")
+
     if candidates:
         existing = []
         if candidates_path.exists():
@@ -336,9 +536,10 @@ def main() -> int:
                 existing = json.loads(candidates_path.read_text())
             except json.JSONDecodeError:
                 existing = []
-        seen = {(c.get("ja4"), c.get("user_agent")) for c in existing}
-        fresh = [c for c in candidates
-                 if (c["ja4"], c["user_agent"]) not in seen]
+        def ckey(c):
+            return (c.get("ja4"), c.get("user_agent"), (c.get("mcp_client") or {}).get("name"))
+        seen = {ckey(c) for c in existing}
+        fresh = [c for c in candidates if ckey(c) not in seen]
         if fresh:
             candidates_path.write_text(
                 json.dumps(existing + fresh, indent=2, sort_keys=True) + "\n")

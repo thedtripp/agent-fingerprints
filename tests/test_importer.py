@@ -1,0 +1,156 @@
+import copy
+import json
+import unittest
+
+from helpers import TempRepo, load_records
+import import_plzbot as imp
+
+
+def item(**kw):
+    base = {"id": "11111111-1111-1111-1111-111111111111", "seen_at": "2026-11-20T10:00:00Z",
+            "kind": "api_get", "ip": "203.0.113.77", "hostname": "crawl-77.example.net", "host": "plzbot.me",
+            "ja4": None, "ua": None, "agent": None}
+    base.update(kw)
+    return base
+
+
+GPTBOT_UA = "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.9; +https://openai.com/gptbot"  # not the declared sample
+
+
+def run(records, items, **kw):
+    extracted = [e for e in (imp.extract(i) for i in items) if e]
+    stats, cands = imp.merge(records, extracted, **kw)
+    return stats, cands, extracted
+
+
+class Matching(unittest.TestCase):
+    def test_ua_match_merges_tls_and_adds_observed_entry(self):
+        records = load_records()
+        stats, _, _ = run(records, [item(ua=GPTBOT_UA, ja4="t13d1516h2_aaaaaaaaaaaa_bbbbbbbbbbbb")])
+        gpt = next(r for r in records if r["id"] == "openai-gptbot")
+        self.assertEqual(gpt["identity"]["tls"]["ja4"], "t13d1516h2_aaaaaaaaaaaa_bbbbbbbbbbbb")
+        self.assertEqual(gpt["identity"]["tls"]["capture_status"], "captured")
+        self.assertEqual(stats["ua_entries_added"], 1)
+        self.assertEqual(len(gpt["identity"]["user_agents"]), 2)  # declared entry kept, observed added
+
+    def test_declared_entries_are_never_modified(self):
+        before = next(r for r in load_records() if r["id"] == "openai-gptbot")["identity"]["user_agents"][0]
+        records = load_records()
+        run(records, [item(ua=GPTBOT_UA, ja4="t13d1516h2_aaaaaaaaaaaa_bbbbbbbbbbbb")])
+        after = next(r for r in records if r["id"] == "openai-gptbot")["identity"]["user_agents"][0]
+        self.assertEqual(before, after)
+
+    def test_unmatched_goes_to_candidates_once(self):
+        records = load_records()
+        items = [item(ua="SomethingNew/1.0", ja4="t13d1111h2_x_y")] * 2
+        stats, cands, _ = run(records, items)
+        self.assertEqual(stats["unmatched"], 2)
+        self.assertEqual(len(cands), 1)
+
+    def test_harness_records_are_never_overwritten_by_visitor_traffic(self):
+        records = load_records()
+        curl = next(r for r in records if r["id"] == "stack-curl")
+        before = copy.deepcopy(curl)
+        stats, cands, _ = run(records, [item(ua="curl/7.0.0", ja4="t13d9999h2_other_other")])
+        self.assertEqual(curl, before)
+        self.assertEqual(stats["harness_owned"], 1)
+        self.assertEqual(cands, [])
+
+
+class Privacy(unittest.TestCase):
+    def test_ip_and_hostname_never_reach_the_dataset(self):
+        records = load_records()
+        run(records, [item(ua=GPTBOT_UA, ja4="t13d1516h2_aaaaaaaaaaaa_bbbbbbbbbbbb")])
+        blob = json.dumps(records)
+        self.assertNotIn("203.0.113.77", blob)
+        self.assertNotIn("crawl-77.example.net", blob)
+
+    def test_detail_doc_ip_fields_are_not_read(self):
+        doc = {"request": {"receivedAt": "2026-11-20T10:00:00Z"},
+               "server": {"network": [{"id": "network.client_ip", "raw": "198.51.100.9"}],
+                          "http": [{"id": "http.headers.user_agent", "raw": GPTBOT_UA}]},
+               "derived": [{"id": "derived.ja4", "value": "t13d1516h2_aaaaaaaaaaaa_bbbbbbbbbbbb"}]}
+        e = imp.extract({"doc": doc, "ip": "198.51.100.9", "hostname": "h.example"})
+        self.assertNotIn("198.51.100.9", json.dumps(e))
+        self.assertNotIn("h.example", json.dumps(e))
+
+
+class Mcp(unittest.TestCase):
+    CAPS = {"roots": {"listChanged": True}, "sampling": {}, "elicitation": {}}
+
+    def doc_item(self, name="shiny-client", version="1.2.3", caps=None):
+        return {"id": "22222222-2222-2222-2222-222222222222", "seen_at": "2026-11-21T09:00:00Z", "kind": "mcp",
+                "doc": {"derived": [
+                    {"id": "derived.ja4", "value": "t13d1516h2_cccccccccccc_dddddddddddd"},
+                    {"id": "derived.mcp_client", "value": {"name": name, "version": version, "title": None,
+                                                           "protocolVersion": "2025-06-18",
+                                                           "capabilities": caps if caps is not None else self.CAPS}}]}}
+
+    def test_capability_fingerprint_is_canonical(self):
+        self.assertEqual(imp.capability_fingerprint(self.CAPS), "elicitation;roots{listChanged};sampling")
+        self.assertEqual(imp.capability_fingerprint({"sampling": {}, "roots": {"listChanged": True}}),
+                         imp.capability_fingerprint({"roots": {"listChanged": True}, "sampling": {}}))
+        self.assertIsNone(imp.capability_fingerprint({}))
+
+    def test_unknown_client_is_a_candidate_not_a_record(self):
+        records = load_records()
+        n = len(records)
+        stats, cands, _ = run(records, [self.doc_item()])
+        self.assertEqual(len(records), n)
+        self.assertEqual(cands[0]["mcp_client"]["name"], "shiny-client")
+
+    def test_create_flag_makes_an_observed_mcp_client_record(self):
+        records = load_records()
+        stats, _, _ = run(records, [self.doc_item()], create_mcp=True)
+        rec = next(r for r in records if r["id"] == "mcp-shiny-client")
+        self.assertEqual(rec["category"], "mcp-client")
+        self.assertEqual(rec["verification"]["tier"], "observed")
+        self.assertEqual(rec["identity"]["mcp"]["client_info_names"], ["shiny-client"])
+        self.assertEqual(rec["identity"]["mcp"]["client_info_versions_observed"], ["1.2.3"])
+        self.assertEqual(rec["identity"]["mcp"]["capability_fingerprint"], "elicitation;roots{listChanged};sampling")
+        self.assertEqual(rec["identity"]["tls"]["ja4"], "t13d1516h2_cccccccccccc_dddddddddddd")
+        self.assertEqual(stats["mcp_created"], 1)
+
+    def test_known_client_gains_versions_without_duplicates(self):
+        records = load_records()
+        run(records, [self.doc_item(version="1.2.3")], create_mcp=True)
+        run(records, [self.doc_item(version="1.3.0"), self.doc_item(version="1.3.0")])
+        mcp = next(r for r in records if r["id"] == "mcp-shiny-client")["identity"]["mcp"]
+        self.assertEqual(mcp["client_info_versions_observed"], ["1.2.3", "1.3.0"])
+        self.assertEqual(mcp["client_info_names"], ["shiny-client"])
+
+    def test_created_records_pass_validation(self):
+        with TempRepo() as repo:
+            records = repo.records()
+            run(records, [self.doc_item()], create_mcp=True)
+            ok, out = imp.validates(repo.root, records)
+            self.assertTrue(ok, out)
+
+
+class Sightings(unittest.TestCase):
+    TOKENS = ["GPTBot", "Bytespider", "Applebot", "Applebot-Extended"]
+
+    def test_longest_token_wins(self):
+        self.assertEqual(imp.census_token_in("Mozilla/5.0 (Applebot-Extended/1.0)", self.TOKENS), "Applebot-Extended")
+        self.assertIsNone(imp.census_token_in("curl/8.0", self.TOKENS))
+        self.assertIsNone(imp.census_token_in(None, self.TOKENS))
+
+    def test_reimporting_the_same_export_does_not_double_count(self):
+        ext = [imp.extract(item(ua="Mozilla/5.0 Bytespider; spider-feedback@bytedance.com"))]
+        s = {}
+        self.assertEqual(imp.record_sightings(s, self.TOKENS, ext), 1)
+        self.assertEqual(imp.record_sightings(s, self.TOKENS, ext), 0)
+        self.assertEqual(s["entries"]["Bytespider"]["count"], 1)
+        self.assertEqual(s["entries"]["Bytespider"]["last_seen"], "2026-11-20")
+
+    def test_sightings_hold_no_ip_or_hostname(self):
+        ext = [imp.extract(item(ua="Mozilla/5.0 Bytespider"))]
+        s = {}
+        imp.record_sightings(s, self.TOKENS, ext)
+        blob = json.dumps(s)
+        self.assertNotIn("203.0.113.77", blob)
+        self.assertNotIn("crawl-77", blob)
+
+
+if __name__ == "__main__":
+    unittest.main()

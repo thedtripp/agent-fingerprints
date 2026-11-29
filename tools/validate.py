@@ -1,17 +1,28 @@
 #!/usr/bin/env python3
 """Validate data/agents.json against schema/agent.schema.json.
 
-Checks, per the spec's CI gates (section 9):
+Failing checks (exit code 1):
   1. The schema is itself a valid JSON Schema (draft 2020-12).
-  2. Every record in data/agents.json validates against the schema.
-  3. Every user_agents pattern compiles as a regex and matches each of
-     its own samples.
+  2. data/agents.json is a JSON array in canonical format
+     (json.dumps(indent=2, sort_keys=True) plus a trailing newline), so every
+     tool that rewrites it produces minimal diffs.
+  3. Every record validates against the schema.
   4. Record ids are unique and every record has at least one source.
+  5. Every user_agents pattern compiles and matches each of its own samples,
+     and has at least one sample (an empty list would make the check vacuous).
+  6. A record with ip_ranges.feed_url has a snapshot_file that exists, parses,
+     and holds at least one CIDR prefix.
+  7. A vendor-verified record names at least one verification method.
+  8. tls.capture_status is "captured" only when a JA4 or HTTP/2 fingerprint
+     is present, and a record with a JA4 says "captured".
 
-Usage: python3 tools/validate.py
-Exit code 0 = all checks pass, 1 = failures (printed to stdout).
+Warnings (printed, never fail): records not re-verified in STALE_DAYS days.
+
+Usage: python3 tools/validate.py [--root PATH]
 """
 
+import argparse
+import datetime
 import json
 import re
 import sys
@@ -19,34 +30,43 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-ROOT = Path(__file__).resolve().parent.parent
-SCHEMA_PATH = ROOT / "schema" / "agent.schema.json"
-DATA_PATH = ROOT / "data" / "agents.json"
+STALE_DAYS = 90
 
 
-def main() -> int:
-    schema = json.loads(SCHEMA_PATH.read_text())
-    records = json.loads(DATA_PATH.read_text())
+def has_prefixes(path):
+    try:
+        doc = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return False
+    prefixes = doc.get("prefixes") if isinstance(doc, dict) else None
+    return bool(prefixes) and any(
+        isinstance(p, dict) and (p.get("ipv4Prefix") or p.get("ipv6Prefix")) for p in prefixes
+    )
 
-    failures = []
 
-    # 1. Schema validity
+def check(root: Path, today=None):
+    """Return (failures, warnings, record_count) for the dataset under root."""
+    schema = json.loads((root / "schema" / "agent.schema.json").read_text())
+    raw = (root / "data" / "agents.json").read_text()
+    failures, warnings = [], []
+
     try:
         Draft202012Validator.check_schema(schema)
-        print("schema: valid JSON Schema (draft 2020-12)")
     except Exception as exc:  # jsonschema.SchemaError
-        failures.append(f"schema invalid: {exc}")
-        print(f"schema: INVALID ({exc})")
-        return 1
+        return [f"schema invalid: {exc}"], warnings, 0
 
+    records = json.loads(raw)
     if not isinstance(records, list):
-        print("data: agents.json is not a JSON array")
-        return 1
+        return ["data: agents.json is not a JSON array"], warnings, 0
+
+    if raw != json.dumps(records, indent=2, sort_keys=True) + "\n":
+        failures.append("data/agents.json is not in canonical format "
+                        "(rewrite with json.dumps(indent=2, sort_keys=True) + newline)")
 
     validator = Draft202012Validator(schema)
-
-    # 2-4. Per-record checks
+    today = today or datetime.date.today()
     seen_ids = set()
+
     for record in records:
         rid = record.get("id", "<missing id>")
 
@@ -54,8 +74,7 @@ def main() -> int:
             failures.append(f"{rid}: duplicate id")
         seen_ids.add(rid)
 
-        errors = sorted(validator.iter_errors(record), key=lambda e: list(e.path))
-        for err in errors:
+        for err in sorted(validator.iter_errors(record), key=lambda e: list(e.path)):
             path = ".".join(str(p) for p in err.path) or "<root>"
             failures.append(f"{rid}: schema error at {path}: {err.message}")
 
@@ -70,20 +89,56 @@ def main() -> int:
             except re.error as exc:
                 failures.append(f"{rid}: pattern does not compile: {pattern!r} ({exc})")
                 continue
+            if not ua.get("samples"):
+                failures.append(f"{rid}: pattern {pattern!r} has no samples to test it against")
             for sample in ua.get("samples") or []:
                 if not compiled.search(sample):
-                    failures.append(
-                        f"{rid}: pattern {pattern!r} does not match its sample {sample!r}"
-                    )
+                    failures.append(f"{rid}: pattern {pattern!r} does not match its sample {sample!r}")
 
-    print(f"records: {len(records)}")
+        ip = identity.get("ip_ranges") or {}
+        if ip.get("feed_url"):
+            snap = ip.get("snapshot_file")
+            if not snap:
+                failures.append(f"{rid}: has a feed_url but no snapshot_file")
+            elif not has_prefixes(root / snap):
+                failures.append(f"{rid}: snapshot_file {snap} is missing or holds no CIDR prefixes")
+
+        ver = record.get("verification") or {}
+        if ver.get("tier") == "vendor-verified" and not ver.get("methods"):
+            failures.append(f"{rid}: vendor-verified but verification.methods is empty")
+
+        tls = identity.get("tls") or {}
+        has_capture = bool(tls.get("ja4") or tls.get("http2_fingerprint"))
+        if tls.get("capture_status") == "captured" and not has_capture:
+            failures.append(f"{rid}: tls.capture_status is captured but no JA4 or HTTP/2 fingerprint")
+        if tls.get("ja4") and tls.get("capture_status") != "captured":
+            failures.append(f"{rid}: has a JA4 but tls.capture_status is not captured")
+
+        try:
+            age = (today - datetime.date.fromisoformat(record.get("last_verified", ""))).days
+            if age > STALE_DAYS:
+                warnings.append(f"{rid}: last verified {age} days ago")
+        except ValueError:
+            pass  # a malformed date is already a schema error
+
+    return failures, warnings, len(records)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
+    args = parser.parse_args()
+
+    failures, warnings, count = check(Path(args.root))
+    print(f"records: {count}")
+    for w in warnings:
+        print(f"  warning: {w}")
     if failures:
         print(f"FAIL ({len(failures)} problem(s)):")
         for failure in failures:
             print(f"  - {failure}")
         return 1
-
-    print("validation: PASS (schema, all records, regex compile + sample match, unique ids, sources)")
+    print("validation: PASS (schema, canonical format, records, UA patterns, snapshots, tiers, TLS status)")
     return 0
 
 

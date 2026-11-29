@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Fetch every record's published IP feed and keep dated snapshots in the repo.
+
+A record's identity.ip_ranges.feed_url is the vendor's live feed. The snapshot
+is the verbatim feed body as of a date, so a claim can be checked against the
+feed as it was when the record was verified, and so feed drift is visible.
+
+For each record with a feed_url this tool:
+  1. downloads the feed (shared feeds are downloaded once),
+  2. checks it parses as JSON and contains CIDR prefixes,
+  3. compares its prefix set with the record's current snapshot_file,
+  4. when the prefixes differ (or the snapshot is missing), writes
+     data/ip-snapshots/<record-id>-<date>.json and points snapshot_file at it.
+
+It never edits last_verified: that field means a human re-checked the
+vendor's documentation, and a fetched feed does not prove that.
+
+Usage:
+  python3 tools/snapshot_feeds.py [--dry-run] [--date YYYY-MM-DD] [--force]
+Exit code 0 on success, 1 if any feed could not be fetched or parsed.
+"""
+
+import argparse
+import datetime
+import json
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_PATH = ROOT / "data" / "agents.json"
+SNAP_DIR = ROOT / "data" / "ip-snapshots"
+USER_AGENT = "agent-fingerprints-dataset/1.0 (feed snapshot; +https://github.com/thedtripp/agent-fingerprints)"
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return resp.read()
+
+
+def prefixes_of(body):
+    """Return the set of CIDR strings in a feed body (raises ValueError if none)."""
+    doc = json.loads(body)
+    found = set()
+    for item in doc.get("prefixes", []) if isinstance(doc, dict) else []:
+        for key in ("ipv4Prefix", "ipv6Prefix"):
+            if isinstance(item, dict) and item.get(key):
+                found.add(item[key])
+    if not found:
+        raise ValueError("feed contains no ipv4Prefix/ipv6Prefix entries")
+    return found
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report only; write nothing")
+    parser.add_argument("--date", default=datetime.date.today().isoformat(),
+                        help="snapshot date (default: today)")
+    parser.add_argument("--force", action="store_true",
+                        help="write a new snapshot even when prefixes are unchanged")
+    args = parser.parse_args()
+
+    records = json.loads(DATA_PATH.read_text())
+    cache = {}
+    failures = []
+    changed_records = False
+
+    for rec in records:
+        ip = (rec.get("identity") or {}).get("ip_ranges") or {}
+        url = ip.get("feed_url")
+        if not url:
+            continue
+        rid = rec["id"]
+        try:
+            if url not in cache:
+                body = fetch(url)
+                cache[url] = (body, prefixes_of(body))
+            body, current = cache[url]
+        except Exception as exc:  # network, JSON, or empty-feed problems
+            failures.append(f"{rid}: {url}: {exc}")
+            print(f"{rid}: FETCH FAILED ({exc})")
+            continue
+
+        old_path = ROOT / ip["snapshot_file"] if ip.get("snapshot_file") else None
+        previous = None
+        if old_path and old_path.exists():
+            try:
+                previous = prefixes_of(old_path.read_bytes())
+            except Exception:
+                previous = None
+
+        if previous is not None and previous == current and not args.force:
+            print(f"{rid}: unchanged ({len(current)} prefixes)")
+            continue
+
+        if previous is None:
+            print(f"{rid}: new snapshot ({len(current)} prefixes)")
+        else:
+            print(f"{rid}: DRIFT +{len(current - previous)} -{len(previous - current)} "
+                  f"({len(current)} prefixes now)")
+
+        if args.dry_run:
+            continue
+        rel = f"data/ip-snapshots/{rid}-{args.date}.json"
+        SNAP_DIR.mkdir(parents=True, exist_ok=True)
+        (ROOT / rel).write_bytes(body)
+        if ip.get("snapshot_file") != rel:
+            ip["snapshot_file"] = rel
+            changed_records = True
+
+    if changed_records:
+        DATA_PATH.write_text(json.dumps(records, indent=2, sort_keys=True) + "\n")
+        print("agents.json snapshot_file pointers updated")
+
+    if failures:
+        print(f"{len(failures)} feed(s) failed")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

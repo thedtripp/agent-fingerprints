@@ -1,0 +1,1130 @@
+{
+  "entries": [
+    {
+      "function": "AI Search Crawlers",
+      "operator": null,
+      "token": "AddSearchBot"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": null,
+      "token": "AgentDataBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Data Scraper from RSS Feeds",
+      "operator": "The Agent Times",
+      "token": "AgentTimes"
+    },
+    {
+      "function": "AI Agents",
+      "operator": "AGI, Inc",
+      "token": "AGI Agent"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Content is used to train open language models",
+      "operator": "Ai2",
+      "token": "AI2Bot"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Ai2, a non-profit AI research institute",
+      "token": "AI2Bot-DeepResearchEval"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Content is used to train open language models",
+      "operator": "Ai2",
+      "token": "Ai2Bot-Dolma"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "A massive, artificial intelligence/machine learning, automated system",
+      "operator": "aiHit",
+      "token": "aiHitBot"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "operator": "Lyrenth",
+      "token": "AIWebIndex"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "Collects data for AI natural language search",
+      "operator": "Amazon",
+      "token": "amazon-kendra"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": null,
+      "token": "amazon-QBusiness"
+    },
+    {
+      "function": "Other",
+      "function_note": "Service improvement and enabling answers for Alexa users",
+      "operator": "Amazon",
+      "token": "Amazonbot"
+    },
+    {
+      "function": "AI Agents",
+      "operator": "Amazon",
+      "token": "AmazonBuyForMe"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "operator": null,
+      "token": "Amzn-SearchBot"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Amazon, used for fetching web content to answer user queries through Alexa and other Amazon AI services",
+      "token": "Amzn-User"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "Search engine using generative AI, AI Search Assistant",
+      "operator": "Andi",
+      "token": "Andibot"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "Collects data for AI search",
+      "operator": "Direqt",
+      "token": "Anomura"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Scrapes data to train Anthropic's AI products",
+      "operator": "Anthropic",
+      "token": "anthropic-ai"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": null,
+      "token": "ApifyBot"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": null,
+      "token": "ApifyWebsiteContentCrawler"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "operator": null,
+      "token": "Applebot"
+    },
+    {
+      "function": "Other",
+      "function_note": "Powers features in Siri, Spotlight, Safari, Apple Intelligence, and others",
+      "operator": "Apple",
+      "token": "Applebot-Extended"
+    },
+    {
+      "function": "Undocumented AI Agents",
+      "operator": null,
+      "token": "Aranet-SearchBot"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "AI search, assistants and agents",
+      "operator": "Atlassian",
+      "token": "atlassian-bot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": "Awario",
+      "token": "Awario"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "operator": null,
+      "token": "AzureAI-SearchBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Data scraping for custom AI applications",
+      "operator": "Amazon",
+      "token": "bedrockbot"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Big Sur AI that fetches website content to enable AI-powered web agents, sales assistants, and content marketing solutions for busi\u2026",
+      "token": "bigsur.ai"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": null,
+      "token": "BixelBot"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": "https://safe.search.brave.com/help/brave-search-crawler",
+      "token": "Bravebot"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": null,
+      "token": "Brightbot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "LLM/AI training",
+      "operator": "https://brightdata.com/brightbot",
+      "token": "Brightbot 1.0"
+    },
+    {
+      "function": "Other",
+      "function_note": "AI Learning Companion",
+      "operator": "BuddyBotLearning",
+      "token": "BuddyBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "LLM training",
+      "operator": "ByteDance",
+      "token": "Bytespider"
+    },
+    {
+      "function": "AI Agents",
+      "operator": "CartAI that accesses online stores to support user-directed shopping and checkout workflows",
+      "token": "CartAI Agentic Commerce"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Provides open crawl dataset, used for many purposes, including Machine Learning/AI",
+      "operator": "Common Crawl Foundation",
+      "token": "CCBot"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "operator": null,
+      "token": "Channel3Bot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": null,
+      "token": "ChatGLM-Spider"
+    },
+    {
+      "function": "AI Agents",
+      "operator": "OpenAI",
+      "token": "ChatGPT Agent"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "OpenAI",
+      "token": "ChatGPT-User"
+    },
+    {
+      "function": "AI Agents",
+      "operator": null,
+      "token": "Claude-Agent"
+    },
+    {
+      "function": "AI Coding Agents",
+      "operator": null,
+      "token": "Claude-Code"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "Claude-SearchBot navigates the web to improve search result quality for users. It analyzes online content specifically to enhance the relevance and accuracy of search responses",
+      "operator": "Anthropic",
+      "token": "Claude-SearchBot"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Anthropic",
+      "token": "Claude-User"
+    },
+    {
+      "function": "Undocumented AI Agents",
+      "operator": "Anthropic",
+      "token": "Claude-Web"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Scrapes data to train Anthropic's AI products",
+      "operator": "Anthropic",
+      "token": "ClaudeBot"
+    },
+    {
+      "function": "AI Agents",
+      "operator": "Cledara that visits SaaS providers to complete customer-approved administrative tasks, including invoice collection and user managem\u2026",
+      "token": "CledaraBot"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "Collects data for AI search",
+      "operator": "Cloudflare",
+      "token": "Cloudflare-AutoRAG"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": "Cloudflare that returns rendered website content for research, monitoring, and AI data workflows",
+      "token": "CloudflareBrowserRenderingCrawler"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": null,
+      "token": "CloudVertexBot"
+    },
+    {
+      "function": "AI Coding Agents",
+      "operator": null,
+      "token": "Code"
+    },
+    {
+      "function": "AI Coding Agents",
+      "operator": null,
+      "token": "Codex"
+    },
+    {
+      "function": "AI Assistants",
+      "function_note": "Retrieves data to provide responses to user-initiated prompts",
+      "operator": "Cohere",
+      "token": "cohere-ai"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": "Cohere to download training data for its LLMs (Large Language Models) that power its enterprise AI products",
+      "token": "cohere-training-data-crawler"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "AI LLM Scraper",
+      "operator": "ROIS",
+      "token": "Cotoyogi"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": "CragSoftware, a Brazil-based software company specializing in data engineering and AI web scraping services",
+      "token": "CragCrawler"
+    },
+    {
+      "function": "Undocumented AI Agents",
+      "operator": null,
+      "token": "Crawl4AI"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": "Crawlspace",
+      "token": "Crawlspace"
+    },
+    {
+      "function": "AI Coding Agents",
+      "operator": null,
+      "token": "Cursor"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": "Datenbank",
+      "token": "Datenbank Crawler"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Training language models and improving AI products",
+      "operator": "DeepSeek",
+      "token": "DeepSeekBot"
+    },
+    {
+      "function": "AI Coding Agents",
+      "operator": "Devin AI",
+      "token": "Devin"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": "Diffbot",
+      "token": "Diffbot"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Diffbot",
+      "token": "Diffbot-User"
+    },
+    {
+      "function": "AI Agents",
+      "operator": null,
+      "token": "Dot"
+    },
+    {
+      "function": "AI Assistants",
+      "function_note": "AI crawler for ByteDance's Doubao AI assistant",
+      "operator": "ByteDance",
+      "token": "DoubaoBot"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": null,
+      "token": "DuckAssistBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": "Echobox",
+      "token": "Echobot Bot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Data collection to support AI-powered products",
+      "operator": "Echobox",
+      "token": "EchoboxBot"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "ElevenLabs",
+      "token": "ElevenlabsBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": "ElevenLabs",
+      "token": "ElevenlabsCrawler"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Collects public web content for Baidu's ERNIE large language models",
+      "operator": "Baidu",
+      "token": "ERNIEBot"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": null,
+      "token": "ExaBot"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "operator": "Exa",
+      "token": "ExaSearchBot"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": null,
+      "token": "ExaUser"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Training language models",
+      "operator": "Meta/Facebook",
+      "token": "FacebookBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Ostensibly only for sharing, but likely used as an AI crawler as well",
+      "operator": "Meta/Facebook",
+      "token": "facebookexternalhit"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "AI model training",
+      "operator": "Factset",
+      "token": "Factset_spyderbot"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": "Firecrawl that extracts web content and converts it into structured data for use in LLM and AI applications",
+      "token": "FirecrawlAgent"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "We are using the data from the crawler to build datasets for machine learning experiments",
+      "operator": null,
+      "token": "FriendlyCrawler"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "GeistHaus, a company developing AI systems for therapy and psychological assessment",
+      "token": "GeistHaus-PageFetcher"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": null,
+      "token": "Gemini-Deep-Research"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "operator": "AxionOrbital Space Inc",
+      "token": "GeneralRetrievalBot"
+    },
+    {
+      "function": "AI Agents",
+      "operator": null,
+      "token": "Google-Agent"
+    },
+    {
+      "function": "Other",
+      "function_note": "Build and manage AI models for businesses employing Vertex AI",
+      "operator": "Google",
+      "token": "Google-CloudVertexBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "LLM training",
+      "operator": "Google",
+      "token": "Google-Extended"
+    },
+    {
+      "function": "Other",
+      "function_note": "Used as part of AI apps developed by users of Google's Firebase AI products",
+      "operator": "Google",
+      "token": "Google-Firebase"
+    },
+    {
+      "function": "AI Coding Agents",
+      "operator": null,
+      "token": "Google-Gemini-CLI"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": null,
+      "token": "Google-GeminiNotebook"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": null,
+      "token": "Google-NotebookLM"
+    },
+    {
+      "function": "AI Agents",
+      "operator": "Google",
+      "token": "GoogleAgent-Mariner"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Google that retrieves web content on behalf of Gemini API users",
+      "token": "GoogleAgent-URLContext"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Scrapes data",
+      "operator": "Google",
+      "token": "GoogleOther"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Scrapes data",
+      "operator": "Google",
+      "token": "GoogleOther-Image"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Scrapes data",
+      "operator": "Google",
+      "token": "GoogleOther-Video"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Scrapes data to train OpenAI's products",
+      "operator": "OpenAI",
+      "token": "GPTBot"
+    },
+    {
+      "function": "AI Agents",
+      "operator": null,
+      "token": "Grok Bot"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "operator": "xAI",
+      "token": "GrokAppAndroid"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "operator": "xAI",
+      "token": "GrokBot"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": null,
+      "token": "Haiku-SearchBot"
+    },
+    {
+      "function": "AI Agents",
+      "operator": null,
+      "token": "HarkBot"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Meta",
+      "token": "HatchFeed"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": null,
+      "token": "HenkBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Hunyuan is a training crawler operated by Tencent",
+      "operator": "Tencent",
+      "token": "Hunyuan"
+    },
+    {
+      "function": "Undocumented AI Agents",
+      "operator": null,
+      "token": "iAskBot"
+    },
+    {
+      "function": "Undocumented AI Agents",
+      "operator": null,
+      "token": "iaskspider"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "Crawls sites to provide answers to user queries",
+      "operator": "iAsk",
+      "token": "iaskspider/2.0"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Scrapes data to train and support AI technologies",
+      "operator": "NICT",
+      "token": "ICC-Crawler"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "ImageSiftBot is a web crawler that scrapes the internet for publicly available images to support their suite of web intelligence products",
+      "operator": "ImageSift",
+      "token": "ImagesiftBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": null,
+      "token": "imageSpider"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Scrapes images for use in LLMs",
+      "operator": "img2dataset",
+      "token": "img2dataset"
+    },
+    {
+      "function": "AI Agents",
+      "operator": null,
+      "token": "Instinct"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Scrapes data to train machine learning models",
+      "operator": "ISS-Corporate",
+      "token": "ISSCyberRiskCrawler"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Kagi that fetches web content to answer user queries through Kagi AI, their suite of AI-powered tools including Assistant, Res\u2026",
+      "token": "kagi-fetcher"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": null,
+      "token": "Kangaroo Bot"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "operator": "Keenable",
+      "token": "KeenableBot"
+    },
+    {
+      "function": "AI Agents",
+      "operator": "Moonshot AI that browses websites while carrying out user-directed research and other tasks",
+      "token": "Kimi-Agent"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "operator": "Moonshot AI",
+      "token": "Kimi-SearchBot"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Moonshot AI that fetches web content on behalf of users interacting with Kimi",
+      "token": "Kimi-User"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": "Moonshot AI",
+      "token": "KimiBot"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Klaviyo",
+      "token": "KlaviyoAIBot"
+    },
+    {
+      "function": "Undocumented AI Agents",
+      "operator": null,
+      "token": "KunatoCrawler"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": null,
+      "token": "laion-huggingface-processor"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "AI tools and models for machine learning research",
+      "operator": "Large-scale Artificial Intelligence Open Network",
+      "token": "LAIONDownloader"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": null,
+      "token": "LCC"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": "Anyone who downloads the Lightpanda client. Possibly being used by a Grok-adjacent organization's botnet",
+      "token": "Lightpanda"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": null,
+      "token": "Liner-User"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": null,
+      "token": "LinerBot"
+    },
+    {
+      "function": "Other",
+      "function_note": "AI powered translation service",
+      "operator": "Linguee",
+      "token": "Linguee Bot"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "operator": null,
+      "token": "LinkupBot"
+    },
+    {
+      "function": "AI Agents",
+      "operator": "Butterfly Effect, a company based in China",
+      "token": "Manus-User"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Used to train models and improve products",
+      "operator": "Meta",
+      "token": "meta-externalagent"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": null,
+      "token": "Meta-ExternalAgent"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": null,
+      "token": "meta-externalfetcher"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": null,
+      "token": "Meta-ExternalFetcher"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Meta",
+      "token": "meta-webindexer"
+    },
+    {
+      "function": "AI Agents",
+      "operator": null,
+      "token": "MiniMaxAgent"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "Indexes web content for Mistral AI's search, used to answer questions in Le Chat. Per Mistral, not used for model training",
+      "operator": "Mistral AI",
+      "token": "MistralAI-Index"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": "Mistral AI",
+      "token": "MistralAI-Training"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Mistral",
+      "token": "MistralAI-User"
+    },
+    {
+      "function": "AI Assistants",
+      "function_note": "Takes action based on user prompts",
+      "operator": "Mistral AI",
+      "token": "MistralAI-User/1.0"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "MoonshotBot is a training crawler",
+      "operator": "Kimi",
+      "token": "MoonshotBot"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": "Mozilla that performs programmatic, AI-driven interactions with web content through Tabstack",
+      "token": "Mozilla-Tabstack"
+    },
+    {
+      "function": "AI Agents",
+      "operator": null,
+      "token": "Muse"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": null,
+      "token": "MyCentralAIScraperBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": "Naget Inc (founded by Chris Samarinas, headquarter in Amherst, Massachusetts)",
+      "token": "NagetBot"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "operator": "NBot",
+      "token": "nbot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": "netEstate",
+      "token": "netEstate Imprint Crawler"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": null,
+      "token": "newsai"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": null,
+      "token": "NotebookLM"
+    },
+    {
+      "function": "AI Agents",
+      "operator": null,
+      "token": "NovaAct"
+    },
+    {
+      "function": "AI Assistants",
+      "function_note": "Validates and targets ads on ChatGPT",
+      "operator": "OpenAI",
+      "token": "OAI-AdsBot"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "Search result generation",
+      "operator": "OpenAI",
+      "token": "OAI-SearchBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Data is sold",
+      "operator": "Webz.io",
+      "token": "omgili"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Data is sold",
+      "operator": "Webz.io",
+      "token": "omgilibot"
+    },
+    {
+      "function": "Other",
+      "function_note": "Unclear at this time",
+      "operator": "OpenAI",
+      "token": "OpenAI"
+    },
+    {
+      "function": "AI Coding Agents",
+      "operator": null,
+      "token": "opencode"
+    },
+    {
+      "function": "AI Agents",
+      "operator": null,
+      "token": "Operator"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": "the Chinese company Huawei",
+      "token": "PanguBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Data collection and analysis using machine learning and AI",
+      "operator": "Panscient",
+      "token": "Panscient"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Data collection and analysis using machine learning and AI",
+      "operator": "Panscient",
+      "token": "panscient.com"
+    },
+    {
+      "function": "AI Agents",
+      "operator": "Payhawk that retrieves invoices from supplier websites for users and attaches them to expense records",
+      "token": "Payhawk Invoice Fetching Agent"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Perplexity",
+      "token": "Perplexity-User"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "Search result generation",
+      "operator": "Perplexity",
+      "token": "PerplexityBot"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "Used to provide recommendations in Hauwei assistant and AI search services",
+      "operator": "Huawei",
+      "token": "PetalBot"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "phind",
+      "token": "PhindBot"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Poggio, a company that provides AI sales enablement tools for creating tailored narratives, business cases, and account plan\u2026",
+      "token": "Poggio-Citations"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "AI research crawler",
+      "operator": "Poseidon Research",
+      "token": "Poseidon Research Crawler"
+    },
+    {
+      "function": "AI Coding Agents",
+      "operator": "Qoder that helps developers build, debug, and modify software from the terminal",
+      "token": "qodercli"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Qualified",
+      "token": "QualifiedBot"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": "Querit that indexes web content for their search API service, which is designed to provide real-time search results for larg\u2026",
+      "token": "Querit-SearchBot"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": "Querit, a company providing a search API for large language model integration",
+      "token": "QueritBot"
+    },
+    {
+      "function": "Other",
+      "function_note": "Company offers AI detection, writing tools and other services",
+      "operator": "Quillbot",
+      "token": "QuillBot"
+    },
+    {
+      "function": "Other",
+      "function_note": "Company offers AI detection, writing tools and other services",
+      "operator": "Quillbot",
+      "token": "quillbot.com"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Collects public web content for Alibaba's Qwen (Tongyi Qianwen) large language models",
+      "operator": "Alibaba",
+      "token": "QwenBot"
+    },
+    {
+      "function": "Undocumented AI Agents",
+      "operator": "Reflection",
+      "token": "Reflectionbot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Uses data gathered in AI development and information analysis",
+      "operator": "SB Intuitions",
+      "token": "SBIntuitionsBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Scrapes data for a variety of uses including training AI",
+      "operator": "Zyte",
+      "token": "Scrapy"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "Used with AI agents to scrape data for answers to queries",
+      "operator": "Scry",
+      "token": "ScryBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Crawls your site for ContentShake AI tool",
+      "operator": "Semrush",
+      "token": "SemrushBot-OCOB"
+    },
+    {
+      "function": "AI Assistants",
+      "function_note": "Checks URLs on your site for SEO Writing Assistant",
+      "operator": "Semrush",
+      "token": "SemrushBot-SWA"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": null,
+      "token": "Shap-User"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": "Parallel",
+      "token": "ShapBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Extracts data for a variety of uses including training AI",
+      "operator": "Sidetrade",
+      "token": "Sidetrade indexer bot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": null,
+      "token": "Spider"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": null,
+      "token": "TavilyBot"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": null,
+      "token": "Terra Cotta"
+    },
+    {
+      "function": "AI Data Providers",
+      "operator": "Ceramic AI",
+      "token": "TerraCotta"
+    },
+    {
+      "function": "Other",
+      "function_note": "Insights on AI integration and automation",
+      "operator": "Thinkbot",
+      "token": "Thinkbot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "LLM training",
+      "operator": "ByteDance",
+      "token": "TikTokSpider"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Scrapes data for use in training LLMs",
+      "operator": "Timpi",
+      "token": "Timpibot"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Alibaba that fetches web content for the Tongyi Qianwen assistant and related Qwen-generated answers",
+      "token": "TongyiBot"
+    },
+    {
+      "function": "AI Coding Agents",
+      "operator": null,
+      "token": "Trae"
+    },
+    {
+      "function": "AI Agents",
+      "operator": "Twin, a platform that creates automated workers to perform tasks by integrating with APIs and controlling web applications through browser automa\u2026",
+      "token": "TwinAgent"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": null,
+      "token": "UseAI"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Scrapes data for business data sets and machine learning models",
+      "operator": "Velen Crawler",
+      "token": "VelenPublicWebCrawler"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": "WEBSPARK",
+      "token": "WARDBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": null,
+      "token": "Webzio-Extended"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "operator": null,
+      "token": "webzio-extended"
+    },
+    {
+      "function": "AI Assistants",
+      "function_note": "Live chat support and lead generation",
+      "operator": "QuantumCloud",
+      "token": "wpbot"
+    },
+    {
+      "function": "Undocumented AI Agents",
+      "operator": null,
+      "token": "WRTNBot"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "xAI-Grok is an xAI crawler token associated with Grok content collection",
+      "operator": "xAI",
+      "token": "xAI-Grok"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "According to the Meltwater Consumer Intelligence page 'By applying AI, data science, and market research expertise to a live feed of global data sources, we transform unstructured data into actionable insights allowing better decision-making'",
+      "operator": "Meltwater",
+      "token": "YaK"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Scrapes/analyzes data for the YandexGPT LLM",
+      "operator": "Yandex",
+      "token": "YandexAdditional"
+    },
+    {
+      "function": "AI Data Scrapers",
+      "function_note": "Scrapes/analyzes data for the YandexGPT LLM",
+      "operator": "Yandex",
+      "token": "YandexAdditionalBot"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "This bot crawls the web to gather data and content for indexation and AI model training",
+      "operator": "01.ai, an AI company founded by Kai-Fu Lee",
+      "token": "YiBot"
+    },
+    {
+      "function": "AI Assistants",
+      "operator": "Baidu that fetches web content for the yiyan",
+      "token": "YiyanBot"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "function_note": "Scrapes data for search engine and LLMs",
+      "operator": "You",
+      "token": "YouBot"
+    },
+    {
+      "function": "AI Search Crawlers",
+      "operator": null,
+      "token": "ZanistaBot"
+    }
+  ],
+  "notice": "Seeded from ai-robots-txt/ai.robots.txt, MIT License, Copyright (c) 2024 ai.robots.txt. A census entry says an agent is reported to exist; it is not evidence about the agent.",
+  "retrieved": "2026-11-28",
+  "source": "https://raw.githubusercontent.com/ai-robots-txt/ai.robots.txt/main/robots.json"
+}

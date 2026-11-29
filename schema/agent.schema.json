@@ -1,1 +1,437 @@
-{"$defs":{"date":{"format":"date","pattern":"^\\d{4}-\\d{2}-\\d{2}$","type":"string"},"userAgent":{"additionalProperties":true,"properties":{"last_verified":{"$ref":"#/$defs/date"},"pattern":{"description":"Token-anchored regex; must compile and must match every entry in samples.","minLength":1,"type":"string"},"samples":{"items":{"type":"string"},"type":"array"},"source":{"minLength":1,"type":"string"}},"required":["pattern","samples","source","last_verified"],"type":"object"}},"$id":"https://agentfingerprints.example/schema/agent.schema.json","$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":true,"description":"One record per AI agent (or per distinct wire identity) in the Agent Fingerprints dataset. Implements section 5 (Data model) of ai-agent-fingerprint-dataset-spec-2026-11-27.md.","properties":{"category":{"enum":["training-crawler","search-crawler","user-fetcher","coding-agent","browser-agent","mcp-client","voice-agent","framework-identity","automation-stack","control-token"],"type":"string"},"declared_vs_observed":{"additionalProperties":true,"properties":{"discrepancies":{"description":"Declared-vs-observed identity discrepancies. The spec example shows an empty array and does not fix the item shape.","type":"array"}},"type":["object","null"]},"first_seen":{"$ref":"#/$defs/date"},"id":{"description":"Stable slug, e.g. openai-gptbot. Category E records use the wire identity (e.g. sdk-openai-python).","pattern":"^[a-z0-9]+(-[a-z0-9]+)*$","type":"string"},"identity":{"additionalProperties":true,"description":"Traffic identity layers. Null (or empty of traffic layers) for control-token records, which never send traffic.","properties":{"headers":{"additionalProperties":true,"properties":{"accept":{"type":["string","null"]},"distinctive_headers":{"items":{"type":"string"},"type":"array"},"header_order_notes":{"type":["string","null"]}},"type":["object","null"]},"ip_ranges":{"additionalProperties":true,"properties":{"feed_url":{"format":"uri","type":["string","null"]},"snapshot_file":{"type":["string","null"]},"verification_use":{"type":["string","null"]}},"type":["object","null"]},"mcp":{"additionalProperties":true,"description":"MCP handshake identity (spec section 5 MCP record shape). Null for non-MCP records.","properties":{"capability_fingerprint":{"type":["string","null"]},"client_info_names":{"items":{"type":"string"},"type":"array"},"client_info_versions_observed":{"items":{"type":"string"},"type":"array"},"transports":{"items":{"type":"string"},"type":"array"}},"type":["object","null"]},"rdns":{"additionalProperties":true,"description":"FCrDNS verification data. The spec example only shows null; the object shape {suffixes, notes} is this schema's formalization of the spec's per-vendor rDNS suffix notes (e.g. *.applebot.apple.com).","properties":{"notes":{"type":["string","null"]},"suffixes":{"items":{"type":"string"},"type":"array"}},"type":["object","null"]},"tls":{"additionalProperties":true,"properties":{"capture_status":{"description":"Capture state of the TLS layer. The spec example uses 'not-captured' but defines no enum.","type":"string"},"http2_fingerprint":{"type":["string","null"]},"ja4":{"type":["string","null"]},"ja4h":{"type":["string","null"]}},"type":["object","null"]},"user_agents":{"items":{"$ref":"#/$defs/userAgent"},"type":"array"},"web_bot_auth":{"additionalProperties":true,"properties":{"key_directory":{"format":"uri","type":["string","null"]},"signature_agent":{"type":["string","null"]},"signs_requests":{"type":"boolean"}},"type":["object","null"]}},"type":["object","null"]},"last_verified":{"$ref":"#/$defs/date"},"name":{"minLength":1,"type":"string"},"operator":{"additionalProperties":true,"properties":{"name":{"minLength":1,"type":"string"},"url":{"format":"uri","type":["string","null"]}},"required":["name"],"type":"object"},"purpose":{"minLength":1,"type":"string"},"robots":{"additionalProperties":true,"properties":{"control_token":{"type":["string","null"]},"honors_robots_txt":{"type":["boolean","null"]}},"type":["object","null"]},"sources":{"items":{"minLength":1,"type":"string"},"minItems":1,"type":"array"},"status":{"description":"Lifecycle status, e.g. active. The spec example uses 'active' but defines no enum.","minLength":1,"type":"string"},"verification":{"additionalProperties":true,"properties":{"methods":{"description":"Verification methods backing the tier, e.g. ip-feed, fcrdns, web-bot-auth. The spec example uses 'ip-feed' but defines no closed vocabulary.","items":{"type":"string"},"type":"array"},"spoofing_notes":{"type":["string","null"]},"tier":{"enum":["vendor-verified","documented","observed","unverified","disputed"],"type":"string"}},"required":["tier"],"type":"object"}},"required":["id","name","operator","category","purpose","status","identity","verification","sources","first_seen","last_verified"],"title":"Agent Fingerprints — agent record","type":"object"}
+{
+  "$defs": {
+    "date": {
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+    },
+    "userAgent": {
+      "additionalProperties": true,
+      "properties": {
+        "last_verified": {
+          "$ref": "#/$defs/date"
+        },
+        "pattern": {
+          "description": "Token-anchored regex; must compile and must match every entry in samples.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "samples": {
+          "description": "Real user-agent strings from the source or from captures. At least one is required so the pattern can be tested.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "source": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern",
+        "samples",
+        "source",
+        "last_verified"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://raw.githubusercontent.com/thedtripp/agent-fingerprints/main/schema/agent.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "description": "One record per AI agent (or per distinct wire identity) in the Agent Fingerprints dataset.",
+  "properties": {
+    "category": {
+      "description": "automation-stack: generic HTTP clients, CLIs and headless browsers. framework-identity: AI SDKs and frameworks identified by their own headers. control-token: a robots.txt token that never sends traffic.",
+      "enum": [
+        "training-crawler",
+        "search-crawler",
+        "user-fetcher",
+        "coding-agent",
+        "browser-agent",
+        "mcp-client",
+        "voice-agent",
+        "framework-identity",
+        "automation-stack",
+        "control-token"
+      ],
+      "type": "string"
+    },
+    "declared_vs_observed": {
+      "additionalProperties": true,
+      "properties": {
+        "discrepancies": {
+          "description": "Declared-vs-observed identity discrepancies. Item shape is not fixed yet.",
+          "type": "array"
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "first_seen": {
+      "$ref": "#/$defs/date"
+    },
+    "id": {
+      "description": "Stable slug, e.g. openai-gptbot. Category E records use the wire identity (e.g. sdk-openai-python).",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "identity": {
+      "additionalProperties": true,
+      "description": "Traffic identity layers. Null (or empty of traffic layers) for control-token records, which never send traffic.",
+      "properties": {
+        "headers": {
+          "additionalProperties": true,
+          "properties": {
+            "accept": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "distinctive_headers": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "header_order_notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "ip_ranges": {
+          "additionalProperties": true,
+          "properties": {
+            "feed_url": {
+              "format": "uri",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "snapshot_file": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "verification_use": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "mcp": {
+          "additionalProperties": true,
+          "description": "MCP handshake identity. Null for non-MCP records.",
+          "properties": {
+            "capability_fingerprint": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "client_info_names": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "client_info_versions_observed": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "transports": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "rdns": {
+          "additionalProperties": true,
+          "description": "FCrDNS verification data: {suffixes, notes}. An empty suffixes list with a note means the operator was checked and publishes no rDNS rule; null means not researched.",
+          "properties": {
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "suffixes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "tls": {
+          "additionalProperties": true,
+          "properties": {
+            "capture_status": {
+              "description": "Capture state of the TLS layer, e.g. not-captured or captured.",
+              "type": "string"
+            },
+            "http2_fingerprint": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "ja4": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "ja4h": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "observations": {
+              "description": "One entry per client version and runtime measured. The top-level ja4 and http2_fingerprint are the most recent capture; this list keeps the history so a fingerprint is never separated from the version that produced it.",
+              "items": {
+                "properties": {
+                  "alpn": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "alternate_ja4": {
+                    "description": "Other JA4s seen from the same client in one run (for example on a resumed TLS session).",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "captured_on": {
+                    "$ref": "#/$defs/date"
+                  },
+                  "client_version": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "http2_fingerprint": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "http_version": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "ja4": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "runtime": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "client_version",
+                  "ja4",
+                  "captured_on"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "user_agents": {
+          "items": {
+            "$ref": "#/$defs/userAgent"
+          },
+          "type": "array"
+        },
+        "web_bot_auth": {
+          "additionalProperties": true,
+          "properties": {
+            "key_directory": {
+              "format": "uri",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "signature_agent": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "signs_requests": {
+              "type": "boolean"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "last_verified": {
+      "$ref": "#/$defs/date"
+    },
+    "name": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "operator": {
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "purpose": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "robots": {
+      "additionalProperties": true,
+      "properties": {
+        "control_token": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "honors_robots_txt": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "sources": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "status": {
+      "description": "Lifecycle status, e.g. active.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "verification": {
+      "additionalProperties": true,
+      "properties": {
+        "methods": {
+          "description": "Verification methods backing the tier, e.g. ip-feed, fcrdns, web-bot-auth.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "spoofing_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tier": {
+          "enum": [
+            "vendor-verified",
+            "documented",
+            "observed",
+            "unverified",
+            "disputed"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "tier"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "operator",
+    "category",
+    "purpose",
+    "status",
+    "identity",
+    "verification",
+    "sources",
+    "first_seen",
+    "last_verified"
+  ],
+  "title": "Agent Fingerprints \u2014 agent record",
+  "type": "object"
+}
