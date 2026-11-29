@@ -13,6 +13,16 @@ class Snapshots(unittest.TestCase):
         body = json.dumps({"prefixes": [{"ipv4Prefix": "1.2.3.0/24"}, {"ipv6Prefix": "2001:db8::/32"}]})
         self.assertEqual(snap.prefixes_of(body), {"1.2.3.0/24", "2001:db8::/32"})
 
+    def test_prefixes_of_reads_ip_prefix_key(self):
+        body = json.dumps({"prefixes": [{"ip_prefix": "3.82.67.224/32"}]})
+        self.assertEqual(snap.prefixes_of(body), {"3.82.67.224/32"})
+
+    def test_prefixes_of_extracts_json_embedded_in_html(self):
+        inner = json.dumps({"prefixes": [{"ipv4Prefix": "3.81.245.78/32"}]})
+        body = f"<html><body><pre><code>{inner}</code></pre></body></html>"
+        self.assertEqual(snap.prefixes_of(body), {"3.81.245.78/32"})
+        self.assertEqual(snap.stored_body(body).decode(), inner)
+
     def test_empty_or_wrong_shape_feeds_are_errors(self):
         for body in ('{"prefixes": []}', "{}", "[]"):
             with self.assertRaises(ValueError):
