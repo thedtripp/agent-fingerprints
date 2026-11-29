@@ -37,6 +37,7 @@ from build_preview import CSS, esc, humanize  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "agentdex.html"
 RECENT = 10
+LOGO_DIR = ROOT / "docs" / "logos"
 
 
 def norm(text):
@@ -120,6 +121,50 @@ def summarize(rows):
     return total, counts, by_fn
 
 
+# Logos: monochrome brand marks from Simple Icons (CC0 files; the marks stay
+# their owners' trademarks), saved locally in docs/logos/ so the page never
+# calls a third party. Keys match the first word of an operator name.
+LOGO_FILES = {
+    "amazon": "amazon", "anthropic": "anthropic", "apple": "apple", "atlassian": "atlassian",
+    "brave": "brave", "bytedance": "bytedance", "cloudflare": "cloudflare",
+    "duckduckgo": "duckduckgo", "elevenlabs": "elevenlabs", "google": "google",
+    "meta": "meta", "microsoft": "microsoft", "openai": "openai",
+    "perplexity": "perplexity", "pinterest": "pinterest", "semrush": "semrush",
+}
+
+
+def operator_name(row):
+    """A short, clean operator name for the card, or "" when it is unknown.
+
+    The census operator field is scraped text: some entries are a sentence or a
+    URL. Keep the part before the first comma, and treat anything still long or
+    URL-like as unknown, so the label and the logo always agree.
+    """
+    op = row["entry"].get("operator")
+    if not op and row["record"] is not None:
+        op = (row["record"].get("operator") or {}).get("name")
+    op = (op or "").split(",")[0].strip()
+    first = re.match(r"[A-Za-z0-9.]+", op)
+    if first and first.group(0).lower() in LOGO_FILES:
+        return first.group(0)  # "Google that retrieves web content..." -> "Google"
+    if op.lower().startswith("http") or len(op) > 30:
+        return ""
+    return op
+
+
+def render_logo(row):
+    """A brand mark if we have one, a letter tile for a named operator without
+    one, and the question-mark bot silhouette when the operator is unknown."""
+    op = operator_name(row)
+    m = re.match(r"[A-Za-z0-9.]+", op)
+    key = m.group(0).lower() if m else ""
+    if key in LOGO_FILES and (LOGO_DIR / f"{LOGO_FILES[key]}.svg").exists():
+        return f'<span class="logo" style="--logo:url(logos/{LOGO_FILES[key]}.svg)" role="img" aria-label="{esc(op)} logo"></span>'
+    if op and key:
+        return f'<span class="logo mono" aria-hidden="true">{esc(op[0].upper())}</span>'
+    return '<span class="logo unknown" style="--logo:url(logos/unknown.svg)" role="img" aria-label="Unknown operator"></span>'
+
+
 EXTRA_CSS = """
 .pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600}
 .st-caught{background:var(--badge-vv-bg);color:var(--badge-vv-fg)}
@@ -137,7 +182,15 @@ EXTRA_CSS = """
 .card.is-caught{background:var(--surface)}
 .card.is-known .tok{color:var(--muted)}
 .card .tok{font-weight:700;font-size:15px;word-break:break-all}
-.card .meta{color:var(--muted);font-size:13px;margin:2px 0 8px}
+.card .meta{color:var(--muted);font-size:13px;margin:2px 0 0}
+.ident{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px}
+.ident>div{min-width:0}
+.logo{width:34px;height:34px;flex:none;margin-top:1px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--text);-webkit-mask:var(--logo) center/62% no-repeat;mask:var(--logo) center/62% no-repeat}
+.logo.unknown{background:var(--muted);opacity:.7;-webkit-mask-size:contain;mask-size:contain}
+.logo.mono{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--muted);
+  font-weight:700;font-size:16px;-webkit-mask:none;mask:none}
+.card.is-known .logo:not(.mono):not(.unknown){opacity:.55}
 .card .need{color:var(--muted);font-size:12.5px;margin-top:8px}
 .recent li{margin:4px 0}
 nav.top{margin:0 0 10px;font-size:14px}
@@ -163,11 +216,12 @@ JS = """
 
 def render_card(row):
     e, state, rec = row["entry"], row["state"], row["record"]
-    search = " ".join([e["token"], e.get("operator") or "", e["function"], state]).lower()
+    op = operator_name(row)
+    search = " ".join([e["token"], op, e["function"], state]).lower()
     head = f'<span class="tok">{esc(e["token"])}</span>'
     if rec is not None:
         head = f'<a class="tok" href="dataset.html#{esc(rec["id"])}">{esc(e["token"])}</a>'
-    bits = [esc(e.get("operator") or "Operator unknown"), esc(e["function"])]
+    bits = [esc(op or "Operator unknown"), esc(e["function"])]
     sight = row["sighting"]
     extra = ""
     if sight:
@@ -176,7 +230,7 @@ def render_card(row):
         extra += f'<div class="need">Still needs: {esc("; ".join(row["missing"]))}.</div>'
     return (
         f'<div class="card is-{state}" data-state="{state}" data-s="{esc(search)}">'
-        f'{head}<div class="meta">{" · ".join(bits)}</div>'
+        f'<div class="ident">{render_logo(row)}<div>{head}<div class="meta">{" · ".join(bits)}</div></div></div>'
         f'<span class="pill st-{state}">{humanize(state)}</span>{extra}</div>'
     )
 
@@ -247,7 +301,7 @@ dataset holds a complete, sourced record for it. Caught counts as seen, and both
 <footer class="page">The census ({total} agents) is seeded from the MIT-licensed
 <a href="https://github.com/ai-robots-txt/ai.robots.txt">ai.robots.txt</a> list; a census entry says an agent is reported to exist and is not
 evidence about it. {outside} of the dataset's {total_records} records are not in the census (the harness's HTTP clients and AI SDKs) and are not counted above.
-Generated from <code>data/census.json</code>, <code>data/agents.json</code> and <code>data/sightings.json</code> by <code>tools/build_agentdex.py</code>.</footer>
+Logos are monochrome marks from <a href="https://simpleicons.org">Simple Icons</a> (CC0), shown only to identify each operator; the marks belong to their owners. Generated from <code>data/census.json</code>, <code>data/agents.json</code> and <code>data/sightings.json</code> by <code>tools/build_agentdex.py</code>.</footer>
 </div>
 <script>{JS}</script>
 </body></html>"""
