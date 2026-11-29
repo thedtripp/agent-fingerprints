@@ -14,10 +14,12 @@ View switching is done in JavaScript and deep-links via the URL hash
 import html
 import json
 import pathlib
+import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "agents.json"
 OUT = ROOT / "docs" / "dataset.html"
+LOGO_DIR = ROOT / "docs" / "logos"
 
 TIER_ORDER = ["vendor-verified", "documented", "observed", "unverified", "disputed"]
 
@@ -40,6 +42,35 @@ WORD_FIXES = {
 def esc(x):
     """Escape a value for HTML text or attribute context."""
     return html.escape(str(x)) if x is not None else ""
+
+
+# Logos: monochrome brand marks from Simple Icons (CC0 files; the marks stay
+# their owners' trademarks), saved locally in docs/logos/ so no page calls a
+# third party. Keys match the first word of an operator name.
+LOGO_FILES = {
+    "amazon": "amazon", "anthropic": "anthropic", "apple": "apple", "atlassian": "atlassian",
+    "brave": "brave", "bytedance": "bytedance", "cloudflare": "cloudflare",
+    "duckduckgo": "duckduckgo", "elevenlabs": "elevenlabs", "google": "google",
+    "meta": "meta", "microsoft": "microsoft", "openai": "openai",
+    "perplexity": "perplexity", "pinterest": "pinterest", "semrush": "semrush",
+}
+
+
+def logo_html(op, size=""):
+    """A brand mark if we have one, a letter tile for a named operator without
+    one, and the question-mark bot silhouette when the operator is unknown."""
+    cls = "logo" + (f" {size}" if size else "")
+    op = (op or "").strip()
+    m = re.match(r"[A-Za-z0-9.]+", op)
+    key = m.group(0).lower() if m else ""
+    if key in LOGO_FILES and (LOGO_DIR / f"{LOGO_FILES[key]}.svg").exists():
+        return (f'<span class="{cls}" style="--logo:url(logos/{LOGO_FILES[key]}.svg)" '
+                f'role="img" aria-label="{esc(op)} logo"></span>')
+    if op and key:
+        name = re.sub(r"^the\s+", "", op, flags=re.I)
+        return f'<span class="{cls} mono" aria-hidden="true">{esc(name[0].upper())}</span>'
+    return (f'<span class="{cls} unknown" style="--logo:url(logos/unknown.svg)" '
+            f'role="img" aria-label="Unknown operator"></span>')
 
 
 def humanize(s):
@@ -155,13 +186,24 @@ th.c,td.c{text-align:center}
 tbody tr{cursor:pointer}
 tbody tr:hover{background:var(--surface)}
 tr[hidden]{display:none !important}
+.logo{width:34px;height:34px;flex:none;margin-top:1px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--text);-webkit-mask:var(--logo) center/62% no-repeat;mask:var(--logo) center/62% no-repeat}
+.logo.sm{width:26px;height:26px;margin-top:0}
+.logo.lg{width:44px;height:44px}
+.logo.unknown{background:var(--muted);opacity:.7;-webkit-mask-size:contain;mask-size:contain}
+.logo.mono{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--muted);
+  font-weight:700;font-size:16px;-webkit-mask:none;mask:none}
+.logo.sm.mono{font-size:13px;border-radius:6px}
+.ident{display:flex;gap:10px;align-items:flex-start}
+.ident.mid{align-items:center}
 .agent-name{font-weight:600;font-size:15px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle}
 .dot.on{background:var(--accent)}
 .dot.off{background:transparent;border:2px solid var(--dot-off)}
 .no-results{color:var(--muted);padding:18px 10px;border-bottom:1px solid var(--border)}
 .back{display:inline-block;margin:6px 0 14px;font-size:14px;font-weight:600}
-.detail-head h2{font-size:26px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.detail-head .ident{margin-bottom:6px}
+.detail-head h2{font-size:26px;margin:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .detail-meta{color:var(--muted);font-size:14px;margin:0 0 8px}
 .purpose{font-size:16px;margin:4px 0 0;max-width:720px}
 section.block{margin:30px 0}
@@ -223,8 +265,8 @@ def render_index_row(rec):
     return (
         f'<tr data-id="{esc(rec["id"])}" data-tier="{esc(tier)}" '
         f'data-search="{esc(search_text)}" tabindex="0" title="View the full record">'
-        f'<td class="agent-cell"><a class="agent-name" href="#{esc(rec["id"])}">'
-        f"{esc(rec.get('name'))}</a></td>"
+        f'<td class="agent-cell"><span class="ident mid">{logo_html(operator, "sm")}'
+        f'<a class="agent-name" href="#{esc(rec["id"])}">{esc(rec.get("name"))}</a></span></td>'
         f'<td data-label="Operator">{esc(operator)}</td>'
         f'<td data-label="Category">{esc(humanize(rec.get("category")))}</td>'
         f'<td data-label="Tier">{badge(tier)}</td>'
@@ -420,7 +462,7 @@ def render_detail(rec):
     ]
     head = (
         '<div class="detail-head">'
-        f"<h2>{esc(rec.get('name'))} {badge(tier)}</h2>"
+        f'<div class="ident mid">{logo_html(op_name, "lg")}<h2>{esc(rec.get("name"))} {badge(tier)}</h2></div>'
         f'<p class="detail-meta">{" &middot; ".join(meta_bits)}</p>'
         f'<p class="purpose">{esc(rec.get("purpose"))}</p>'
         "</div>"

@@ -36,6 +36,9 @@ a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 nav.top{display:flex;gap:22px;font-size:14.5px;font-weight:600;margin-bottom:44px}
 nav.top .sp{flex:1}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:center}
+.hero-art{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--border)}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:28px}.hero-art{order:2;max-width:560px}}
 .hero h1{font-size:42px;margin:0 0 10px;letter-spacing:-.02em;line-height:1.15}
 .hero .tagline{color:var(--muted);font-size:19px;margin:0 0 18px;max-width:700px}
 .hero p{max-width:700px}
@@ -68,6 +71,8 @@ footer{border-top:1px solid var(--border);margin-top:48px;padding-top:18px;
 <nav class="top"><a href="dataset.html">Dataset</a><a href="agentdex.html">Agentdex</a><span class="sp"></span><a href="https://github.com/thedtripp/agent-fingerprints">GitHub</a></nav>
 
 <header class="hero">
+<div class="hero-grid">
+<div class="hero-text">
 <h1>Agent Fingerprints</h1>
 <p class="tagline">Every AI agent says who it is. This dataset checks.</p>
 <p>When an AI agent visits your site or calls your API, it introduces itself with a
@@ -84,6 +89,9 @@ is a word, never a bare percentage.</p>
 <a class="btn" href="agentdex.html">See the Agentdex</a>
 <a class="btn" href="https://github.com/thedtripp/agent-fingerprints">Get the data</a>
 <a class="btn" href="https://github.com/thedtripp/agent-fingerprints">★ Star Us on GitHub</a>
+</div>
+</div>
+<img class="hero-art" src="hero.jpg" width="1000" height="671" alt="A glass disc etched with a glowing amber fingerprint that dissolves into a network of connected nodes">
 </div>
 </header>
 
