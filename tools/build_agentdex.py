@@ -23,7 +23,7 @@ source and a tier are enough.
 Records the census does not list (the harness's HTTP clients and SDKs) are not
 counted in the progress figure; the page reports them separately.
 
-Usage: python3 tools/build_agentdex.py   (writes docs/agentdex.html)
+Usage: python3 tools/build_agentdex.py   (writes docs/agentdex.html and docs/badge-caught.svg)
 """
 
 import json
@@ -36,6 +36,7 @@ from build_preview import CSS, LOGO_FILES, esc, humanize, logo_html  # noqa: E40
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "agentdex.html"
+BADGE = ROOT / "docs" / "badge-caught.svg"
 RECENT = 10
 
 
@@ -280,6 +281,30 @@ Logos are monochrome marks from <a href="https://simpleicons.org">Simple Icons</
 </body></html>"""
 
 
+def render_badge(caught, total):
+    """A flat, shields-style SVG for the README: how many census agents are caught.
+
+    Built locally so the README depends on no badge service, and regenerated with
+    the page, so CI's stale-docs check keeps it current.
+    """
+    label, message = "agents caught", f"{caught} / {total}"
+    lw, mw = 14 + round(len(label) * 6.1), 14 + round(len(message) * 6.9)
+    w = lw + mw
+    text = f"{label}: {message}"
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="20" role="img" aria-label="{esc(text)}">'
+        f"<title>{esc(text)}</title>"
+        '<linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/>'
+        '<stop offset="1" stop-opacity=".1"/></linearGradient>'
+        f'<clipPath id="r"><rect width="{w}" height="20" rx="3" fill="#fff"/></clipPath>'
+        f'<g clip-path="url(#r)"><rect width="{lw}" height="20" fill="#555"/>'
+        f'<rect x="{lw}" width="{mw}" height="20" fill="#2da44e"/><rect width="{w}" height="20" fill="url(#s)"/></g>'
+        '<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">'
+        f'<text x="{lw / 2:.1f}" y="14">{esc(label)}</text>'
+        f'<text x="{lw + mw / 2:.1f}" y="14">{esc(message)}</text></g></svg>\n'
+    )
+
+
 def main():
     census = json.loads((ROOT / "data" / "census.json").read_text())["entries"]
     records = json.loads((ROOT / "data" / "agents.json").read_text())
@@ -290,6 +315,7 @@ def main():
     outside = sum(1 for rec in records if rec["id"] not in matched_ids)
     OUT.write_text(render(rows, len(records), outside), encoding="utf-8")
     _, counts, _ = summarize(rows)
+    BADGE.write_text(render_badge(counts["caught"], len(rows)), encoding="utf-8")
     print(f"wrote {OUT}: {counts['caught']} caught, {counts['seen'] + counts['caught']} seen, {len(rows)} known of {len(rows)}")
     return 0
 
