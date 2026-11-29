@@ -2104,5 +2104,643 @@
       "spoofing_notes": "A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, not the SDK, so use it to catch clients that claim a different stack.",
       "tier": "observed"
     }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "google-googlebot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-googlebot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not Googlebot alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Hostname masks published by Google: crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com.",
+        "suffixes": [
+          "*.googlebot.com",
+          "*.geo.googlebot.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Googlebot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+            "Googlebot/2.1 (+http://www.google.com/bot.html)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "Googlebot",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Crawls web content for Google Search, including Discover, Images, Video and News.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "google-googleother",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-googleother-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not GoogleOther alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Hostname masks published by Google: crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com.",
+        "suffixes": [
+          "*.googlebot.com",
+          "*.geo.googlebot.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "GoogleOther",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GoogleOther) Chrome/W.X.Y.Z Safari/537.36"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "GoogleOther",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Google's generic crawler, used by product teams to fetch publicly accessible content, for example one-off crawls for internal research and development.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "microsoft-bingbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://www.bing.com/toolbox/bingbot.json",
+        "snapshot_file": "data/ip-snapshots/microsoft-bingbot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Hostnames follow the pattern msnbot-<ip-with-dashes>.search.msn.com.",
+        "suffixes": [
+          "*.search.msn.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "bingbot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)"
+          ],
+          "source": "https://blogs.bing.com/webmaster/June-2010/Bing-crawler-bingbot-on-the-horizon"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "Bingbot",
+    "operator": {
+      "name": "Microsoft",
+      "url": "https://www.microsoft.com"
+    },
+    "purpose": "Crawls web content for the Bing search index.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+      "https://www.bing.com/toolbox/bingbot.json",
+      "https://blogs.bing.com/webmaster/June-2010/Bing-crawler-bingbot-on-the-horizon"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "training-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "amazon-amazonbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://developer.amazon.com/amazonbot/ip-addresses/",
+        "snapshot_file": "data/ip-snapshots/amazon-amazonbot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."
+      },
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Amazonbot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1) Chrome/W.X.Y.Z Safari/537.36"
+          ],
+          "source": "https://developer.amazon.com/amazonbot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "Amazonbot",
+    "operator": {
+      "name": "Amazon",
+      "url": "https://www.amazon.com"
+    },
+    "purpose": "Crawls web content to improve Amazon products and services; crawled content may be used to train Amazon AI models.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developer.amazon.com/amazonbot"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP list.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "amazon-amzn-searchbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://developer.amazon.com/amazonbot/searchbot-ip-addresses/",
+        "snapshot_file": "data/ip-snapshots/amazon-amzn-searchbot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."
+      },
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Amzn-SearchBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amzn-SearchBot/0.1) Chrome/W.X.Y.Z Safari/537.36"
+          ],
+          "source": "https://developer.amazon.com/amazonbot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "Amzn-SearchBot",
+    "operator": {
+      "name": "Amazon",
+      "url": "https://www.amazon.com"
+    },
+    "purpose": "Crawls web content for search experiences in Amazon products and services, such as Alexa. Amazon states it does not crawl content for generative AI model training.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developer.amazon.com/amazonbot"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP list.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "amazon-amzn-user",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://developer.amazon.com/amazonbot/live-ip-addresses/",
+        "snapshot_file": "data/ip-snapshots/amazon-amzn-user-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."
+      },
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Amzn-User/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amzn-User/0.1) Chrome/W.X.Y.Z Safari/537.36"
+          ],
+          "source": "https://developer.amazon.com/amazonbot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "Amzn-User",
+    "operator": {
+      "name": "Amazon",
+      "url": "https://www.amazon.com"
+    },
+    "purpose": "Fetches live information from the web on behalf of users, for example to answer Alexa queries that require up-to-date information. Amazon states it does not crawl content for generative AI model training.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developer.amazon.com/amazonbot"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP list.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "yandex-yandexbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Yandex does not publish an IP list; its robots use frequently changing addresses in AS13238, AS208722 and AS212066. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The reverse-DNS hostname must end in yandex.ru, yandex.net or yandex.com and forward-resolve to the source IP.",
+        "suffixes": [
+          "*.yandex.ru",
+          "*.yandex.net",
+          "*.yandex.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "YandexBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)",
+            "Mozilla/5.0 (compatible; YandexBot/3.0; MirrorDetector; +http://yandex.com/bots)"
+          ],
+          "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "YandexBot",
+    "operator": {
+      "name": "Yandex",
+      "url": "https://yandex.com"
+    },
+    "purpose": "Crawls web content for the Yandex search index.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "pinterest-pinterestbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Pinterest publishes no IP feed; its addresses are dynamic (US crawling uses 54.236.1.0/24, but Pinterest says not to hard-code it). Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The reverse-DNS hostname must end in pinterest.com or pinterestcrawler.com and forward-resolve to the source IP.",
+        "suffixes": [
+          "*.pinterest.com",
+          "*.pinterestcrawler.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Pinterestbot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; Pinterestbot/1.0; +https://www.pinterest.com/bot.html)",
+            "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/41.0.2272.96 Mobile Safari/537.36 (compatible; Pinterestbot/1.0; +https://www.pinterest.com/bot.html)"
+          ],
+          "source": "https://help.pinterest.com/en/business/article/pinterest-crawler"
+        },
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Pinterest/\\d+\\.\\d+",
+          "samples": [
+            "Pinterest/0.2 (+https://www.pinterest.com/bot.html)"
+          ],
+          "source": "https://help.pinterest.com/en/business/article/pinterest-crawler"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "Pinterestbot",
+    "operator": {
+      "name": "Pinterest",
+      "url": "https://www.pinterest.com"
+    },
+    "purpose": "Crawls public websites to index their content for Pinterest.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://help.pinterest.com/en/business/article/pinterest-crawler",
+      "https://developers.pinterest.com/docs/reference/control-pinterestbot-access-to-your-site/"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "seznam-seznambot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://search.seznam.cz/ipranges/seznambot.json",
+        "snapshot_file": "data/ip-snapshots/seznam-seznambot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "PTR records follow the pattern fulltextrobot-<ip-with-dashes>.seznam.cz.",
+        "suffixes": [
+          "*.seznam.cz"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "SeznamBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; SeznamBot/4.0; +https://o-seznam.cz/napoveda/vyhledavani/en/seznambot-crawler/)"
+          ],
+          "source": "https://o-seznam.cz/napoveda/vyhledavani/en/seznambot-crawler/"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "SeznamBot",
+    "operator": {
+      "name": "Seznam.cz",
+      "url": "https://www.seznam.cz"
+    },
+    "purpose": "Crawls web content for the Seznam.cz search engine.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://o-seznam.cz/napoveda/vyhledavani/en/seznambot-crawler/"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
   }
 ]
