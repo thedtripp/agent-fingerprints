@@ -205,6 +205,19 @@ def render(rows, total_records, outside):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agentdex — Agent Fingerprints</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent Fingerprints">
+<meta property="og:url" content="https://www.ddtripp.com/agent-fingerprints/agentdex.html">
+<meta property="og:title" content="Agentdex — Agent Fingerprints">
+<meta property="og:description" content="Coverage dashboard for AI agent fingerprints: which agents are known, seen in captures, or caught with a complete, sourced record.">
+<meta property="og:image" content="https://www.ddtripp.com/agent-fingerprints/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glass disc etched with a glowing amber fingerprint that dissolves into a network of connected nodes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agentdex — Agent Fingerprints">
+<meta name="twitter:description" content="Coverage dashboard for AI agent fingerprints: which agents are known, seen in captures, or caught with a complete, sourced record.">
+<meta name="twitter:image" content="https://www.ddtripp.com/agent-fingerprints/og-image.jpg">
 <style>{CSS}{EXTRA_CSS}</style></head><body>
 <div class="wrap">
 <nav class="top"><a href="dataset.html">&larr; Dataset</a></nav>
