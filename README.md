@@ -5,6 +5,8 @@
 [![Records](docs/badge-records.svg)](https://www.ddtripp.com/agent-fingerprints/dataset.html)
 [![License](docs/badge-license.svg)](LICENSE)
 
+**[Website](https://www.ddtripp.com/agent-fingerprints/) · [Browse the dataset](https://www.ddtripp.com/agent-fingerprints/dataset.html) · [Agentdex](https://www.ddtripp.com/agent-fingerprints/agentdex.html) · [See what your own client reveals](https://www.ddtripp.com/plzbot.me/)**
+
 An open dataset of fingerprints for AI agent traffic. One record per agent, joining every public signal that identifies it: user-agent patterns, published IP ranges and rDNS rules, header behavior, TLS (JA4) and HTTP/2 fingerprints, Web Bot Auth signing, and MCP client identity.
 
 ## Why this exists
@@ -45,14 +47,14 @@ Supporting pieces in this repo:
 - `schema/agent.schema.json` is the record format (JSON Schema, draft 2020-12). If you build tooling on the dataset, validate against it.
 - `python3 tools/validate.py` checks the dataset itself: schema conformance, canonical file format, that every user-agent pattern matches at least one real sample, that every IP feed has a snapshot on disk, and that TLS capture status agrees with the data. CI runs it, plus `python3 -m unittest discover -s tests`, on every push.
 - `data/ip-snapshots/` holds each IP feed verbatim as of a date, so a claim can be checked against the feed as it was. `python3 tools/snapshot_feeds.py` refreshes them and reports drift; it never edits `last_verified`, because a fetched feed is not a human re-reading the vendor's docs.
-- `docs/index.html` is the landing page. `docs/dataset.html` is the dataset as a browsable page, an index table plus one card per agent; regenerate it with `python3 tools/build_preview.py`.
-- `docs/agentdex.html` is the coverage dashboard (see below). Regenerate it with `python3 tools/build_agentdex.py`.
+- `docs/index.html` is the [landing page](https://www.ddtripp.com/agent-fingerprints/). `docs/dataset.html` is the [dataset as a browsable page](https://www.ddtripp.com/agent-fingerprints/dataset.html), an index table plus one card per agent; regenerate it with `python3 tools/build_preview.py`.
+- `docs/agentdex.html` is the [coverage dashboard](https://www.ddtripp.com/agent-fingerprints/agentdex.html) (see below). Regenerate it with `python3 tools/build_agentdex.py`.
 - `python3 tools/import_plzbot.py <export.json>` merges observed fingerprints captured by a [plzbot.me](https://github.com/thedtripp/plzbot.me) deployment into the dataset (add `--dry-run` to preview the merge). It also reads MCP `initialize` handshakes into a record's `mcp` section (`--create-mcp-clients` adds records for MCP clients not yet in the dataset) and tallies census sightings. Visitor IP addresses and hostnames in an export are never read or stored.
 - `python3 tools/capture_harness.py` drives a matrix of HTTP clients and AI SDKs (curl, Python requests/httpx/aiohttp, Node fetch/https, Go, Java, Playwright Chromium, and the OpenAI, Anthropic, LangChain and LlamaIndex SDKs) through a plzbot fingerprint endpoint and writes summaries only. `python3 tools/promote_captures.py <manifest>` turns a reviewed manifest into `automation-stack` and `framework-identity` records, each pinned to the client version that produced it. Run `--list` for the matrix.
 
 ## Agentdex
 
-Crawlers cannot be summoned, only encountered, so `docs/agentdex.html` tracks every agent in the census (`data/census.json`, seeded from the MIT-licensed [ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt) list; a census entry says an agent is reported to exist, not that anything is known about it) as **known** (in the census, never seen), **seen** (spotted in plzbot captures, or a record exists but is incomplete) or **caught** (a complete, sourced record: a verified tier, a user-agent sample, and a way to verify a claim). It is the dataset's coverage dashboard.
+Crawlers cannot be summoned, only encountered, so the [Agentdex](https://www.ddtripp.com/agent-fingerprints/agentdex.html) (`docs/agentdex.html`) tracks every agent in the census (`data/census.json`, seeded from the MIT-licensed [ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt) list; a census entry says an agent is reported to exist, not that anything is known about it) as **known** (in the census, never seen), **seen** (spotted in plzbot captures, or a record exists but is incomplete) or **caught** (a complete, sourced record: a verified tier, a user-agent sample, and a way to verify a claim). It is the dataset's coverage dashboard.
 
 ## Coverage
 
