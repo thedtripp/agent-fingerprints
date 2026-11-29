@@ -19,14 +19,17 @@ Source shapes (from thedtripp/plzbot.me, src/server/admin.ts):
 An export file may be a bare array, a list-endpoint object, or such an
 object/array with detail docs appended (under "details" or in the array).
 
-MCP handshakes: an export item whose doc carries a `derived.mcp_client`
-attribute (written by plzbot's /mcp endpoint when a client sends `initialize`)
-holds the client's self-declared name, version, protocol version and
-capabilities. Those go into the matching record's identity.mcp, together with
-a capability fingerprint (sorted capability names plus their true flags, e.g.
-"elicitation;roots{listChanged};sampling"). They are claims by the client, so
-they are recorded as observed, never as vendor-declared. List-endpoint rows
-carry no doc, so MCP data needs the detail documents.
+MCP handshakes: plzbot's /mcp endpoint stores each `initialize` request with
+a `server.mcp[]` observation group (plzbot schema 1.1.0): mcp.client_info.name,
+.version, .title, mcp.protocol_version, mcp.capabilities (raw = the verbatim
+params, normalized = sorted capability keys), mcp.transport and, when known,
+mcp.bridge. These are the client's own claims, kept separate from measured
+signals in plzbot, and they go into the matching record's identity.mcp with a
+capability fingerprint (sorted capability names plus their true flags, e.g.
+"elicitation;roots{listChanged};sampling"). A handshake that arrives through a
+bridge (mcp.bridge set, e.g. mcp-remote) still contributes the client's claims,
+but its JA4 and user agent describe the bridge, so they are never merged.
+List-endpoint rows carry no doc, so MCP data needs the detail documents.
 
 Merging is OBSERVED data only: declared user_agents entries are never
 modified. A matched fingerprint contributes its JA4 / HTTP/2 fingerprint
@@ -161,12 +164,7 @@ def extract(item):
 
     http2 = _http2_fingerprint(doc) if doc else None
 
-    mcp = None
-    for attr in doc.get("derived") or []:
-        if isinstance(attr, dict) and attr.get("id") == "derived.mcp_client":
-            value = attr.get("value")
-            if isinstance(value, dict) and isinstance(value.get("name"), str) and value["name"]:
-                mcp = value
+    mcp = _mcp_claims(doc)
 
     stamp = item.get("seen_at")
     if not (isinstance(stamp, str) and stamp):
@@ -180,21 +178,68 @@ def extract(item):
             "visit_id": visit_id}
 
 
-def capability_fingerprint(caps):
-    """Canonical string for an MCP capabilities object, or None when empty.
+MAX_MCP_PARTS = 50
+MAX_MCP_TEXT = 100
 
-    Sorted top-level capability names; each followed by its sorted true flags
-    in braces. {"roots": {"listChanged": true}, "sampling": {}} becomes
-    "roots{listChanged};sampling".
+
+def _short(value, limit=MAX_MCP_TEXT):
+    return value[:limit] if isinstance(value, str) and value else None
+
+
+def _mcp_claims(doc):
+    """The client's declared MCP identity from a doc's server.mcp[] group, or None.
+
+    Everything here is client-chosen text that plzbot stores verbatim, so
+    strings are capped and only capability names and true flags survive.
     """
+    obs = {o.get("id"): o for o in (doc.get("server") or {}).get("mcp") or []
+           if isinstance(o, dict) and o.get("status") == "observed"}
+
+    def text(obs_id):
+        o = obs.get(obs_id)
+        return _short(o.get("raw")) if o else None
+
+    name = text("mcp.client_info.name")
+    if not name:
+        return None
+    caps = None
+    cap_obs = obs.get("mcp.capabilities")
+    if cap_obs:
+        raw = cap_obs.get("raw")
+        raw_caps = raw.get("capabilities") if isinstance(raw, dict) else None
+        if isinstance(raw_caps, dict):
+            caps = raw_caps
+        elif isinstance(cap_obs.get("normalized"), list):
+            caps = cap_obs["normalized"]
+    return {"name": name, "version": text("mcp.client_info.version"), "title": text("mcp.client_info.title"),
+            "capabilities": caps, "transport": text("mcp.transport") or "streamable-http",
+            "bridge": text("mcp.bridge")}
+
+
+def capability_fingerprint(caps):
+    """Canonical string for an MCP capabilities value, or None when empty.
+
+    From the raw capabilities object: sorted capability names, each followed
+    by its sorted true flags in braces, with `experimental` expanded to
+    experimental.<key> as plzbot does. {"roots": {"listChanged": true},
+    "sampling": {}} becomes "roots{listChanged};sampling". A list of already
+    normalized capability keys (plzbot's normalized form) is joined as is.
+    """
+    if isinstance(caps, list):
+        keys = sorted(_short(k) for k in caps if _short(k))[:MAX_MCP_PARTS]
+        return ";".join(keys) or None
     if not isinstance(caps, dict) or not caps:
         return None
     parts = []
-    for name in sorted(caps):
+    for name in caps:
         value = caps[name]
-        flags = sorted(k for k, v in value.items() if v is True) if isinstance(value, dict) else []
-        parts.append(name + ("{" + ",".join(flags) + "}" if flags else ""))
-    return ";".join(parts)
+        if name == "experimental" and isinstance(value, dict):
+            parts.extend(f"experimental.{_short(k)}" for k in value if _short(k))
+            continue
+        flags = sorted(_short(k) for k, v in value.items() if v is True and _short(k)) if isinstance(value, dict) else []
+        if _short(name):
+            parts.append(_short(name) + ("{" + ",".join(flags) + "}" if flags else ""))
+    return ";".join(sorted(parts)[:MAX_MCP_PARTS]) or None
 
 
 def slug(text):
@@ -303,8 +348,9 @@ def merge_mcp(record, mcp, stats):
     cap = capability_fingerprint(mcp.get("capabilities"))
     if cap:
         block["capability_fingerprint"] = cap
-    if "streamable-http" not in block.setdefault("transports", []):
-        block["transports"].append("streamable-http")
+    transport = mcp.get("transport") or "streamable-http"
+    if transport not in block.setdefault("transports", []):
+        block["transports"].append(transport)
     if block != before:
         stats["mcp_merged"] += 1
     sources = record.setdefault("sources", [])
@@ -322,7 +368,7 @@ def merge(records, extracted, create_mcp=False):
     """
     stats = {"read": len(extracted), "matched": 0, "tls_merged": 0,
              "ua_entries_added": 0, "unmatched": 0, "harness_owned": 0,
-             "mcp_merged": 0, "mcp_created": 0}
+             "mcp_merged": 0, "mcp_created": 0, "mcp_bridged": 0}
     candidates = []
     seen_candidates = set()
 
@@ -371,6 +417,10 @@ def merge(records, extracted, create_mcp=False):
         identity = record.setdefault("identity", {})
         if mcp:
             merge_mcp(record, mcp, stats)
+            if mcp.get("bridge"):
+                # The JA4 and user agent are the bridge's (e.g. mcp-remote), not the client's.
+                stats["mcp_bridged"] += 1
+                continue
 
         # --- TLS layer (observed) ---
         tls = identity.get("tls")
@@ -509,7 +559,7 @@ def main() -> int:
     print(f"tls merges: {stats['tls_merged']}  observed UA entries added: "
           f"{stats['ua_entries_added']}")
     print(f"mcp handshakes merged: {stats['mcp_merged']}  mcp clients created: "
-          f"{stats['mcp_created']}")
+          f"{stats['mcp_created']}  via a bridge (TLS not merged): {stats['mcp_bridged']}")
     print(f"dataset changed: {changed}")
 
     if args.dry_run:

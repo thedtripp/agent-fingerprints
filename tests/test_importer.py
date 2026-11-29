@@ -78,13 +78,23 @@ class Privacy(unittest.TestCase):
 class Mcp(unittest.TestCase):
     CAPS = {"roots": {"listChanged": True}, "sampling": {}, "elicitation": {}}
 
-    def doc_item(self, name="shiny-client", version="1.2.3", caps=None):
+    def doc_item(self, name="shiny-client", version="1.2.3", caps=None, bridge=None, ja4="t13d1516h2_cccccccccccc_dddddddddddd"):
+        """A detail doc shaped like plzbot 1.1.0's collectMcpHandshake output (server.mcp[])."""
+        caps = self.CAPS if caps is None else caps
+        keys = sorted(k for k in caps if k != "experimental") + sorted(f"experimental.{k}" for k in caps.get("experimental", {}))
+
+        def obs(obs_id, raw, normalized=None, status="observed"):
+            return {"id": obs_id, "category": "mcp", "source": "server", "status": status,
+                    "raw": raw, "normalized": raw if normalized is None else normalized}
+        mcp = [obs("mcp.client_info.name", name), obs("mcp.client_info.version", version),
+               obs("mcp.protocol_version", "2025-06-18"),
+               obs("mcp.capabilities", {"protocolVersion": "2025-06-18", "capabilities": caps,
+                                        "clientInfo": {"name": name, "version": version}}, keys),
+               obs("mcp.transport", "streamable-http")]
+        if bridge:
+            mcp.append(obs("mcp.bridge", bridge))
         return {"id": "22222222-2222-2222-2222-222222222222", "seen_at": "2026-11-21T09:00:00Z", "kind": "mcp",
-                "doc": {"derived": [
-                    {"id": "derived.ja4", "value": "t13d1516h2_cccccccccccc_dddddddddddd"},
-                    {"id": "derived.mcp_client", "value": {"name": name, "version": version, "title": None,
-                                                           "protocolVersion": "2025-06-18",
-                                                           "capabilities": caps if caps is not None else self.CAPS}}]}}
+                "doc": {"server": {"mcp": mcp}, "derived": [{"id": "derived.ja4", "value": ja4}]}}
 
     def test_capability_fingerprint_is_canonical(self):
         self.assertEqual(imp.capability_fingerprint(self.CAPS), "elicitation;roots{listChanged};sampling")
@@ -125,6 +135,53 @@ class Mcp(unittest.TestCase):
             run(records, [self.doc_item()], create_mcp=True)
             ok, out = imp.validates(repo.root, records)
             self.assertTrue(ok, out)
+
+    def test_experimental_capabilities_are_expanded_like_plzbot(self):
+        caps = {"experimental": {"zeta": {}, "alpha": {}}, "sampling": {}}
+        self.assertEqual(imp.capability_fingerprint(caps), "experimental.alpha;experimental.zeta;sampling")
+
+    def test_normalized_key_list_is_accepted_when_raw_is_missing(self):
+        item = self.doc_item()
+        for o in item["doc"]["server"]["mcp"]:
+            if o["id"] == "mcp.capabilities":
+                o["raw"] = None
+        self.assertEqual(imp.extract(item)["mcp"]["capabilities"], ["elicitation", "roots", "sampling"])
+        self.assertEqual(imp.capability_fingerprint(["sampling", "roots"]), "roots;sampling")
+
+    def test_bridged_handshake_adds_claims_but_never_the_bridges_tls(self):
+        records = load_records()
+        run(records, [self.doc_item(ja4="t13d1516h2_clientaaaaaa_clientbbbbbb")], create_mcp=True)
+        stats, _, _ = run(records, [self.doc_item(version="9.9", bridge="mcp-remote", ja4="t13d5212h1_bridgeaaaaaa_bridgebbbbbb")])
+        rec = next(r for r in records if r["id"] == "mcp-shiny-client")
+        self.assertEqual(rec["identity"]["tls"]["ja4"], "t13d1516h2_clientaaaaaa_clientbbbbbb")
+        self.assertIn("9.9", rec["identity"]["mcp"]["client_info_versions_observed"])
+        self.assertEqual(stats["mcp_bridged"], 1)
+
+    def test_bridged_new_client_gets_no_tls_from_the_bridge(self):
+        records = load_records()
+        run(records, [self.doc_item(name="via-bridge", bridge="mcp-remote")], create_mcp=True)
+        rec = next(r for r in records if r["id"] == "mcp-via-bridge")
+        self.assertIsNone(rec["identity"]["tls"]["ja4"])
+        self.assertEqual(rec["identity"]["tls"]["capture_status"], "not-captured")
+
+    def test_unavailable_or_missing_name_is_not_an_mcp_client(self):
+        item = self.doc_item()
+        item["doc"]["server"]["mcp"][0]["status"] = "unavailable"
+        self.assertIsNone(imp.extract(item)["mcp"])
+        self.assertIsNone(imp.extract({"doc": {"server": {"mcp": []}, "derived": [{"id": "derived.ja4", "value": "t13d_x_y"}]}})["mcp"])
+
+    def test_old_derived_attribute_format_is_not_read(self):
+        item = {"doc": {"derived": [{"id": "derived.mcp_client", "value": {"name": "ghost"}}]}}
+        self.assertIsNone(imp.extract(item))
+
+    def test_hostile_claims_are_capped(self):
+        caps = {f"cap{i}": {"flag": True, "x" * 300: True} for i in range(200)}
+        item = self.doc_item(name="n" * 500, caps=caps)
+        claims = imp.extract(item)["mcp"]
+        self.assertEqual(len(claims["name"]), 100)
+        fp = imp.capability_fingerprint(claims["capabilities"])
+        self.assertLessEqual(len(fp.split(";")), 50)
+        self.assertNotIn("x" * 101, fp)
 
 
 class Sightings(unittest.TestCase):
