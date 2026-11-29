@@ -569,6 +569,19 @@ def main():
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Fingerprints — dataset preview</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent Fingerprints">
+<meta property="og:url" content="https://www.ddtripp.com/agent-fingerprints/dataset.html">
+<meta property="og:title" content="Agent Fingerprints — dataset">
+<meta property="og:description" content="Browse the open dataset of AI agent fingerprints: user agents, IP feeds, TLS/JA4 and MCP client identity, one sourced record per agent.">
+<meta property="og:image" content="https://www.ddtripp.com/agent-fingerprints/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glass disc etched with a glowing amber fingerprint that dissolves into a network of connected nodes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent Fingerprints — dataset">
+<meta name="twitter:description" content="Browse the open dataset of AI agent fingerprints: user agents, IP feeds, TLS/JA4 and MCP client identity, one sourced record per agent.">
+<meta name="twitter:image" content="https://www.ddtripp.com/agent-fingerprints/og-image.jpg">
 <style>{CSS}</style></head><body>
 <div class="wrap">
 <header class="page">
