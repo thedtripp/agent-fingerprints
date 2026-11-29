@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate a static HTML preview of the Agent Fingerprints dataset.
 
-Reads data/agents.json and writes docs/index.html: a header with dataset
+Reads data/agents.json and writes docs/dataset.html: a header with dataset
 stats, a searchable index (one row per agent, with verification tier badges
 and signal-coverage dots), and a drill-down detail view per agent with
 declared identity, observed identity, verification, sources, and raw JSON.
@@ -9,7 +9,7 @@ declared identity, observed identity, verification, sources, and raw JSON.
 The output is a single self-contained file: all CSS and JS are inline, there
 are no external assets, and it works from file:// and on GitHub Pages.
 View switching is done in JavaScript and deep-links via the URL hash
-(e.g. index.html#openai-gptbot).
+(e.g. dataset.html#openai-gptbot).
 """
 import html
 import json
@@ -17,7 +17,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "agents.json"
-OUT = ROOT / "docs" / "index.html"
+OUT = ROOT / "docs" / "dataset.html"
 
 TIER_ORDER = ["vendor-verified", "documented", "observed", "unverified", "disputed"]
 
