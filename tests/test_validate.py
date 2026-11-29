@@ -44,6 +44,17 @@ class Failures(unittest.TestCase):
             next(r for r in rs if r["id"] == "openai-gptbot")["identity"]["ip_ranges"]["snapshot_file"] = None
         self.assertIn("no snapshot_file", self.check(mutate))
 
+    def test_aws_style_ip_prefix_snapshots_are_accepted(self):
+        # Amazon's searchbot feed uses "ip_prefix" rather than "ipv4Prefix".
+        with TempRepo() as repo:
+            snap = repo.root / "data" / "ip-snapshots" / "openai-gptbot-2026-11-28.json"
+            snap.write_text('{"prefixes": [{"ip_prefix": "3.82.67.224/32"}]}')
+            failures, _, _ = validate.check(repo.root)
+            self.assertEqual(failures, [])
+            snap.write_text('{"prefixes": [{"something_else": "3.82.67.224/32"}]}')
+            failures, _, _ = validate.check(repo.root)
+            self.assertTrue(any("holds no CIDR prefixes" in f for f in failures))
+
     def test_vendor_verified_needs_a_method(self):
         def mutate(rs):
             next(r for r in rs if r["id"] == "openai-gptbot")["verification"]["methods"] = []

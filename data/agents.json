@@ -1,1 +1,2746 @@
-[{"category":"training-crawler","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-27","id":"openai-gptbot","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://openai.com/gptbot.json","snapshot_file":"data/ip-snapshots/openai-gptbot-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current feed."},"mcp":null,"rdns":null,"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-27","pattern":"GPTBot/\\d+\\.\\d+","samples":["Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot"],"source":"https://developers.openai.com/api/docs/bots"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-27","name":"GPTBot","operator":{"name":"OpenAI","url":"https://openai.com"},"purpose":"Collects web content for OpenAI model training.","robots":{"control_token":null,"honors_robots_txt":true},"sources":["https://developers.openai.com/api/docs/bots"],"status":"active","verification":{"methods":["ip-feed"],"spoofing_notes":"UA is trivially spoofed; rely on the IP feed.","tier":"vendor-verified"}},{"category":"training-crawler","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-27","id":"anthropic-claudebot","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://claude.com/crawling/bots.json","snapshot_file":"data/ip-snapshots/anthropic-claudebot-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current feed. The feed is shared by Anthropic's bots and does not say which of the three Anthropic bots a range belongs to."},"mcp":null,"rdns":null,"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-27","pattern":"ClaudeBot/\\d+\\.\\d+","samples":["Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)"],"source":"https://claude.com/crawling/bots.json"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-27","name":"ClaudeBot","operator":{"name":"Anthropic","url":"https://www.anthropic.com"},"purpose":"Collects web content for Anthropic model training.","robots":{"control_token":null,"honors_robots_txt":null},"sources":["https://claude.com/crawling/bots.json"],"status":"active","verification":{"methods":["ip-feed"],"spoofing_notes":"UA is trivially spoofed; rely on the IP feed.","tier":"vendor-verified"}},{"category":"training-crawler","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-27","id":"commoncrawl-ccbot","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://index.commoncrawl.org/ccbot.json","snapshot_file":"data/ip-snapshots/commoncrawl-ccbot-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."},"mcp":null,"rdns":{"notes":"IPv4.","suffixes":["*.crawl.commoncrawl.org"]},"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-27","pattern":"CCBot/\\d+\\.\\d+","samples":["CCBot/2.0 (https://commoncrawl.org/faq/)"],"source":"https://commoncrawl.org/faq/"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-27","name":"CCBot","operator":{"name":"Common Crawl","url":"https://commoncrawl.org"},"purpose":"Collects web content for the Common Crawl open corpus.","robots":{"control_token":null,"honors_robots_txt":null},"sources":["https://commoncrawl.org/faq/"],"status":"active","verification":{"methods":["ip-feed","fcrdns"],"spoofing_notes":"UA is trivially spoofed; rely on the IP feed or FCrDNS.","tier":"vendor-verified"}},{"category":"search-crawler","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-27","id":"perplexity-perplexitybot","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://perplexity.ai/perplexitybot.json","snapshot_file":"data/ip-snapshots/perplexity-perplexitybot-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current feed."},"mcp":null,"rdns":null,"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-27","pattern":"PerplexityBot/\\d+\\.\\d+","samples":["Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)"],"source":"https://docs.perplexity.ai/docs/resources/perplexity-crawlers"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-27","name":"PerplexityBot","operator":{"name":"Perplexity","url":"https://perplexity.ai"},"purpose":"Crawls web content to build the search index for Perplexity's AI search product.","robots":{"control_token":null,"honors_robots_txt":null},"sources":["https://docs.perplexity.ai/docs/resources/perplexity-crawlers"],"status":"active","verification":{"methods":["ip-feed"],"spoofing_notes":"UA is trivially spoofed; rely on the IP feed.","tier":"vendor-verified"}},{"category":"user-fetcher","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-27","id":"perplexity-perplexity-user","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://perplexity.ai/perplexity-user.json","snapshot_file":"data/ip-snapshots/perplexity-perplexity-user-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current feed."},"mcp":null,"rdns":null,"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-27","pattern":"Perplexity-User/\\d+\\.\\d+","samples":[],"source":"https://docs.perplexity.ai/docs/resources/perplexity-crawlers"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-27","name":"Perplexity-User","operator":{"name":"Perplexity","url":"https://perplexity.ai"},"purpose":"Fetches pages in response to user queries in Perplexity.","robots":{"control_token":null,"honors_robots_txt":false},"sources":["https://docs.perplexity.ai/docs/resources/perplexity-crawlers"],"status":"active","verification":{"methods":["ip-feed"],"spoofing_notes":"UA is trivially spoofed; rely on the IP feed.","tier":"vendor-verified"}},{"category":"user-fetcher","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-27","id":"openai-chatgpt-user","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://openai.com/chatgpt-user.json","snapshot_file":"data/ip-snapshots/openai-chatgpt-user-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current feed."},"mcp":null,"rdns":null,"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-27","pattern":"ChatGPT-User/\\d+\\.\\d+","samples":[],"source":"https://developers.openai.com/api/docs/bots"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-27","name":"ChatGPT-User","operator":{"name":"OpenAI","url":"https://openai.com"},"purpose":"Fetches pages in response to user requests in ChatGPT.","robots":{"control_token":null,"honors_robots_txt":null},"sources":["https://developers.openai.com/api/docs/bots"],"status":"active","verification":{"methods":["ip-feed"],"spoofing_notes":"UA is trivially spoofed; rely on the IP feed.","tier":"vendor-verified"}},{"category":"search-crawler","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-27","id":"openai-oai-searchbot","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://openai.com/searchbot.json","snapshot_file":"data/ip-snapshots/openai-oai-searchbot-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current feed."},"mcp":null,"rdns":null,"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-27","pattern":"OAI-SearchBot/\\d+\\.\\d+","samples":[],"source":"https://developers.openai.com/api/docs/bots"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-27","name":"OAI-SearchBot","operator":{"name":"OpenAI","url":"https://openai.com"},"purpose":"Crawls web content for OpenAI's search features.","robots":{"control_token":null,"honors_robots_txt":null},"sources":["https://developers.openai.com/api/docs/bots"],"status":"active","verification":{"methods":["ip-feed"],"spoofing_notes":"UA is trivially spoofed; rely on the IP feed.","tier":"vendor-verified"}},{"category":"user-fetcher","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-27","id":"anthropic-claude-user","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://claude.com/crawling/bots.json","snapshot_file":"data/ip-snapshots/anthropic-claude-user-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current feed. The feed is shared by Anthropic's bots and does not say which of the three Anthropic bots a range belongs to."},"mcp":null,"rdns":null,"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-27","pattern":"Claude-User/\\d+\\.\\d+","samples":["Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)"],"source":"https://claude.com/crawling/bots.json"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-27","name":"Claude-User","operator":{"name":"Anthropic","url":"https://www.anthropic.com"},"purpose":"Fetches pages in response to user requests in Claude.","robots":{"control_token":null,"honors_robots_txt":null},"sources":["https://claude.com/crawling/bots.json"],"status":"active","verification":{"methods":["ip-feed"],"spoofing_notes":"UA is trivially spoofed; rely on the IP feed.","tier":"vendor-verified"}},{"category":"user-fetcher","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-27","id":"mistral-mistralai-user","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://mistral.ai/mistralai-user-ips.json","snapshot_file":"data/ip-snapshots/mistral-mistralai-user-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current feed."},"mcp":null,"rdns":null,"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-27","pattern":"MistralAI-User/\\d+\\.\\d+","samples":[],"source":"https://docs.mistral.ai/robots"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-27","name":"MistralAI-User","operator":{"name":"Mistral AI","url":"https://mistral.ai"},"purpose":"Fetches pages for user actions in Le Chat.","robots":{"control_token":null,"honors_robots_txt":null},"sources":["https://docs.mistral.ai/robots"],"status":"active","verification":{"methods":["ip-feed"],"spoofing_notes":"UA is trivially spoofed; rely on the IP feed.","tier":"vendor-verified"}},{"category":"user-fetcher","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-27","id":"duckduckgo-duckassistbot","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://duckduckgo.com/duckassistbot.json","snapshot_file":"data/ip-snapshots/duckduckgo-duckassistbot-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current feed."},"mcp":null,"rdns":null,"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-27","pattern":"DuckAssistBot/\\d+\\.\\d+","samples":["DuckAssistBot/1.2; (+http://duckduckgo.com/duckassistbot.html)"],"source":"https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-27","name":"DuckAssistBot","operator":{"name":"DuckDuckGo","url":"https://duckduckgo.com"},"purpose":"Fetches pages in real time to generate AI answers for DuckDuckGo; never trains models.","robots":{"control_token":null,"honors_robots_txt":null},"sources":["https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot"],"status":"active","verification":{"methods":["ip-feed"],"spoofing_notes":"UA is trivially spoofed; rely on the IP feed.","tier":"vendor-verified"}},{"category":"search-crawler","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-27","id":"apple-applebot","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://search.developer.apple.com/applebot.json","snapshot_file":"data/ip-snapshots/apple-applebot-2026-11-28.json","verification_use":"A request claiming this UA is verified if FCrDNS confirms an *.applebot.apple.com hostname or its source IP is in the current feed."},"mcp":null,"rdns":{"notes":null,"suffixes":["*.applebot.apple.com"]},"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-27","pattern":"Applebot/\\d+\\.\\d+","samples":[],"source":"https://support.apple.com/en-us/119829"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-27","name":"Applebot","operator":{"name":"Apple","url":"https://www.apple.com"},"purpose":"Crawls web content for Apple's search features.","robots":{"control_token":null,"honors_robots_txt":null},"sources":["https://support.apple.com/en-us/119829"],"status":"active","verification":{"methods":["fcrdns","ip-feed"],"spoofing_notes":"UA is trivially spoofed; rely on FCrDNS or the IP feed.","tier":"vendor-verified"}},{"category":"search-crawler","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-28","id":"google-googlebot","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://developers.google.com/static/crawling/ipranges/common-crawlers.json","snapshot_file":"data/ip-snapshots/google-googlebot-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not Googlebot alone."},"mcp":null,"rdns":{"notes":"Hostname masks published by Google: crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com.","suffixes":["*.googlebot.com","*.geo.googlebot.com"]},"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-28","pattern":"Googlebot/\\d+\\.\\d+","samples":["Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)","Googlebot/2.1 (+http://www.google.com/bot.html)"],"source":"https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-28","name":"Googlebot","operator":{"name":"Google","url":"https://www.google.com"},"purpose":"Crawls web content for Google Search, including Discover, Images, Video and News.","robots":{"control_token":null,"honors_robots_txt":true},"sources":["https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"],"status":"active","verification":{"methods":["ip-feed","fcrdns"],"spoofing_notes":"UA is trivially spoofed; rely on the IP feed or FCrDNS.","tier":"vendor-verified"}},{"category":"search-crawler","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-28","id":"google-googleother","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://developers.google.com/static/crawling/ipranges/common-crawlers.json","snapshot_file":"data/ip-snapshots/google-googleother-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not GoogleOther alone."},"mcp":null,"rdns":{"notes":"Hostname masks published by Google: crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com.","suffixes":["*.googlebot.com","*.geo.googlebot.com"]},"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-28","pattern":"GoogleOther","samples":[],"source":"https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-28","name":"GoogleOther","operator":{"name":"Google","url":"https://www.google.com"},"purpose":"Google's generic crawler, used by product teams to fetch publicly accessible content, for example one-off crawls for internal research and development.","robots":{"control_token":null,"honors_robots_txt":true},"sources":["https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"],"status":"active","verification":{"methods":["ip-feed","fcrdns"],"spoofing_notes":"UA is trivially spoofed; rely on the IP feed or FCrDNS.","tier":"vendor-verified"}},{"category":"search-crawler","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-28","id":"microsoft-bingbot","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://www.bing.com/toolbox/bingbot.json","snapshot_file":"data/ip-snapshots/microsoft-bingbot-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."},"mcp":null,"rdns":{"notes":"Hostnames follow the pattern msnbot-<ip-with-dashes>.search.msn.com.","suffixes":["*.search.msn.com"]},"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-28","pattern":"bingbot/\\d+\\.\\d+","samples":[],"source":"https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-28","name":"Bingbot","operator":{"name":"Microsoft","url":"https://www.microsoft.com"},"purpose":"Crawls web content for the Bing search index.","robots":{"control_token":null,"honors_robots_txt":true},"sources":["https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0","https://www.bing.com/toolbox/bingbot.json"],"status":"active","verification":{"methods":["ip-feed","fcrdns"],"spoofing_notes":"UA is trivially spoofed; rely on the IP feed or FCrDNS.","tier":"vendor-verified"}},{"category":"training-crawler","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-28","id":"amazon-amazonbot","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://developer.amazon.com/amazonbot/ip-addresses/","snapshot_file":"data/ip-snapshots/amazon-amazonbot-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."},"mcp":null,"rdns":null,"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-28","pattern":"Amazonbot/\\d+\\.\\d+","samples":[],"source":"https://developer.amazon.com/amazonbot"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-28","name":"Amazonbot","operator":{"name":"Amazon","url":"https://www.amazon.com"},"purpose":"Crawls web content to improve Amazon products and services; crawled content may be used to train Amazon AI models.","robots":{"control_token":null,"honors_robots_txt":true},"sources":["https://developer.amazon.com/amazonbot"],"status":"active","verification":{"methods":["ip-feed"],"spoofing_notes":"UA is trivially spoofed; rely on the IP list.","tier":"vendor-verified"}},{"category":"search-crawler","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-28","id":"amazon-amzn-searchbot","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://developer.amazon.com/amazonbot/searchbot-ip-addresses/","snapshot_file":"data/ip-snapshots/amazon-amzn-searchbot-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."},"mcp":null,"rdns":null,"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-28","pattern":"Amzn-SearchBot/\\d+\\.\\d+","samples":[],"source":"https://developer.amazon.com/amazonbot"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-28","name":"Amzn-SearchBot","operator":{"name":"Amazon","url":"https://www.amazon.com"},"purpose":"Crawls web content for search experiences in Amazon products and services, such as Alexa. Amazon states it does not crawl content for generative AI model training.","robots":{"control_token":null,"honors_robots_txt":true},"sources":["https://developer.amazon.com/amazonbot"],"status":"active","verification":{"methods":["ip-feed"],"spoofing_notes":"UA is trivially spoofed; rely on the IP list.","tier":"vendor-verified"}},{"category":"user-fetcher","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-28","id":"amazon-amzn-user","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://developer.amazon.com/amazonbot/live-ip-addresses/","snapshot_file":"data/ip-snapshots/amazon-amzn-user-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."},"mcp":null,"rdns":null,"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-28","pattern":"Amzn-User/\\d+\\.\\d+","samples":[],"source":"https://developer.amazon.com/amazonbot"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-28","name":"Amzn-User","operator":{"name":"Amazon","url":"https://www.amazon.com"},"purpose":"Fetches live information from the web on behalf of users, for example to answer Alexa queries that require up-to-date information. Amazon states it does not crawl content for generative AI model training.","robots":{"control_token":null,"honors_robots_txt":false},"sources":["https://developer.amazon.com/amazonbot"],"status":"active","verification":{"methods":["ip-feed"],"spoofing_notes":"UA is trivially spoofed; rely on the IP list.","tier":"vendor-verified"}},{"category":"search-crawler","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-28","id":"yandex-yandexbot","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":null,"snapshot_file":null,"verification_use":"Yandex does not publish an IP list; its robots use frequently changing addresses in AS13238, AS208722 and AS212066. Verify by FCrDNS instead."},"mcp":null,"rdns":{"notes":"The reverse-DNS hostname must end in yandex.ru, yandex.net or yandex.com and forward-resolve to the source IP.","suffixes":["*.yandex.ru","*.yandex.net","*.yandex.com"]},"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-28","pattern":"YandexBot/\\d+\\.\\d+","samples":["Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)","Mozilla/5.0 (compatible; YandexBot/3.0; MirrorDetector; +http://yandex.com/bots)"],"source":"https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-28","name":"YandexBot","operator":{"name":"Yandex","url":"https://yandex.com"},"purpose":"Crawls web content for the Yandex search index.","robots":{"control_token":null,"honors_robots_txt":true},"sources":["https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"],"status":"active","verification":{"methods":["fcrdns"],"spoofing_notes":"UA is trivially spoofed; rely on FCrDNS.","tier":"vendor-verified"}},{"category":"search-crawler","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-28","id":"pinterest-pinterestbot","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":null,"snapshot_file":null,"verification_use":"Pinterest publishes no IP feed; its addresses are dynamic (US crawling uses 54.236.1.0/24, but Pinterest says not to hard-code it). Verify by FCrDNS instead."},"mcp":null,"rdns":{"notes":"The reverse-DNS hostname must end in pinterest.com or pinterestcrawler.com and forward-resolve to the source IP.","suffixes":["*.pinterest.com","*.pinterestcrawler.com"]},"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-28","pattern":"Pinterestbot/\\d+\\.\\d+","samples":["Mozilla/5.0 (compatible; Pinterestbot/1.0; +https://www.pinterest.com/bot.html)","Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/41.0.2272.96 Mobile Safari/537.36 (compatible; Pinterestbot/1.0; +https://www.pinterest.com/bot.html)"],"source":"https://help.pinterest.com/en/business/article/pinterest-crawler"},{"last_verified":"2026-11-28","pattern":"Pinterest/\\d+\\.\\d+","samples":["Pinterest/0.2 (+https://www.pinterest.com/bot.html)"],"source":"https://help.pinterest.com/en/business/article/pinterest-crawler"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-28","name":"Pinterestbot","operator":{"name":"Pinterest","url":"https://www.pinterest.com"},"purpose":"Crawls public websites to index their content for Pinterest.","robots":{"control_token":null,"honors_robots_txt":true},"sources":["https://help.pinterest.com/en/business/article/pinterest-crawler","https://developers.pinterest.com/docs/reference/control-pinterestbot-access-to-your-site/"],"status":"active","verification":{"methods":["fcrdns"],"spoofing_notes":"UA is trivially spoofed; rely on FCrDNS.","tier":"vendor-verified"}},{"category":"search-crawler","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-28","id":"seznam-seznambot","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://search.seznam.cz/ipranges/seznambot.json","snapshot_file":"data/ip-snapshots/seznam-seznambot-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."},"mcp":null,"rdns":{"notes":"PTR records follow the pattern fulltextrobot-<ip-with-dashes>.seznam.cz.","suffixes":["*.seznam.cz"]},"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-28","pattern":"SeznamBot/\\d+\\.\\d+","samples":["Mozilla/5.0 (compatible; SeznamBot/4.0; +https://o-seznam.cz/napoveda/vyhledavani/en/seznambot-crawler/)"],"source":"https://o-seznam.cz/napoveda/vyhledavani/en/seznambot-crawler/"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-28","name":"SeznamBot","operator":{"name":"Seznam.cz","url":"https://www.seznam.cz"},"purpose":"Crawls web content for the Seznam.cz search engine.","robots":{"control_token":null,"honors_robots_txt":true},"sources":["https://o-seznam.cz/napoveda/vyhledavani/en/seznambot-crawler/"],"status":"active","verification":{"methods":["ip-feed","fcrdns"],"spoofing_notes":"UA is trivially spoofed; rely on the IP feed or FCrDNS.","tier":"vendor-verified"}},{"category":"search-crawler","declared_vs_observed":{"discrepancies":[]},"first_seen":"2026-11-28","id":"qwant-qwantbot","identity":{"headers":{"accept":null,"distinctive_headers":[],"header_order_notes":"To be captured (section 6, layer 3)."},"ip_ranges":{"feed_url":"https://help.qwant.com/qwantbot.json","snapshot_file":"data/ip-snapshots/qwant-qwantbot-2026-11-28.json","verification_use":"A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."},"mcp":null,"rdns":{"notes":"PTR names follow the pattern qwantbot-<ip-with-dashes>.qwant.com; Qwant's documented example is qwantbot-1-162-242-91.qwant.com.","suffixes":["*.qwant.com"]},"tls":{"capture_status":"not-captured","http2_fingerprint":null,"ja4":null,"ja4h":null},"user_agents":[{"last_verified":"2026-11-28","pattern":"Qwantbot/\\d+\\.\\d+","samples":[],"source":"https://help.qwant.com/hc/en-us/articles/51146433634833-The-Qwant-bot-QwantBot-and-the-robots-txt-file"},{"last_verified":"2026-11-28","pattern":"Qwantbot-news/\\d+\\.\\d+","samples":[],"source":"https://help.qwant.com/hc/en-us/articles/51146433634833-The-Qwant-bot-QwantBot-and-the-robots-txt-file"}],"web_bot_auth":{"key_directory":null,"signature_agent":null,"signs_requests":false}},"last_verified":"2026-11-28","name":"Qwantbot","operator":{"name":"Qwant","url":"https://www.qwant.com"},"purpose":"Crawls the web to build and refresh the index that powers Qwant search.","robots":{"control_token":null,"honors_robots_txt":true},"sources":["https://help.qwant.com/hc/en-us/articles/51146433634833-The-Qwant-bot-QwantBot-and-the-robots-txt-file"],"status":"active","verification":{"methods":["ip-feed","fcrdns"],"spoofing_notes":"UA is trivially spoofed; rely on the IP feed or FCrDNS.","tier":"vendor-verified"}}]
+[
+  {
+    "category": "training-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-27",
+    "id": "openai-gptbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://openai.com/gptbot.json",
+        "snapshot_file": "data/ip-snapshots/openai-gptbot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "GPTBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot"
+          ],
+          "source": "https://developers.openai.com/api/docs/bots"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "GPTBot",
+    "operator": {
+      "name": "OpenAI",
+      "url": "https://openai.com"
+    },
+    "purpose": "Collects web content for OpenAI model training.",
+    "robots": {
+      "control_token": "GPTBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.openai.com/api/docs/bots",
+      "https://openai.com/gptbot.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "training-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-27",
+    "id": "anthropic-claudebot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://claude.com/crawling/bots.json",
+        "snapshot_file": "data/ip-snapshots/anthropic-claudebot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed. The feed is shared by Anthropic's bots and does not say which of the three Anthropic bots a range belongs to."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "ClaudeBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)"
+          ],
+          "source": "https://claude.com/crawling/bots.json"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "ClaudeBot",
+    "operator": {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com"
+    },
+    "purpose": "Collects web content for Anthropic model training.",
+    "robots": {
+      "control_token": "ClaudeBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://claude.com/crawling/bots.json",
+      "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "training-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-27",
+    "id": "commoncrawl-ccbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://index.commoncrawl.org/ccbot.json",
+        "snapshot_file": "data/ip-snapshots/commoncrawl-ccbot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "IPv4.",
+        "suffixes": [
+          "*.crawl.commoncrawl.org"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "CCBot/\\d+\\.\\d+",
+          "samples": [
+            "CCBot/2.0 (https://commoncrawl.org/faq/)"
+          ],
+          "source": "https://commoncrawl.org/faq/"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "CCBot",
+    "operator": {
+      "name": "Common Crawl",
+      "url": "https://commoncrawl.org"
+    },
+    "purpose": "Collects web content for the Common Crawl open corpus.",
+    "robots": {
+      "control_token": "CCBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://commoncrawl.org/faq/",
+      "https://commoncrawl.org/ccbot",
+      "https://index.commoncrawl.org/ccbot.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-27",
+    "id": "perplexity-perplexitybot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://perplexity.ai/perplexitybot.json",
+        "snapshot_file": "data/ip-snapshots/perplexity-perplexitybot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "PerplexityBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)"
+          ],
+          "source": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "PerplexityBot",
+    "operator": {
+      "name": "Perplexity",
+      "url": "https://perplexity.ai"
+    },
+    "purpose": "Crawls web content to build the search index for Perplexity's AI search product.",
+    "robots": {
+      "control_token": "PerplexityBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+      "https://perplexity.ai/perplexitybot.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-27",
+    "id": "perplexity-perplexity-user",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://perplexity.ai/perplexity-user.json",
+        "snapshot_file": "data/ip-snapshots/perplexity-perplexity-user-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Perplexity-User/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)"
+          ],
+          "source": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "Perplexity-User",
+    "operator": {
+      "name": "Perplexity",
+      "url": "https://perplexity.ai"
+    },
+    "purpose": "Fetches pages in response to user queries in Perplexity.",
+    "robots": {
+      "control_token": "Perplexity-User",
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+      "https://perplexity.ai/perplexity-user.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-27",
+    "id": "openai-chatgpt-user",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://openai.com/chatgpt-user.json",
+        "snapshot_file": "data/ip-snapshots/openai-chatgpt-user-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "ChatGPT-User/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot"
+          ],
+          "source": "https://developers.openai.com/api/docs/bots"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "ChatGPT-User",
+    "operator": {
+      "name": "OpenAI",
+      "url": "https://openai.com"
+    },
+    "purpose": "Fetches pages in response to user requests in ChatGPT.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://developers.openai.com/api/docs/bots",
+      "https://openai.com/chatgpt-user.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-27",
+    "id": "openai-oai-searchbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://openai.com/searchbot.json",
+        "snapshot_file": "data/ip-snapshots/openai-oai-searchbot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "OAI-SearchBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot"
+          ],
+          "source": "https://developers.openai.com/api/docs/bots"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "OAI-SearchBot",
+    "operator": {
+      "name": "OpenAI",
+      "url": "https://openai.com"
+    },
+    "purpose": "Crawls web content for OpenAI's search features.",
+    "robots": {
+      "control_token": "OAI-SearchBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.openai.com/api/docs/bots",
+      "https://openai.com/searchbot.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-27",
+    "id": "anthropic-claude-user",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://claude.com/crawling/bots.json",
+        "snapshot_file": "data/ip-snapshots/anthropic-claude-user-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed. The feed is shared by Anthropic's bots and does not say which of the three Anthropic bots a range belongs to."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Claude-User/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)"
+          ],
+          "source": "https://claude.com/crawling/bots.json"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "Claude-User",
+    "operator": {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com"
+    },
+    "purpose": "Fetches pages in response to user requests in Claude.",
+    "robots": {
+      "control_token": "Claude-User",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://claude.com/crawling/bots.json",
+      "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-27",
+    "id": "mistral-mistralai-user",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://mistral.ai/mistralai-user-ips.json",
+        "snapshot_file": "data/ip-snapshots/mistral-mistralai-user-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "MistralAI-User/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-User/1.0; +https://docs.mistral.ai/robots)"
+          ],
+          "source": "https://docs.mistral.ai/robots"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "MistralAI-User",
+    "operator": {
+      "name": "Mistral AI",
+      "url": "https://mistral.ai"
+    },
+    "purpose": "Fetches pages when a user asks a question in Vibe (Mistral's own documentation now names Vibe where this record said Le Chat).",
+    "robots": {
+      "control_token": "MistralAI-User",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://docs.mistral.ai/robots",
+      "https://mistral.ai/mistralai-user-ips.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-27",
+    "id": "duckduckgo-duckassistbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://duckduckgo.com/duckassistbot.json",
+        "snapshot_file": "data/ip-snapshots/duckduckgo-duckassistbot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "DuckAssistBot/\\d+\\.\\d+",
+          "samples": [
+            "DuckAssistBot/1.2; (+http://duckduckgo.com/duckassistbot.html)"
+          ],
+          "source": "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "DuckAssistBot",
+    "operator": {
+      "name": "DuckDuckGo",
+      "url": "https://duckduckgo.com"
+    },
+    "purpose": "Fetches pages in real time to generate AI answers for DuckDuckGo; never trains models.",
+    "robots": {
+      "control_token": "DuckAssistBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot",
+      "https://duckduckgo.com/duckassistbot.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-27",
+    "id": "apple-applebot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://search.developer.apple.com/applebot.json",
+        "snapshot_file": "data/ip-snapshots/apple-applebot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified if FCrDNS confirms an *.applebot.apple.com hostname or its source IP is in the current feed."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": null,
+        "suffixes": [
+          "*.applebot.apple.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Applebot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
+            "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4.1 Mobile/15E148 Safari/604.1 (Applebot/0.1; +http://www.apple.com/go/applebot)"
+          ],
+          "source": "https://support.apple.com/en-us/119829"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "Applebot",
+    "operator": {
+      "name": "Apple",
+      "url": "https://www.apple.com"
+    },
+    "purpose": "Crawls web content for Apple's search features.",
+    "robots": {
+      "control_token": "Applebot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://support.apple.com/en-us/119829",
+      "https://search.developer.apple.com/applebot.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns",
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS or the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "openai-oai-adsbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured."
+      },
+      "ip_ranges": {
+        "feed_url": "https://openai.com/adsbot.json",
+        "snapshot_file": "data/ip-snapshots/openai-oai-adsbot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "OAI-AdsBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot"
+          ],
+          "source": "https://developers.openai.com/api/docs/bots"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "OAI-AdsBot",
+    "operator": {
+      "name": "OpenAI",
+      "url": "https://openai.com"
+    },
+    "purpose": "Visits landing pages submitted as ads on ChatGPT to check they comply with OpenAI's policies and to decide when the ad is most relevant. Not used to train models.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://developers.openai.com/api/docs/bots",
+      "https://openai.com/adsbot.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "mistral-mistralai-index",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured."
+      },
+      "ip_ranges": {
+        "feed_url": "https://mistral.ai/mistralai-index-ips.json",
+        "snapshot_file": "data/ip-snapshots/mistral-mistralai-index-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "MistralAI-Index/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-Index/1.0; +https://docs.mistral.ai/robots)"
+          ],
+          "source": "https://docs.mistral.ai/robots"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "MistralAI-Index",
+    "operator": {
+      "name": "Mistral AI",
+      "url": "https://mistral.ai"
+    },
+    "purpose": "Crawls the web for indexing only, to power Mistral search that helps answer questions in Vibe. Mistral states the content is not used for generative AI training.",
+    "robots": {
+      "control_token": "MistralAI-Index",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://docs.mistral.ai/robots",
+      "https://mistral.ai/mistralai-index-ips.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "training-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "mistral-mistralai-training",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": null
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "MistralAI-Training/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-Training/1.0; +https://docs.mistral.ai/robots)"
+          ],
+          "source": "https://docs.mistral.ai/robots"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "MistralAI-Training",
+    "operator": {
+      "name": "Mistral AI",
+      "url": "https://mistral.ai"
+    },
+    "purpose": "Crawls web content to build datasets for training Mistral generative AI models. Not used for search indexing or live answers.",
+    "robots": {
+      "control_token": "MistralAI-Training",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://docs.mistral.ai/robots"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [],
+      "spoofing_notes": "UA is trivially spoofed and Mistral publishes no IP feed for this crawler, so a match is a claim, not proof.",
+      "tier": "documented"
+    }
+  },
+  {
+    "category": "control-token",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "apple-applebot-extended",
+    "identity": null,
+    "last_verified": "2026-11-28",
+    "name": "Applebot-Extended",
+    "operator": {
+      "name": "Apple",
+      "url": "https://www.apple.com"
+    },
+    "purpose": "A robots.txt token only. Disallowing it opts a site's content out of use for training Apple's generative foundation models; Applebot may still crawl the site for search. It never sends requests.",
+    "robots": {
+      "control_token": "Applebot-Extended",
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://support.apple.com/en-us/119829"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [],
+      "spoofing_notes": "Sends no traffic, so there is nothing to verify or spoof.",
+      "tier": "documented"
+    }
+  },
+  {
+    "category": "automation-stack",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-29",
+    "id": "stack-curl",
+    "identity": {
+      "headers": {
+        "accept": "*/*",
+        "distinctive_headers": [],
+        "header_order_notes": "Observed order: user-agent, accept"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": "1:4096;2:0;3:100;4:10485760;5:16384;6:4294967295;8:0|?|1:?:?:16|m,s,a,p",
+        "ja4": "t13d4907h2_0d8feac7bc37_7395dae3b2f3",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": "h2",
+            "alternate_ja4": [],
+            "captured_on": "2026-11-29",
+            "client_version": "8.7.1",
+            "http2_fingerprint": "1:4096;2:0;3:100;4:10485760;5:16384;6:4294967295;8:0|?|1:?:?:16|m,s,a,p",
+            "http_version": "2.0",
+            "ja4": "t13d4907h2_0d8feac7bc37_7395dae3b2f3",
+            "runtime": "curl 8.7.1 (x86_64-apple-darwin25.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.68.1"
+          }
+        ]
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-29",
+          "pattern": "curl/\\d+\\.\\d+\\.\\d+",
+          "samples": [
+            "curl/8.7.1"
+          ],
+          "source": "plzbot.me capture harness run 2026-11-28 (observed)"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-29",
+    "name": "curl",
+    "operator": {
+      "name": "curl project",
+      "url": "https://curl.se"
+    },
+    "purpose": "Command-line HTTP client; the default for shell scripts and many agent tool wrappers.",
+    "sources": [
+      "plzbot.me capture harness run 2026-11-28 (observed)",
+      "https://curl.se"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, not the SDK, so use it to catch clients that claim a different stack.",
+      "tier": "observed"
+    }
+  },
+  {
+    "category": "automation-stack",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-29",
+    "id": "stack-python-requests",
+    "identity": {
+      "headers": {
+        "accept": "*/*",
+        "distinctive_headers": [],
+        "header_order_notes": "Observed order: Host, User-Agent, Accept-Encoding, Accept, Connection"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": null,
+        "ja4": "t13d1812h1_85036bcba153_b26ce05bbdd6",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": "http/1.1",
+            "alternate_ja4": [],
+            "captured_on": "2026-11-29",
+            "client_version": "2.34.2",
+            "http2_fingerprint": null,
+            "http_version": "1.1",
+            "ja4": "t13d1812h1_85036bcba153_b26ce05bbdd6",
+            "runtime": "Python 3.11.0"
+          }
+        ]
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-29",
+          "pattern": "python-requests/\\d+\\.\\d+\\.\\d+",
+          "samples": [
+            "python-requests/2.34.2"
+          ],
+          "source": "plzbot.me capture harness run 2026-11-28 (observed)"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-29",
+    "name": "Python requests",
+    "operator": {
+      "name": "Python Software Foundation",
+      "url": "https://requests.readthedocs.io"
+    },
+    "purpose": "The most common Python HTTP library; the default fetch layer in countless agent tools.",
+    "sources": [
+      "plzbot.me capture harness run 2026-11-28 (observed)",
+      "https://requests.readthedocs.io"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, not the SDK, so use it to catch clients that claim a different stack.",
+      "tier": "observed"
+    }
+  },
+  {
+    "category": "automation-stack",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-29",
+    "id": "stack-python-httpx",
+    "identity": {
+      "headers": {
+        "accept": "*/*",
+        "distinctive_headers": [],
+        "header_order_notes": "Observed order: Host, Accept, Accept-Encoding, Connection, User-Agent"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": null,
+        "ja4": "t13d1812h1_85036bcba153_d41ae481755e",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": "http/1.1",
+            "alternate_ja4": [],
+            "captured_on": "2026-11-29",
+            "client_version": "0.29.0",
+            "http2_fingerprint": null,
+            "http_version": "1.1",
+            "ja4": "t13d1812h1_85036bcba153_d41ae481755e",
+            "runtime": "Python 3.11.0"
+          }
+        ]
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-29",
+          "pattern": "python-httpx/\\d+\\.\\d+\\.\\d+",
+          "samples": [
+            "python-httpx/0.29.0"
+          ],
+          "source": "plzbot.me capture harness run 2026-11-28 (observed)"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-29",
+    "name": "Python httpx",
+    "operator": {
+      "name": "Encode",
+      "url": "https://www.python-httpx.org"
+    },
+    "purpose": "Modern Python HTTP client and the transport underneath the OpenAI and Anthropic Python SDKs.",
+    "sources": [
+      "plzbot.me capture harness run 2026-11-28 (observed)",
+      "https://www.python-httpx.org"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, not the SDK, so use it to catch clients that claim a different stack.",
+      "tier": "observed"
+    }
+  },
+  {
+    "category": "automation-stack",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-29",
+    "id": "stack-python-aiohttp",
+    "identity": {
+      "headers": {
+        "accept": "*/*",
+        "distinctive_headers": [],
+        "header_order_notes": "Observed order: Host, Accept, Accept-Encoding, User-Agent"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": null,
+        "ja4": "t13d1812h1_85036bcba153_d41ae481755e",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": "http/1.1",
+            "alternate_ja4": [],
+            "captured_on": "2026-11-29",
+            "client_version": "3.14.5",
+            "http2_fingerprint": null,
+            "http_version": "1.1",
+            "ja4": "t13d1812h1_85036bcba153_d41ae481755e",
+            "runtime": "Python 3.11.0"
+          }
+        ]
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-29",
+          "pattern": "aiohttp/\\d+\\.\\d+\\.\\d+",
+          "samples": [
+            "Python/3.11 aiohttp/3.14.5"
+          ],
+          "source": "plzbot.me capture harness run 2026-11-28 (observed)"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-29",
+    "name": "Python aiohttp",
+    "operator": {
+      "name": "aio-libs",
+      "url": "https://docs.aiohttp.org"
+    },
+    "purpose": "Async Python HTTP client used by async agent frameworks and crawlers.",
+    "sources": [
+      "plzbot.me capture harness run 2026-11-28 (observed)",
+      "https://docs.aiohttp.org"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, not the SDK, so use it to catch clients that claim a different stack.",
+      "tier": "observed"
+    }
+  },
+  {
+    "category": "automation-stack",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-29",
+    "id": "stack-node-fetch",
+    "identity": {
+      "headers": {
+        "accept": "*/*",
+        "distinctive_headers": [],
+        "header_order_notes": "Observed order: host, connection, accept, accept-language, sec-fetch-mode, user-agent, accept-encoding"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": null,
+        "ja4": "t13d5212h1_b262b3658495_8e6e362c5eac",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": "http/1.1",
+            "alternate_ja4": [
+              "t13d5213h1_b262b3658495_66863fb0a24c"
+            ],
+            "captured_on": "2026-11-29",
+            "client_version": "7.16.0",
+            "http2_fingerprint": null,
+            "http_version": "1.1",
+            "ja4": "t13d5212h1_b262b3658495_8e6e362c5eac",
+            "runtime": "Node.js v25.2.1"
+          }
+        ]
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-29",
+          "pattern": "^node$",
+          "samples": [
+            "node"
+          ],
+          "source": "plzbot.me capture harness run 2026-11-28 (observed)"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-29",
+    "name": "Node.js fetch (undici)",
+    "operator": {
+      "name": "Node.js project",
+      "url": "https://nodejs.org"
+    },
+    "purpose": "The global fetch built into Node.js, backed by undici.",
+    "sources": [
+      "plzbot.me capture harness run 2026-11-28 (observed)",
+      "https://nodejs.org"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, not the SDK, so use it to catch clients that claim a different stack.",
+      "tier": "observed"
+    }
+  },
+  {
+    "category": "automation-stack",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-29",
+    "id": "stack-node-https",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "Observed order: Host, Connection"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": null,
+        "ja4": "t13d521100_b262b3658495_8e6e362c5eac",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": null,
+            "alternate_ja4": [],
+            "captured_on": "2026-11-29",
+            "client_version": "v25.2.1",
+            "http2_fingerprint": null,
+            "http_version": "1.1",
+            "ja4": "t13d521100_b262b3658495_8e6e362c5eac",
+            "runtime": "Node.js v25.2.1"
+          }
+        ]
+      },
+      "user_agents": [],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-29",
+    "name": "Node.js https module",
+    "operator": {
+      "name": "Node.js project",
+      "url": "https://nodejs.org"
+    },
+    "purpose": "Node.js's built-in https client. It sends no User-Agent unless the caller sets one.",
+    "sources": [
+      "plzbot.me capture harness run 2026-11-28 (observed)",
+      "https://nodejs.org"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, not the SDK, so use it to catch clients that claim a different stack.",
+      "tier": "observed"
+    }
+  },
+  {
+    "category": "automation-stack",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-29",
+    "id": "stack-java-httpclient",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "Observed order: user-agent"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": "1:16384;2:1;3:100;4:16777216;5:16384;6:4294967295;8:0|?|1:?:?:16|a,m,p,s",
+        "ja4": "t13d4913h2_bd868743f55c_7c76daad20ec",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": "h2",
+            "alternate_ja4": [],
+            "captured_on": "2026-11-29",
+            "client_version": "17.0.6",
+            "http2_fingerprint": "1:16384;2:1;3:100;4:16777216;5:16384;6:4294967295;8:0|?|1:?:?:16|a,m,p,s",
+            "http_version": "2.0",
+            "ja4": "t13d4913h2_bd868743f55c_7c76daad20ec",
+            "runtime": "Java 17.0.6"
+          }
+        ]
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-29",
+          "pattern": "Java-http-client/\\d+(\\.\\d+)*",
+          "samples": [
+            "Java-http-client/17.0.6"
+          ],
+          "source": "plzbot.me capture harness run 2026-11-28 (observed)"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-29",
+    "name": "Java HttpClient",
+    "operator": {
+      "name": "OpenJDK",
+      "url": "https://openjdk.org"
+    },
+    "purpose": "The java.net.http client in the JDK; common in enterprise agent backends.",
+    "sources": [
+      "plzbot.me capture harness run 2026-11-28 (observed)",
+      "https://openjdk.org"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, not the SDK, so use it to catch clients that claim a different stack.",
+      "tier": "observed"
+    }
+  },
+  {
+    "category": "automation-stack",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-29",
+    "id": "stack-playwright-chromium",
+    "identity": {
+      "headers": {
+        "accept": "*/*",
+        "distinctive_headers": [],
+        "header_order_notes": "Observed order: content-length, sec-ch-ua-full-version-list, sec-ch-ua-platform, sec-ch-ua, sec-ch-ua-bitness, sec-ch-dpr, sec-ch-ua-model, sec-ch-ua-mobile, sec-ch-ua-wow64, sec-ch-ua-arch, sec-ch-ua-full-version, content-type, sec-ch-viewport-width, sec-ch-viewport-height, sec-ch-device-memory, sec-ch-prefers-reduced-motion, sec-ch-prefers-color-scheme, user-agent, sec-ch-ua-platform-version, accept, origin, sec-fetch-site, sec-fetch-mode, sec-fetch-dest, referer, accept-encoding, priority"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": "1:65536;2:0;3:4294967295;4:6291456;5:16384;6:262144;8:0|?|1:?:?:16|m,a,s,p",
+        "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": "h2",
+            "alternate_ja4": [],
+            "captured_on": "2026-11-29",
+            "client_version": "151.0.7922.34",
+            "http2_fingerprint": "1:65536;2:0;3:4294967295;4:6291456;5:16384;6:262144;8:0|?|1:?:?:16|m,a,s,p",
+            "http_version": "2.0",
+            "ja4": "t13d1516h2_8daaf6152771_806a8c22fdea",
+            "runtime": "Node.js v25.2.1"
+          }
+        ]
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-29",
+          "pattern": "HeadlessChrome/\\d+",
+          "samples": [
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+          ],
+          "source": "plzbot.me capture harness run 2026-11-28 (observed)"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-29",
+    "name": "Playwright Chromium (headless)",
+    "operator": {
+      "name": "Microsoft",
+      "url": "https://playwright.dev"
+    },
+    "purpose": "Headless Chromium driven by Playwright; the engine under many browser agents.",
+    "sources": [
+      "plzbot.me capture harness run 2026-11-28 (observed)",
+      "https://playwright.dev"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, not the SDK, so use it to catch clients that claim a different stack.",
+      "tier": "observed"
+    }
+  },
+  {
+    "category": "framework-identity",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-29",
+    "id": "sdk-openai-python",
+    "identity": {
+      "headers": {
+        "accept": "application/json",
+        "distinctive_headers": [
+          "x-stainless-lang",
+          "x-stainless-package-version",
+          "x-stainless-os",
+          "x-stainless-arch",
+          "x-stainless-runtime",
+          "x-stainless-runtime-version",
+          "x-stainless-async",
+          "x-stainless-retry-count",
+          "x-stainless-read-timeout"
+        ],
+        "header_order_notes": "Observed order: Host, Accept-Encoding, Connection, authorization, accept, user-agent, x-stainless-lang, x-stainless-package-version, x-stainless-os, x-stainless-arch, x-stainless-runtime, x-stainless-runtime-version, x-stainless-async, x-stainless-retry-count, x-stainless-read-timeout"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": null,
+        "ja4": "t13d1812h1_85036bcba153_d41ae481755e",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": "http/1.1",
+            "alternate_ja4": [],
+            "captured_on": "2026-11-29",
+            "client_version": "3.60.0",
+            "http2_fingerprint": null,
+            "http_version": "1.1",
+            "ja4": "t13d1812h1_85036bcba153_d41ae481755e",
+            "runtime": "Python 3.11.0"
+          }
+        ]
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-29",
+          "pattern": "OpenAI/Python \\d+\\.\\d+\\.\\d+",
+          "samples": [
+            "OpenAI/Python 3.60.0"
+          ],
+          "source": "plzbot.me capture harness run 2026-11-28 (observed)"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-29",
+    "name": "OpenAI Python SDK",
+    "operator": {
+      "name": "OpenAI",
+      "url": "https://openai.com"
+    },
+    "purpose": "Official OpenAI SDK for Python. Identifies itself with its own User-Agent and x-stainless-* headers.",
+    "sources": [
+      "plzbot.me capture harness run 2026-11-28 (observed)",
+      "https://openai.com"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, not the SDK, so use it to catch clients that claim a different stack. Wire-identical to sdk-langchain-python, sdk-llamaindex-python in this capture: the UA family, JA4 and HTTP/2 fingerprint match, so they cannot be told apart by these signals.",
+      "tier": "observed"
+    }
+  },
+  {
+    "category": "framework-identity",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-29",
+    "id": "sdk-openai-node",
+    "identity": {
+      "headers": {
+        "accept": "application/json",
+        "distinctive_headers": [
+          "x-stainless-retry-count",
+          "x-stainless-lang",
+          "x-stainless-package-version",
+          "x-stainless-os",
+          "x-stainless-arch",
+          "x-stainless-runtime",
+          "x-stainless-runtime-version"
+        ],
+        "header_order_notes": "Observed order: host, connection, accept, user-agent, x-stainless-retry-count, x-stainless-lang, x-stainless-package-version, x-stainless-os, x-stainless-arch, x-stainless-runtime, x-stainless-runtime-version, authorization, accept-language, sec-fetch-mode, accept-encoding"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": null,
+        "ja4": "t13d5212h1_b262b3658495_8e6e362c5eac",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": "http/1.1",
+            "alternate_ja4": [
+              "t13d5213h1_b262b3658495_66863fb0a24c"
+            ],
+            "captured_on": "2026-11-29",
+            "client_version": "7.65.0",
+            "http2_fingerprint": null,
+            "http_version": "1.1",
+            "ja4": "t13d5212h1_b262b3658495_8e6e362c5eac",
+            "runtime": "Node.js v25.2.1"
+          }
+        ]
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-29",
+          "pattern": "OpenAI/JS \\d+\\.\\d+\\.\\d+",
+          "samples": [
+            "OpenAI/JS 7.65.0"
+          ],
+          "source": "plzbot.me capture harness run 2026-11-28 (observed)"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-29",
+    "name": "OpenAI Node SDK",
+    "operator": {
+      "name": "OpenAI",
+      "url": "https://openai.com"
+    },
+    "purpose": "Official OpenAI SDK for Node.js and TypeScript.",
+    "sources": [
+      "plzbot.me capture harness run 2026-11-28 (observed)",
+      "https://openai.com"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, not the SDK, so use it to catch clients that claim a different stack.",
+      "tier": "observed"
+    }
+  },
+  {
+    "category": "framework-identity",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-29",
+    "id": "sdk-anthropic-node",
+    "identity": {
+      "headers": {
+        "accept": "application/json",
+        "distinctive_headers": [
+          "X-Stainless-Retry-Count",
+          "X-Stainless-Timeout",
+          "X-Stainless-Lang",
+          "X-Stainless-Package-Version",
+          "X-Stainless-OS",
+          "X-Stainless-Arch",
+          "X-Stainless-Runtime",
+          "X-Stainless-Runtime-Version",
+          "anthropic-version"
+        ],
+        "header_order_notes": "Observed order: host, connection, Accept, User-Agent, X-Stainless-Retry-Count, X-Stainless-Timeout, X-Stainless-Lang, X-Stainless-Package-Version, X-Stainless-OS, X-Stainless-Arch, X-Stainless-Runtime, X-Stainless-Runtime-Version, anthropic-version, authorization, accept-language, sec-fetch-mode, accept-encoding"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": null,
+        "ja4": "t13d5212h1_b262b3658495_8e6e362c5eac",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": "http/1.1",
+            "alternate_ja4": [
+              "t13d5213h1_b262b3658495_66863fb0a24c"
+            ],
+            "captured_on": "2026-11-29",
+            "client_version": "1.14.0",
+            "http2_fingerprint": null,
+            "http_version": "1.1",
+            "ja4": "t13d5212h1_b262b3658495_8e6e362c5eac",
+            "runtime": "Node.js v25.2.1"
+          }
+        ]
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-29",
+          "pattern": "Anthropic/JS \\d+\\.\\d+\\.\\d+",
+          "samples": [
+            "Anthropic/JS 1.14.0"
+          ],
+          "source": "plzbot.me capture harness run 2026-11-28 (observed)"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-29",
+    "name": "Anthropic TypeScript SDK",
+    "operator": {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com"
+    },
+    "purpose": "Official Anthropic SDK for Node.js and TypeScript.",
+    "sources": [
+      "plzbot.me capture harness run 2026-11-28 (observed)",
+      "https://www.anthropic.com"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, not the SDK, so use it to catch clients that claim a different stack.",
+      "tier": "observed"
+    }
+  },
+  {
+    "category": "framework-identity",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-29",
+    "id": "sdk-langchain-python",
+    "identity": {
+      "headers": {
+        "accept": "application/json",
+        "distinctive_headers": [
+          "x-stainless-lang",
+          "x-stainless-package-version",
+          "x-stainless-os",
+          "x-stainless-arch",
+          "x-stainless-runtime",
+          "x-stainless-runtime-version",
+          "x-stainless-async",
+          "x-stainless-retry-count"
+        ],
+        "header_order_notes": "Observed order: Host, Accept-Encoding, Connection, authorization, accept, user-agent, x-stainless-lang, x-stainless-package-version, x-stainless-os, x-stainless-arch, x-stainless-runtime, x-stainless-runtime-version, x-stainless-async, x-stainless-retry-count"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": null,
+        "ja4": "t13d1812h1_85036bcba153_d41ae481755e",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": "http/1.1",
+            "alternate_ja4": [],
+            "captured_on": "2026-11-29",
+            "client_version": "1.8.5",
+            "http2_fingerprint": null,
+            "http_version": "1.1",
+            "ja4": "t13d1812h1_85036bcba153_d41ae481755e",
+            "runtime": "Python 3.11.0"
+          }
+        ]
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-29",
+          "pattern": "OpenAI/Python \\d+\\.\\d+\\.\\d+",
+          "samples": [
+            "OpenAI/Python 3.60.0"
+          ],
+          "source": "plzbot.me capture harness run 2026-11-28 (observed)"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-29",
+    "name": "LangChain (Python, langchain-openai)",
+    "operator": {
+      "name": "LangChain",
+      "url": "https://www.langchain.com"
+    },
+    "purpose": "LangChain's OpenAI integration. Its HTTP traffic is the OpenAI Python SDK's. Captured via the openai SDK client that langchain-openai builds (root_client), because a chat model cannot be pointed at a fingerprint endpoint.",
+    "sources": [
+      "plzbot.me capture harness run 2026-11-28 (observed)",
+      "https://www.langchain.com"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, not the SDK, so use it to catch clients that claim a different stack. Wire-identical to sdk-llamaindex-python, sdk-openai-python in this capture: the UA family, JA4 and HTTP/2 fingerprint match, so they cannot be told apart by these signals.",
+      "tier": "observed"
+    }
+  },
+  {
+    "category": "framework-identity",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-29",
+    "id": "sdk-llamaindex-python",
+    "identity": {
+      "headers": {
+        "accept": "application/json",
+        "distinctive_headers": [
+          "x-stainless-lang",
+          "x-stainless-package-version",
+          "x-stainless-os",
+          "x-stainless-arch",
+          "x-stainless-runtime",
+          "x-stainless-runtime-version",
+          "x-stainless-async",
+          "x-stainless-retry-count",
+          "x-stainless-read-timeout"
+        ],
+        "header_order_notes": "Observed order: Host, Accept-Encoding, Connection, authorization, accept, user-agent, x-stainless-lang, x-stainless-package-version, x-stainless-os, x-stainless-arch, x-stainless-runtime, x-stainless-runtime-version, x-stainless-async, x-stainless-retry-count, x-stainless-read-timeout"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": null,
+        "ja4": "t13d1812h1_85036bcba153_d41ae481755e",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": "http/1.1",
+            "alternate_ja4": [],
+            "captured_on": "2026-11-29",
+            "client_version": "0.9.0",
+            "http2_fingerprint": null,
+            "http_version": "1.1",
+            "ja4": "t13d1812h1_85036bcba153_d41ae481755e",
+            "runtime": "Python 3.11.0"
+          }
+        ]
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-29",
+          "pattern": "OpenAI/Python \\d+\\.\\d+\\.\\d+",
+          "samples": [
+            "OpenAI/Python 3.60.0"
+          ],
+          "source": "plzbot.me capture harness run 2026-11-28 (observed)"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-29",
+    "name": "LlamaIndex (Python, llama-index-llms-openai)",
+    "operator": {
+      "name": "LlamaIndex",
+      "url": "https://www.llamaindex.ai"
+    },
+    "purpose": "LlamaIndex's OpenAI integration. Its HTTP traffic is the OpenAI Python SDK's. Captured via the openai SDK client that llama-index-llms-openai builds, because an LLM class cannot be pointed at a fingerprint endpoint.",
+    "sources": [
+      "plzbot.me capture harness run 2026-11-28 (observed)",
+      "https://www.llamaindex.ai"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, not the SDK, so use it to catch clients that claim a different stack. Wire-identical to sdk-langchain-python, sdk-openai-python in this capture: the UA family, JA4 and HTTP/2 fingerprint match, so they cannot be told apart by these signals.",
+      "tier": "observed"
+    }
+  },
+  {
+    "category": "automation-stack",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-29",
+    "id": "stack-go-nethttp",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "Observed order: accept-encoding, user-agent"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": "1:4096;2:0;3:4294967295;4:4194304;5:16384;6:10485760;8:0|?|1:?:?:16|a,m,p,s",
+        "ja4": "t13d1411h2_cbb2034c60b8_e7c285222651",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": "h2",
+            "alternate_ja4": [],
+            "captured_on": "2026-11-29",
+            "client_version": "go1.22.4",
+            "http2_fingerprint": "1:4096;2:0;3:4294967295;4:4194304;5:16384;6:10485760;8:0|?|1:?:?:16|a,m,p,s",
+            "http_version": "2.0",
+            "ja4": "t13d1411h2_cbb2034c60b8_e7c285222651",
+            "runtime": "go1.22.4"
+          }
+        ]
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-29",
+          "pattern": "Go-http-client/\\d+\\.\\d+",
+          "samples": [
+            "Go-http-client/2.0"
+          ],
+          "source": "plzbot.me capture harness run 2026-11-28 (observed)"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-29",
+    "name": "Go net/http",
+    "operator": {
+      "name": "The Go Authors",
+      "url": "https://go.dev"
+    },
+    "purpose": "Go's standard-library HTTP client; common in crawlers and infrastructure tools.",
+    "sources": [
+      "plzbot.me capture harness run 2026-11-28 (observed)",
+      "https://go.dev"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, not the SDK, so use it to catch clients that claim a different stack.",
+      "tier": "observed"
+    }
+  },
+  {
+    "category": "framework-identity",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-29",
+    "id": "sdk-anthropic-python",
+    "identity": {
+      "headers": {
+        "accept": "application/json",
+        "distinctive_headers": [
+          "x-stainless-timeout",
+          "x-stainless-retry-count",
+          "x-stainless-read-timeout",
+          "X-Stainless-Lang",
+          "X-Stainless-Package-Version",
+          "X-Stainless-OS",
+          "X-Stainless-Arch",
+          "X-Stainless-Runtime",
+          "X-Stainless-Runtime-Version",
+          "X-Stainless-Async",
+          "anthropic-version"
+        ],
+        "header_order_notes": "Observed order: Host, Accept-Encoding, Connection, x-stainless-timeout, x-stainless-retry-count, x-stainless-read-timeout, Accept, User-Agent, X-Stainless-Lang, X-Stainless-Package-Version, X-Stainless-OS, X-Stainless-Arch, X-Stainless-Runtime, X-Stainless-Runtime-Version, Authorization, X-Stainless-Async, anthropic-version"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": null,
+        "ja4": "t13d1812h1_85036bcba153_d41ae481755e",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": "http/1.1",
+            "alternate_ja4": [],
+            "captured_on": "2026-11-29",
+            "client_version": "2.14.0",
+            "http2_fingerprint": null,
+            "http_version": "1.1",
+            "ja4": "t13d1812h1_85036bcba153_d41ae481755e",
+            "runtime": "Python 3.11.0"
+          }
+        ]
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-29",
+          "pattern": "Anthropic/Python \\d+\\.\\d+\\.\\d+",
+          "samples": [
+            "Anthropic/Python 2.14.0"
+          ],
+          "source": "plzbot.me capture harness run 2026-11-28 (observed)"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-29",
+    "name": "Anthropic Python SDK",
+    "operator": {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com"
+    },
+    "purpose": "Official Anthropic SDK for Python. Identifies itself with its own User-Agent and x-stainless-* headers.",
+    "sources": [
+      "plzbot.me capture harness run 2026-11-28 (observed)",
+      "https://www.anthropic.com"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, not the SDK, so use it to catch clients that claim a different stack.",
+      "tier": "observed"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "google-googlebot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-googlebot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not Googlebot alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Hostname masks published by Google: crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com.",
+        "suffixes": [
+          "*.googlebot.com",
+          "*.geo.googlebot.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Googlebot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+            "Googlebot/2.1 (+http://www.google.com/bot.html)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "Googlebot",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Crawls web content for Google Search, including Discover, Images, Video and News.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "google-googleother",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-googleother-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not GoogleOther alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Hostname masks published by Google: crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com.",
+        "suffixes": [
+          "*.googlebot.com",
+          "*.geo.googlebot.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "GoogleOther",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GoogleOther) Chrome/W.X.Y.Z Safari/537.36"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "GoogleOther",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Google's generic crawler, used by product teams to fetch publicly accessible content, for example one-off crawls for internal research and development.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "microsoft-bingbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://www.bing.com/toolbox/bingbot.json",
+        "snapshot_file": "data/ip-snapshots/microsoft-bingbot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Hostnames follow the pattern msnbot-<ip-with-dashes>.search.msn.com.",
+        "suffixes": [
+          "*.search.msn.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "bingbot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)"
+          ],
+          "source": "https://blogs.bing.com/webmaster/June-2010/Bing-crawler-bingbot-on-the-horizon"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "Bingbot",
+    "operator": {
+      "name": "Microsoft",
+      "url": "https://www.microsoft.com"
+    },
+    "purpose": "Crawls web content for the Bing search index.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+      "https://www.bing.com/toolbox/bingbot.json",
+      "https://blogs.bing.com/webmaster/June-2010/Bing-crawler-bingbot-on-the-horizon"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "training-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "amazon-amazonbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://developer.amazon.com/amazonbot/ip-addresses/",
+        "snapshot_file": "data/ip-snapshots/amazon-amazonbot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."
+      },
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Amazonbot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1) Chrome/W.X.Y.Z Safari/537.36"
+          ],
+          "source": "https://developer.amazon.com/amazonbot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "Amazonbot",
+    "operator": {
+      "name": "Amazon",
+      "url": "https://www.amazon.com"
+    },
+    "purpose": "Crawls web content to improve Amazon products and services; crawled content may be used to train Amazon AI models.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developer.amazon.com/amazonbot"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP list.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "amazon-amzn-searchbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://developer.amazon.com/amazonbot/searchbot-ip-addresses/",
+        "snapshot_file": "data/ip-snapshots/amazon-amzn-searchbot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."
+      },
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Amzn-SearchBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amzn-SearchBot/0.1) Chrome/W.X.Y.Z Safari/537.36"
+          ],
+          "source": "https://developer.amazon.com/amazonbot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "Amzn-SearchBot",
+    "operator": {
+      "name": "Amazon",
+      "url": "https://www.amazon.com"
+    },
+    "purpose": "Crawls web content for search experiences in Amazon products and services, such as Alexa. Amazon states it does not crawl content for generative AI model training.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developer.amazon.com/amazonbot"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP list.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "amazon-amzn-user",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://developer.amazon.com/amazonbot/live-ip-addresses/",
+        "snapshot_file": "data/ip-snapshots/amazon-amzn-user-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."
+      },
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Amzn-User/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amzn-User/0.1) Chrome/W.X.Y.Z Safari/537.36"
+          ],
+          "source": "https://developer.amazon.com/amazonbot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "Amzn-User",
+    "operator": {
+      "name": "Amazon",
+      "url": "https://www.amazon.com"
+    },
+    "purpose": "Fetches live information from the web on behalf of users, for example to answer Alexa queries that require up-to-date information. Amazon states it does not crawl content for generative AI model training.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developer.amazon.com/amazonbot"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP list.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "yandex-yandexbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Yandex does not publish an IP list; its robots use frequently changing addresses in AS13238, AS208722 and AS212066. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The reverse-DNS hostname must end in yandex.ru, yandex.net or yandex.com and forward-resolve to the source IP.",
+        "suffixes": [
+          "*.yandex.ru",
+          "*.yandex.net",
+          "*.yandex.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "YandexBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)",
+            "Mozilla/5.0 (compatible; YandexBot/3.0; MirrorDetector; +http://yandex.com/bots)"
+          ],
+          "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "YandexBot",
+    "operator": {
+      "name": "Yandex",
+      "url": "https://yandex.com"
+    },
+    "purpose": "Crawls web content for the Yandex search index.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "pinterest-pinterestbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Pinterest publishes no IP feed; its addresses are dynamic (US crawling uses 54.236.1.0/24, but Pinterest says not to hard-code it). Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The reverse-DNS hostname must end in pinterest.com or pinterestcrawler.com and forward-resolve to the source IP.",
+        "suffixes": [
+          "*.pinterest.com",
+          "*.pinterestcrawler.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Pinterestbot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; Pinterestbot/1.0; +https://www.pinterest.com/bot.html)",
+            "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/41.0.2272.96 Mobile Safari/537.36 (compatible; Pinterestbot/1.0; +https://www.pinterest.com/bot.html)"
+          ],
+          "source": "https://help.pinterest.com/en/business/article/pinterest-crawler"
+        },
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Pinterest/\\d+\\.\\d+",
+          "samples": [
+            "Pinterest/0.2 (+https://www.pinterest.com/bot.html)"
+          ],
+          "source": "https://help.pinterest.com/en/business/article/pinterest-crawler"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "Pinterestbot",
+    "operator": {
+      "name": "Pinterest",
+      "url": "https://www.pinterest.com"
+    },
+    "purpose": "Crawls public websites to index their content for Pinterest.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://help.pinterest.com/en/business/article/pinterest-crawler",
+      "https://developers.pinterest.com/docs/reference/control-pinterestbot-access-to-your-site/"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-11-28",
+    "id": "seznam-seznambot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": "https://search.seznam.cz/ipranges/seznambot.json",
+        "snapshot_file": "data/ip-snapshots/seznam-seznambot-2026-11-28.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "PTR records follow the pattern fulltextrobot-<ip-with-dashes>.seznam.cz.",
+        "suffixes": [
+          "*.seznam.cz"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "SeznamBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; SeznamBot/4.0; +https://o-seznam.cz/napoveda/vyhledavani/en/seznambot-crawler/)"
+          ],
+          "source": "https://o-seznam.cz/napoveda/vyhledavani/en/seznambot-crawler/"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-11-28",
+    "name": "SeznamBot",
+    "operator": {
+      "name": "Seznam.cz",
+      "url": "https://www.seznam.cz"
+    },
+    "purpose": "Crawls web content for the Seznam.cz search engine.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://o-seznam.cz/napoveda/vyhledavani/en/seznambot-crawler/"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  }
+]

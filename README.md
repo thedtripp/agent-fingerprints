@@ -38,13 +38,22 @@ A typical check against one incoming request:
 Supporting pieces in this repo:
 
 - `schema/agent.schema.json` is the record format (JSON Schema, draft 2020-12). If you build tooling on the dataset, validate against it.
-- `python3 tools/validate.py` checks the dataset itself: schema conformance, and that every user-agent pattern matches its own samples.
-- `docs/preview.html` is the dataset as a browsable page, an index table plus one card per agent. Regenerate it with `python3 tools/build_preview.py`.
-- `python3 tools/import_plzbot.py <export.json>` merges observed fingerprints captured by a [plzbot.me](https://github.com/thedtripp/plzbot.me) deployment into the dataset (add `--dry-run` to preview the merge). Visitor IP addresses in an export are never read or stored.
+- `python3 tools/validate.py` checks the dataset itself: schema conformance, canonical file format, that every user-agent pattern matches at least one real sample, that every IP feed has a snapshot on disk, and that TLS capture status agrees with the data. CI runs it, plus `python3 -m unittest discover -s tests`, on every push.
+- `data/ip-snapshots/` holds each IP feed verbatim as of a date, so a claim can be checked against the feed as it was. `python3 tools/snapshot_feeds.py` refreshes them and reports drift; it never edits `last_verified`, because a fetched feed is not a human re-reading the vendor's docs.
+- `docs/index.html` is the dataset as a browsable page, an index table plus one card per agent. Regenerate it with `python3 tools/build_preview.py`.
+- `docs/agentdex.html` is the coverage dashboard (see below). Regenerate it with `python3 tools/build_agentdex.py`.
+- `python3 tools/import_plzbot.py <export.json>` merges observed fingerprints captured by a [plzbot.me](https://github.com/thedtripp/plzbot.me) deployment into the dataset (add `--dry-run` to preview the merge). It also reads MCP `initialize` handshakes into a record's `mcp` section (`--create-mcp-clients` adds records for MCP clients not yet in the dataset) and tallies census sightings. Visitor IP addresses and hostnames in an export are never read or stored.
+- `python3 tools/capture_harness.py` drives a matrix of HTTP clients and AI SDKs (curl, Python requests/httpx/aiohttp, Node fetch/https, Go, Java, Playwright Chromium, and the OpenAI, Anthropic, LangChain and LlamaIndex SDKs) through a plzbot fingerprint endpoint and writes summaries only. `python3 tools/promote_captures.py <manifest>` turns a reviewed manifest into `automation-stack` and `framework-identity` records, each pinned to the client version that produced it. Run `--list` for the matrix.
+
+## Agentdex
+
+Crawlers cannot be summoned, only encountered, so `docs/agentdex.html` tracks every agent in the census (`data/census.json`, seeded from the MIT-licensed [ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt) list; a census entry says an agent is reported to exist, not that anything is known about it) as **known** (in the census, never seen), **seen** (spotted in plzbot captures, or a record exists but is incomplete) or **caught** (a complete, sourced record: a verified tier, a user-agent sample, and a way to verify a claim). It is the dataset's coverage dashboard.
 
 ## Coverage
 
-Current release: 21 records across 14 operators (OpenAI, Anthropic, Perplexity, Common Crawl, Apple, Mistral, DuckDuckGo, Google, Microsoft, Amazon, Yandex, Pinterest, Seznam.cz, Qwant), every one verifiable against a vendor-published IP feed or a documented reverse-DNS check today. More operators are added as their records are verified. A record only enters the dataset with citable sources; agents nobody can source stay out until someone can.
+Current release: 39 records from 22 operators. Twenty-four are vendor crawlers, fetchers and robots.txt tokens (OpenAI, Anthropic, Google, Microsoft, Amazon, Perplexity, Common Crawl, Apple, Mistral, DuckDuckGo, Yandex, Pinterest, Seznam), 20 of them verifiable against a published IP feed with a dated snapshot of it, and two (Yandex, Pinterest) by forward-confirmed reverse DNS only. The other fifteen are HTTP clients and AI SDKs measured by the capture harness, with a JA4 and the client version that produced it. No vendor crawler has a captured TLS fingerprint yet: those only arrive from organic traffic through a plzbot export. Two things the harness measured are worth knowing: a JA4 identifies the runtime's TLS stack, not the SDK on top of it (all the Python clients but `requests` share one; Node's `fetch` and both Node SDKs share another), and several SDKs are wire-identical to each other, which each affected record states.
+
+A record only enters the dataset with citable sources; agents nobody can source stay out until someone can. Claude-SearchBot, for example, is documented by Anthropic but without a published user-agent string, so it waits in the census.
 
 ## Contributing
 

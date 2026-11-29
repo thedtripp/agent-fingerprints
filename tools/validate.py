@@ -31,6 +31,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 STALE_DAYS = 90
+PREFIX_KEYS = ("ipv4Prefix", "ipv6Prefix", "ip_prefix", "ipv6_prefix")
 
 
 def has_prefixes(path):
@@ -39,8 +40,9 @@ def has_prefixes(path):
     except (OSError, json.JSONDecodeError):
         return False
     prefixes = doc.get("prefixes") if isinstance(doc, dict) else None
+    # Same keys tools/snapshot_feeds.py accepts: Google-style and AWS-style (Amazon) feeds.
     return bool(prefixes) and any(
-        isinstance(p, dict) and (p.get("ipv4Prefix") or p.get("ipv6Prefix")) for p in prefixes
+        isinstance(p, dict) and any(p.get(k) for k in PREFIX_KEYS) for p in prefixes
     )
 
 
