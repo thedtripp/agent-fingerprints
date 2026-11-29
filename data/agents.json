@@ -372,9 +372,9 @@
         "suffixes": []
       },
       "tls": {
-        "capture_status": "not-captured",
-        "http2_fingerprint": null,
-        "ja4": null,
+        "capture_status": "captured",
+        "http2_fingerprint": "1:4096;2:0;3:1024;4:1048576;5:16384;6:4294967295;8:0|?|1:?:?:16|a,p,m,s",
+        "ja4": "t13d1712h2_5b57614c22b0_d5fe2c511efa",
         "ja4h": null
       },
       "user_agents": [
@@ -406,7 +406,8 @@
     },
     "sources": [
       "https://developers.openai.com/api/docs/bots",
-      "https://openai.com/chatgpt-user.json"
+      "https://openai.com/chatgpt-user.json",
+      "plzbot.me admin export"
     ],
     "status": "active",
     "verification": {
@@ -510,9 +511,9 @@
         "suffixes": []
       },
       "tls": {
-        "capture_status": "not-captured",
+        "capture_status": "captured",
         "http2_fingerprint": null,
-        "ja4": null,
+        "ja4": "t13d181000_5d04281c6031_25d8bb11352d",
         "ja4h": null
       },
       "user_agents": [
@@ -544,7 +545,8 @@
     },
     "sources": [
       "https://claude.com/crawling/bots.json",
-      "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+      "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+      "plzbot.me admin export"
     ],
     "status": "active",
     "verification": {
@@ -2132,9 +2134,9 @@
         ]
       },
       "tls": {
-        "capture_status": "not-captured",
+        "capture_status": "captured",
         "http2_fingerprint": null,
-        "ja4": null,
+        "ja4": "t13d181200_e8a523a41297_6a3d802a7139",
         "ja4h": null
       },
       "user_agents": [
@@ -2146,6 +2148,30 @@
             "Googlebot/2.1 (+http://www.google.com/bot.html)"
           ],
           "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        },
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Googlebot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+          ],
+          "source": "plzbot.me admin export"
+        },
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Googlebot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/157.0.8103.78 Safari/537.36"
+          ],
+          "source": "plzbot.me admin export"
+        },
+        {
+          "last_verified": "2026-11-28",
+          "pattern": "Googlebot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/99.0.4844.84 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+          ],
+          "source": "plzbot.me admin export"
         }
       ],
       "web_bot_auth": {
@@ -2166,7 +2192,8 @@
       "honors_robots_txt": true
     },
     "sources": [
-      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "plzbot.me admin export"
     ],
     "status": "active",
     "verification": {
@@ -2205,9 +2232,9 @@
         ]
       },
       "tls": {
-        "capture_status": "not-captured",
+        "capture_status": "captured",
         "http2_fingerprint": null,
-        "ja4": null,
+        "ja4": "t13d181200_e8a523a41297_6a3d802a7139",
         "ja4h": null
       },
       "user_agents": [
@@ -2218,6 +2245,14 @@
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GoogleOther) Chrome/W.X.Y.Z Safari/537.36"
           ],
           "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        },
+        {
+          "last_verified": "2026-11-17",
+          "pattern": "GoogleOther",
+          "samples": [
+            "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; GoogleOther)"
+          ],
+          "source": "plzbot.me admin export"
         }
       ],
       "web_bot_auth": {
@@ -2238,7 +2273,8 @@
       "honors_robots_txt": true
     },
     "sources": [
-      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "plzbot.me admin export"
     ],
     "status": "active",
     "verification": {
@@ -2276,9 +2312,9 @@
         ]
       },
       "tls": {
-        "capture_status": "not-captured",
-        "http2_fingerprint": null,
-        "ja4": null,
+        "capture_status": "captured",
+        "http2_fingerprint": "1:4096;2:0;3:4294967295;4:65535;5:16384;6:4294967295;8:0|?|1:?:?:16|m,s,a,p",
+        "ja4": "t13d2212h2_231e334592e8_36bf25f296df",
         "ja4h": null
       },
       "user_agents": [
@@ -2289,6 +2325,14 @@
             "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)"
           ],
           "source": "https://blogs.bing.com/webmaster/June-2010/Bing-crawler-bingbot-on-the-horizon"
+        },
+        {
+          "last_verified": "2026-11-25",
+          "pattern": "bingbot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36"
+          ],
+          "source": "plzbot.me admin export"
         }
       ],
       "web_bot_auth": {
@@ -2311,7 +2355,8 @@
     "sources": [
       "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
       "https://www.bing.com/toolbox/bingbot.json",
-      "https://blogs.bing.com/webmaster/June-2010/Bing-crawler-bingbot-on-the-horizon"
+      "https://blogs.bing.com/webmaster/June-2010/Bing-crawler-bingbot-on-the-horizon",
+      "plzbot.me admin export"
     ],
     "status": "active",
     "verification": {

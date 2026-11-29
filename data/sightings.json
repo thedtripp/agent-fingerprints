@@ -1,0 +1,78 @@
+{
+  "entries": {
+    "ChatGPT-User": {
+      "count": 2,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-28",
+      "visit_ids": [
+        "0b50d648-9c60-4bf2-810b-dbbe6ee81bd4",
+        "061ffa37-20f7-4507-bbaf-e6bd4058b380"
+      ]
+    },
+    "Claude-Code": {
+      "count": 1,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-16",
+      "visit_ids": [
+        "e04f1c89-42a8-4bca-8ad9-acb144d3409e"
+      ]
+    },
+    "Code": {
+      "count": 4,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-21",
+      "visit_ids": [
+        "02a51aa3-a847-4994-89e2-3741d4e4a073",
+        "e80c964d-75d5-4465-876d-6de970f6f563",
+        "bee0f2b7-998a-4584-8d26-2014cd132a1e",
+        "79c42bc0-8dcb-4a4c-a873-c747b49886d2"
+      ]
+    },
+    "GoogleOther": {
+      "count": 2,
+      "first_seen": "2026-11-17",
+      "last_seen": "2026-11-17",
+      "visit_ids": [
+        "585dd76d-a9ef-41e1-be7f-b202e6e4ea7b",
+        "35a242db-9f4b-45ff-878a-67aa9c36d1a8"
+      ]
+    },
+    "OpenAI": {
+      "count": 1,
+      "first_seen": "2026-11-29",
+      "last_seen": "2026-11-29",
+      "visit_ids": [
+        "d1346858-9630-459c-bab5-5a5f23a2dc71"
+      ]
+    },
+    "Reflectionbot": {
+      "count": 1,
+      "first_seen": "2026-11-23",
+      "last_seen": "2026-11-23",
+      "visit_ids": [
+        "b354f208-4879-4776-ac83-8eb4245701e5"
+      ]
+    },
+    "Scrapy": {
+      "count": 2,
+      "first_seen": "2026-11-17",
+      "last_seen": "2026-11-18",
+      "visit_ids": [
+        "b2a6d790-5bcc-436a-9b77-b5325b0918e5",
+        "f1643e69-e2b3-44a5-accc-a91e2f9c4c33"
+      ]
+    },
+    "facebookexternalhit": {
+      "count": 5,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-25",
+      "visit_ids": [
+        "9d2c7f2e-bf88-44c7-8e28-5d1b54b77c8c",
+        "d58276ea-3ecb-4d4d-8e10-74ddcb717c0f",
+        "4ae3d25c-6067-4303-b061-d2cecf716294",
+        "54b6cfc3-0e79-4cea-ac2a-093086e61f65",
+        "a5388b31-2b05-428c-ac88-20d214e98da5"
+      ]
+    }
+  }
+}
