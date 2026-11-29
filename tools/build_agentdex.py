@@ -166,7 +166,7 @@ def render_card(row):
     search = " ".join([e["token"], e.get("operator") or "", e["function"], state]).lower()
     head = f'<span class="tok">{esc(e["token"])}</span>'
     if rec is not None:
-        head = f'<a class="tok" href="index.html#{esc(rec["id"])}">{esc(e["token"])}</a>'
+        head = f'<a class="tok" href="dataset.html#{esc(rec["id"])}">{esc(e["token"])}</a>'
     bits = [esc(e.get("operator") or "Operator unknown"), esc(e["function"])]
     sight = row["sighting"]
     extra = ""
@@ -207,7 +207,7 @@ def render(rows, total_records, outside):
 <title>Agentdex — Agent Fingerprints</title>
 <style>{CSS}{EXTRA_CSS}</style></head><body>
 <div class="wrap">
-<nav class="top"><a href="index.html">&larr; Dataset</a></nav>
+<nav class="top"><a href="dataset.html">&larr; Dataset</a></nav>
 <header class="page">
 <h1>Agentdex</h1>
 <p class="tagline">Crawlers can't be summoned, only encountered. Every agent in the census is <strong>known</strong>.
