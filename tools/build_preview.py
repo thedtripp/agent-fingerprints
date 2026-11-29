@@ -584,8 +584,42 @@ JS = """
 """
 
 
+def render_badge(label, message, color):
+    """A flat, shields-style SVG badge for the README.
+
+    Built locally so the README depends on no badge service; regenerated with
+    the pages, so CI's stale-docs check keeps every badge current.
+    """
+    lw, mw = 14 + round(len(label) * 6.1), 14 + round(len(message) * 6.9)
+    w = lw + mw
+    text = f"{label}: {message}"
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="20" role="img" aria-label="{esc(text)}">'
+        f"<title>{esc(text)}</title>"
+        '<linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/>'
+        '<stop offset="1" stop-opacity=".1"/></linearGradient>'
+        f'<clipPath id="r"><rect width="{w}" height="20" rx="3" fill="#fff"/></clipPath>'
+        f'<g clip-path="url(#r)"><rect width="{lw}" height="20" fill="#555"/>'
+        f'<rect x="{lw}" width="{mw}" height="20" fill="{esc(color)}"/><rect width="{w}" height="20" fill="url(#s)"/></g>'
+        '<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">'
+        f'<text x="{lw / 2:.1f}" y="14">{esc(label)}</text>'
+        f'<text x="{lw + mw / 2:.1f}" y="14">{esc(message)}</text></g></svg>\n'
+    )
+
+
+def write_static_badges(records):
+    """Badges that depend only on the dataset or the license file."""
+    (ROOT / "docs" / "badge-records.svg").write_text(
+        render_badge("records", str(len(records)), "#0969da"), encoding="utf-8")
+    first = (ROOT / "LICENSE").read_text(encoding="utf-8").splitlines()[0].strip()
+    name = first.removesuffix(" License") or "license"
+    (ROOT / "docs" / "badge-license.svg").write_text(
+        render_badge("license", name, "#97ca00"), encoding="utf-8")
+
+
 def main():
     records = json.loads(DATA.read_text(encoding="utf-8"))
+    write_static_badges(records)
     operators = {(r.get("operator") or {}).get("name") for r in records}
     operators.discard(None)
 
