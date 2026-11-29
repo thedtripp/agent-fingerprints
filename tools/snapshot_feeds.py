@@ -7,7 +7,8 @@ feed as it was when the record was verified, and so feed drift is visible.
 
 For each record with a feed_url this tool:
   1. downloads the feed (shared feeds are downloaded once),
-  2. checks it parses as JSON and contains CIDR prefixes,
+  2. checks it parses as JSON (plain, or embedded in an HTML page) and
+     contains CIDR prefixes,
   3. compares its prefix set with the record's current snapshot_file,
   4. when the prefixes differ (or the snapshot is missing), writes
      data/ip-snapshots/<record-id>-<date>.json and points snapshot_file at it.
@@ -22,7 +23,9 @@ Exit code 0 on success, 1 if any feed could not be fetched or parsed.
 
 import argparse
 import datetime
+import html
 import json
+import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -39,16 +42,47 @@ def fetch(url):
         return resp.read()
 
 
+def _feed_document(body):
+    """Parse a feed body as JSON, returning (document, stored text).
+
+    Most feeds are plain JSON. Amazon publishes its lists as JSON embedded
+    in <pre><code> blocks inside HTML documentation pages; for those, the
+    stored text is the extracted JSON, so a snapshot holds the list itself,
+    not the page around it.
+    """
+    try:
+        return json.loads(body), None
+    except (ValueError, TypeError):
+        pass
+    text = body.decode("utf-8", "replace") if isinstance(body, bytes) else body
+    for block in re.findall(r"<pre[^>]*>\s*<code[^>]*>(.*?)</code>\s*</pre>",
+                            text, re.DOTALL | re.IGNORECASE):
+        candidate = html.unescape(block).strip()
+        try:
+            return json.loads(candidate), candidate
+        except ValueError:
+            continue
+    raise ValueError("feed is not JSON and holds no embedded JSON block")
+
+
+def stored_body(body):
+    """Return the bytes to save as the snapshot for a fetched feed body."""
+    _, stored = _feed_document(body)
+    if stored is not None:
+        return stored.encode()
+    return body if isinstance(body, bytes) else body.encode()
+
+
 def prefixes_of(body):
     """Return the set of CIDR strings in a feed body (raises ValueError if none)."""
-    doc = json.loads(body)
+    doc, _ = _feed_document(body)
     found = set()
     for item in doc.get("prefixes", []) if isinstance(doc, dict) else []:
-        for key in ("ipv4Prefix", "ipv6Prefix"):
+        for key in ("ipv4Prefix", "ipv6Prefix", "ip_prefix"):
             if isinstance(item, dict) and item.get(key):
                 found.add(item[key])
     if not found:
-        raise ValueError("feed contains no ipv4Prefix/ipv6Prefix entries")
+        raise ValueError("feed contains no prefix entries")
     return found
 
 
@@ -75,7 +109,7 @@ def main():
         try:
             if url not in cache:
                 body = fetch(url)
-                cache[url] = (body, prefixes_of(body))
+                cache[url] = (stored_body(body), prefixes_of(body))
             body, current = cache[url]
         except Exception as exc:  # network, JSON, or empty-feed problems
             failures.append(f"{rid}: {url}: {exc}")
