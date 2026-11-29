@@ -1,5 +1,7 @@
 # Agent Fingerprints
 
+[![Agents caught](docs/badge-caught.svg)](https://www.ddtripp.com/agent-fingerprints/agentdex.html)
+
 An open dataset of fingerprints for AI agent traffic. One record per agent, joining every public signal that identifies it: user-agent patterns, published IP ranges and rDNS rules, header behavior, TLS (JA4) and HTTP/2 fingerprints, Web Bot Auth signing, and MCP client identity.
 
 ## Why this exists
