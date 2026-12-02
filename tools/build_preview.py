@@ -57,10 +57,10 @@ LOGO_FILES = {
 
 
 def brand_html(href="./"):
-    """The mark for a page's top nav: dark art on light pages, light art on dark."""
+    """The full logo for a page's top nav: dark art on light pages, light art on dark."""
     return (f'<a class="brand" href="{href}"><picture>'
-            '<source media="(prefers-color-scheme: dark)" srcset="brand/logo-mark-on-dark.svg">'
-            '<img src="brand/logo-mark-on-light.svg" alt="Agent Fingerprints" width="40" height="40">'
+            '<source media="(prefers-color-scheme: dark)" srcset="brand/logo-horizontal-on-dark.svg">'
+            '<img src="brand/logo-horizontal-on-light.svg" alt="Agent Fingerprints" width="113" height="44">'
             '</picture></a>')
 
 
@@ -196,7 +196,7 @@ tbody tr:hover{background:var(--surface)}
 tr[hidden]{display:none !important}
 nav.top{display:flex;align-items:center;gap:18px;margin:0 0 14px;font-size:14px}
 .brand{display:block;line-height:0}
-.brand img{display:block;height:40px;width:40px}
+.brand img{display:block;height:44px;width:auto}
 .logo{width:34px;height:34px;flex:none;margin-top:1px;display:inline-flex;align-items:center;justify-content:center;
   background:var(--text);-webkit-mask:var(--logo) center/62% no-repeat;mask:var(--logo) center/62% no-repeat}
 .logo.sm{width:26px;height:26px;margin-top:0}
