@@ -56,6 +56,14 @@ LOGO_FILES = {
 }
 
 
+def brand_html(href="./"):
+    """The mark for a page's top nav: dark art on light pages, light art on dark."""
+    return (f'<a class="brand" href="{href}"><picture>'
+            '<source media="(prefers-color-scheme: dark)" srcset="brand/logo-mark-on-dark.svg">'
+            '<img src="brand/logo-mark-on-light.svg" alt="Agent Fingerprints" width="40" height="40">'
+            '</picture></a>')
+
+
 def logo_html(op, size=""):
     """A brand mark if we have one, a letter tile for a named operator without
     one, and the question-mark bot silhouette when the operator is unknown."""
@@ -186,6 +194,9 @@ th.c,td.c{text-align:center}
 tbody tr{cursor:pointer}
 tbody tr:hover{background:var(--surface)}
 tr[hidden]{display:none !important}
+nav.top{display:flex;align-items:center;gap:18px;margin:0 0 14px;font-size:14px}
+.brand{display:block;line-height:0}
+.brand img{display:block;height:40px;width:40px}
 .logo{width:34px;height:34px;flex:none;margin-top:1px;display:inline-flex;align-items:center;justify-content:center;
   background:var(--text);-webkit-mask:var(--logo) center/62% no-repeat;mask:var(--logo) center/62% no-repeat}
 .logo.sm{width:26px;height:26px;margin-top:0}
@@ -645,6 +656,7 @@ def main():
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Fingerprints — dataset preview</title>
+<link rel="icon" type="image/png" sizes="64x64" href="brand/favicon-64.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agent Fingerprints">
 <meta property="og:url" content="https://www.ddtripp.com/agent-fingerprints/dataset.html">
@@ -660,6 +672,7 @@ def main():
 <meta name="twitter:image" content="https://www.ddtripp.com/agent-fingerprints/og-image.jpg">
 <style>{CSS}</style></head><body>
 <div class="wrap">
+<nav class="top">{brand_html()}<a href="./">&larr; Home</a><a href="agentdex.html">Agentdex</a></nav>
 <header class="page">
 <h1>Agent Fingerprints</h1>
 <p class="tagline">An open dataset of fingerprints for AI agent traffic, one record per agent,

@@ -32,7 +32,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_preview import CSS, LOGO_FILES, esc, humanize, logo_html, render_badge  # noqa: E402
+from build_preview import CSS, LOGO_FILES, brand_html, esc, humanize, logo_html, render_badge  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "agentdex.html"
@@ -167,7 +167,7 @@ EXTRA_CSS = """
 .card.is-known .logo:not(.mono):not(.unknown){opacity:.55}
 .card .need{color:var(--muted);font-size:12.5px;margin-top:8px}
 .recent li{margin:4px 0}
-nav.top{margin:0 0 10px;font-size:14px}
+nav.top{display:flex;align-items:center;gap:18px;margin:0 0 14px;font-size:14px}
 @media (max-width:760px){.fn-row{grid-template-columns:1fr 60px}.fn-row .bar{grid-column:1/3}}
 """
 
@@ -233,6 +233,7 @@ def render(rows, total_records, outside):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agentdex — Agent Fingerprints</title>
+<link rel="icon" type="image/png" sizes="64x64" href="brand/favicon-64.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agent Fingerprints">
 <meta property="og:url" content="https://www.ddtripp.com/agent-fingerprints/agentdex.html">
@@ -248,7 +249,7 @@ def render(rows, total_records, outside):
 <meta name="twitter:image" content="https://www.ddtripp.com/agent-fingerprints/og-image.jpg">
 <style>{CSS}{EXTRA_CSS}</style></head><body>
 <div class="wrap">
-<nav class="top"><a href="dataset.html">&larr; Dataset</a></nav>
+<nav class="top">{brand_html()}<a href="dataset.html">&larr; Dataset</a></nav>
 <header class="page">
 <h1>Agentdex</h1>
 <p class="tagline">Crawlers can't be summoned, only encountered. Every agent in the census is <strong>known</strong>.
