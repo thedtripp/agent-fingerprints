@@ -1,4 +1,6 @@
-# Agent Fingerprints
+<h1 align="center"><img src="docs/brand/readme-banner.svg" alt="Agent Fingerprints" width="560"></h1>
+
+<div align="center">
 
 [![Agents caught](docs/badge-caught.svg)](https://www.ddtripp.com/agent-fingerprints/agentdex.html)
 [![CI](https://github.com/thedtripp/agent-fingerprints/actions/workflows/ci.yml/badge.svg)](https://github.com/thedtripp/agent-fingerprints/actions/workflows/ci.yml)
@@ -6,6 +8,8 @@
 [![License](docs/badge-license.svg)](LICENSE)
 
 **[Website](https://www.ddtripp.com/agent-fingerprints/) · [Browse the dataset](https://www.ddtripp.com/agent-fingerprints/dataset.html) · [Agentdex](https://www.ddtripp.com/agent-fingerprints/agentdex.html) · [See what your own client reveals](https://www.ddtripp.com/plzbot.me/)**
+
+</div>
 
 An open dataset of fingerprints for AI agent traffic. One record per agent, joining every public signal that identifies it: user-agent patterns, published IP ranges and rDNS rules, header behavior, TLS (JA4) and HTTP/2 fingerprints, Web Bot Auth signing, and MCP client identity.
 
