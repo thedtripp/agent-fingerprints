@@ -373,9 +373,17 @@
       },
       "tls": {
         "capture_status": "captured",
+        "captured_on": "2026-11-28",
         "http2_fingerprint": "1:4096;2:0;3:1024;4:1048576;5:16384;6:4294967295;8:0|?|1:?:?:16|a,p,m,s",
-        "ja4": "t13d1712h2_5b57614c22b0_d5fe2c511efa",
-        "ja4h": null
+        "ja4": "t13d1712h2_5b57614c22b0_ef7df7f74e48",
+        "ja4h": null,
+        "other_captures": [
+          {
+            "captured_on": "2026-11-16",
+            "http2_fingerprint": "1:4096;2:0;3:1024;4:1048576;5:16384;6:4294967295;8:0|?|1:?:?:16|a,p,m,s",
+            "ja4": "t13d1712h2_5b57614c22b0_d5fe2c511efa"
+          }
+        ]
       },
       "user_agents": [
         {
@@ -512,6 +520,7 @@
       },
       "tls": {
         "capture_status": "captured",
+        "captured_on": "2026-11-16",
         "http2_fingerprint": null,
         "ja4": "t13d181000_5d04281c6031_25d8bb11352d",
         "ja4h": null
@@ -2135,6 +2144,7 @@
       },
       "tls": {
         "capture_status": "captured",
+        "captured_on": "2026-11-28",
         "http2_fingerprint": null,
         "ja4": "t13d181200_e8a523a41297_6a3d802a7139",
         "ja4h": null
@@ -2233,6 +2243,7 @@
       },
       "tls": {
         "capture_status": "captured",
+        "captured_on": "2026-11-17",
         "http2_fingerprint": null,
         "ja4": "t13d181200_e8a523a41297_6a3d802a7139",
         "ja4h": null
@@ -2313,6 +2324,7 @@
       },
       "tls": {
         "capture_status": "captured",
+        "captured_on": "2026-12-02",
         "http2_fingerprint": "1:4096;2:0;3:4294967295;4:65535;5:16384;6:4294967295;8:0|?|1:?:?:16|m,s,a,p",
         "ja4": "t13d2212h2_231e334592e8_36bf25f296df",
         "ja4h": null
