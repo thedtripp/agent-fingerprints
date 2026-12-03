@@ -202,6 +202,17 @@
               "description": "Capture state of the TLS layer, e.g. not-captured or captured.",
               "type": "string"
             },
+            "captured_on": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Date of the capture held in the top-level ja4 and http2_fingerprint (the most recent one)."
+            },
             "http2_fingerprint": {
               "type": [
                 "string",
@@ -271,6 +282,41 @@
                 },
                 "required": [
                   "client_version",
+                  "ja4",
+                  "captured_on"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "other_captures": {
+              "description": "Other JA4 / HTTP/2 fingerprints this agent has presented, kept so a second variant is not lost when a newer capture takes the top-level slot. Newest first.",
+              "items": {
+                "properties": {
+                  "captured_on": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/date"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "http2_fingerprint": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "ja4": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
                   "ja4",
                   "captured_on"
                 ],

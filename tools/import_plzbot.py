@@ -33,7 +33,8 @@ List-endpoint rows carry no doc, so MCP data needs the detail documents.
 
 Merging is OBSERVED data only: declared user_agents entries are never
 modified. A matched fingerprint contributes its JA4 / HTTP/2 fingerprint
-to identity.tls, and its user-agent string as a NEW user_agents entry
+to identity.tls (the most recent capture goes in tls.ja4; any other JA4 the
+same agent presented is kept in tls.other_captures, never overwritten), and its user-agent string as a NEW user_agents entry
 reusing the matched declared pattern, sourced to the plzbot export.
 IP addresses and hostnames from the export are never written anywhere.
 
@@ -358,6 +359,73 @@ def merge_mcp(record, mcp, stats):
         sources.append(MCP_SOURCE)
 
 
+def _remember_capture(others, ja4, http2, captured_on):
+    """Keep a capture in tls.other_captures, merging with an entry for the same fingerprint."""
+    if not (ja4 or http2):
+        return False
+    for entry in others:
+        same_ja4 = entry.get("ja4") == ja4
+        h2_ok = http2 is None or entry.get("http2_fingerprint") in (None, http2)
+        if same_ja4 and h2_ok:
+            changed = False
+            if http2 and not entry.get("http2_fingerprint"):
+                entry["http2_fingerprint"] = http2
+                changed = True
+            if captured_on and (not entry.get("captured_on") or captured_on > entry["captured_on"]):
+                entry["captured_on"] = captured_on
+                changed = True
+            return changed
+    others.append({"ja4": ja4, "http2_fingerprint": http2, "captured_on": captured_on})
+    return True
+
+
+def merge_tls(tls, ja4, http2, date):
+    """Merge one observed (JA4, HTTP/2) capture into a record's tls object.
+
+    tls.ja4 / tls.http2_fingerprint / tls.captured_on hold the MOST RECENT
+    capture. A different fingerprint never overwrites history: an older one is
+    kept in tls.other_captures, and when a newer one takes over the top-level
+    slot the capture it replaces moves to other_captures. Partial information
+    (a list row with a JA4 but no HTTP/2 fingerprint, or the detail document
+    that completes it) fills gaps instead of counting as a conflict. Returns
+    (changed, kept) where kept is True if other_captures gained an entry.
+    Call with captures in ascending date order. A record imported before
+    captured_on existed has no date for its top-level capture, so the first
+    differing capture is treated as newer; after that the date is recorded.
+    """
+    if not (ja4 or http2):
+        return False, False
+    before = copy.deepcopy(tls)
+    cur_ja4, cur_h2, cur_date = tls.get("ja4"), tls.get("http2_fingerprint"), tls.get("captured_on")
+    empty = cur_ja4 is None and cur_h2 is None
+    compatible = empty or ((ja4 is None or cur_ja4 is None or ja4 == cur_ja4)
+                           and (http2 is None or cur_h2 is None or http2 == cur_h2))
+    kept = False
+    if compatible:
+        if ja4 and not cur_ja4:
+            tls["ja4"] = ja4
+        if http2 and not cur_h2:
+            tls["http2_fingerprint"] = http2
+        if cur_date is None or date > cur_date:
+            tls["captured_on"] = date
+    else:
+        others = tls.setdefault("other_captures", [])
+        if cur_date is None or date >= cur_date:
+            kept = _remember_capture(others, cur_ja4, cur_h2, cur_date)
+            tls["ja4"], tls["http2_fingerprint"], tls["captured_on"] = ja4, http2, date
+            others[:] = [o for o in others
+                         if not (o.get("ja4") == ja4 and o.get("http2_fingerprint") in (None, http2))]
+        else:
+            kept = _remember_capture(others, ja4, http2, date)
+        others.sort(key=lambda o: (o.get("captured_on") or "", o.get("ja4") or ""), reverse=True)
+    if not tls.get("other_captures"):
+        tls.pop("other_captures", None)
+    changed = tls != before
+    if changed:
+        tls["capture_status"] = "captured"
+    return changed, kept
+
+
 def merge(records, extracted, create_mcp=False):
     """Merge extracted fingerprints into records (mutated in place).
 
@@ -368,11 +436,11 @@ def merge(records, extracted, create_mcp=False):
     """
     stats = {"read": len(extracted), "matched": 0, "tls_merged": 0,
              "ua_entries_added": 0, "unmatched": 0, "harness_owned": 0,
-             "mcp_merged": 0, "mcp_created": 0, "mcp_bridged": 0}
+             "mcp_merged": 0, "mcp_created": 0, "mcp_bridged": 0, "tls_kept": 0}
     candidates = []
     seen_candidates = set()
 
-    for fp in extracted:
+    for fp in sorted(extracted, key=lambda f: f["date"]):
         mcp = fp.get("mcp")
         record = match_by_mcp_name(mcp["name"], records) if mcp else None
         if record is None:
@@ -428,16 +496,11 @@ def merge(records, extracted, create_mcp=False):
             tls = {"ja4": None, "ja4h": None, "http2_fingerprint": None,
                    "capture_status": "not-captured"}
             identity["tls"] = tls
-        tls_changed = False
-        if fp["ja4"] and tls.get("ja4") != fp["ja4"]:
-            tls["ja4"] = fp["ja4"]
-            tls_changed = True
-        if fp["http2"] and tls.get("http2_fingerprint") != fp["http2"]:
-            tls["http2_fingerprint"] = fp["http2"]
-            tls_changed = True
+        tls_changed, kept = merge_tls(tls, fp["ja4"], fp["http2"], fp["date"])
         if tls_changed:
-            tls["capture_status"] = "captured"
             stats["tls_merged"] += 1
+        if kept:
+            stats["tls_kept"] += 1
 
         # --- Observed user-agent entry (new entry; declared ones untouched) ---
         if fp["ua"] and declared_entry is not None:
@@ -556,8 +619,8 @@ def main() -> int:
     print(f"fingerprints read: {stats['read']}")
     print(f"matched: {stats['matched']}  unmatched: {stats['unmatched']}  "
           f"left to the harness: {stats['harness_owned']}")
-    print(f"tls merges: {stats['tls_merged']}  observed UA entries added: "
-          f"{stats['ua_entries_added']}")
+    print(f"tls merges: {stats['tls_merged']}  other JA4 captures kept: {stats['tls_kept']}  "
+          f"observed UA entries added: {stats['ua_entries_added']}")
     print(f"mcp handshakes merged: {stats['mcp_merged']}  mcp clients created: "
           f"{stats['mcp_created']}  via a bridge (TLS not merged): {stats['mcp_bridged']}")
     print(f"dataset changed: {changed}")

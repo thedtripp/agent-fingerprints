@@ -57,6 +57,80 @@ class Matching(unittest.TestCase):
         self.assertEqual(cands, [])
 
 
+H2 = "1:4096;2:0;3:1024|?|1:?:?:16|a,p,m,s"
+
+
+def doc_h2(value):
+    return {"derived": [{"id": "derived.http2_fingerprint", "value": value}]}
+
+
+class TlsHistory(unittest.TestCase):
+    OLD = "t13d1712h2_5b57614c22b0_d5fe2c511efa"
+    NEW = "t13d1712h2_5b57614c22b0_ef7df7f74e48"
+
+    def visits(self):
+        return [item(ua=GPTBOT_UA, ja4=self.OLD, seen_at="2026-11-16T10:00:00Z"),
+                item(ua=GPTBOT_UA, ja4=self.NEW, seen_at="2026-11-28T10:00:00Z")]
+
+    def gptbot_tls(self, records):
+        return next(r for r in records if r["id"] == "openai-gptbot")["identity"]["tls"]
+
+    def test_newest_capture_wins_and_the_older_one_is_kept(self):
+        records = load_records()
+        stats, _, _ = run(records, self.visits())
+        tls = self.gptbot_tls(records)
+        self.assertEqual((tls["ja4"], tls["captured_on"]), (self.NEW, "2026-11-28"))
+        self.assertEqual([(o["ja4"], o["captured_on"]) for o in tls["other_captures"]],
+                         [(self.OLD, "2026-11-16")])
+        self.assertEqual(stats["tls_kept"], 1)
+
+    def test_export_order_does_not_decide_which_is_most_recent(self):
+        forward, backward = load_records(), load_records()
+        run(forward, self.visits())
+        run(backward, list(reversed(self.visits())))
+        self.assertEqual(self.gptbot_tls(forward), self.gptbot_tls(backward))
+
+    def test_a_capture_older_than_the_current_one_is_kept_not_promoted(self):
+        records = load_records()
+        run(records, [self.visits()[1]])
+        run(records, [self.visits()[0]])
+        tls = self.gptbot_tls(records)
+        self.assertEqual(tls["ja4"], self.NEW)
+        self.assertEqual([o["ja4"] for o in tls["other_captures"]], [self.OLD])
+
+    def test_reimporting_the_same_export_changes_nothing(self):
+        records = load_records()
+        run(records, self.visits())
+        after_first = copy.deepcopy(records)
+        stats, _, _ = run(records, self.visits())
+        self.assertEqual(records, after_first)
+        self.assertEqual((stats["tls_merged"], stats["tls_kept"]), (0, 0))
+
+    def test_a_list_row_and_its_detail_doc_complete_one_capture(self):
+        records = load_records()
+        row = item(ua=GPTBOT_UA, ja4=self.NEW, seen_at="2026-11-28T10:00:00Z")
+        detail = item(ua=GPTBOT_UA, ja4=self.NEW, seen_at="2026-11-28T10:00:00Z", doc=doc_h2(H2))
+        run(records, [row, detail])
+        tls = self.gptbot_tls(records)
+        self.assertEqual((tls["ja4"], tls["http2_fingerprint"]), (self.NEW, H2))
+        self.assertNotIn("other_captures", tls)
+
+    def test_same_ja4_with_a_different_http2_fingerprint_is_a_new_capture(self):
+        records = load_records()
+        run(records, [item(ua=GPTBOT_UA, ja4=self.NEW, doc=doc_h2(H2), seen_at="2026-11-16T10:00:00Z")])
+        run(records, [item(ua=GPTBOT_UA, ja4=self.NEW, doc=doc_h2("1:65535"), seen_at="2026-11-28T10:00:00Z")])
+        tls = self.gptbot_tls(records)
+        self.assertEqual(tls["http2_fingerprint"], "1:65535")
+        self.assertEqual([o["http2_fingerprint"] for o in tls["other_captures"]], [H2])
+
+    def test_merged_history_passes_the_dataset_validator(self):
+        records = load_records()
+        run(records, self.visits())
+        with TempRepo() as repo:
+            ok, output = imp.validates(repo.root, records)
+        self.assertTrue(ok, output)
+
+
 class Privacy(unittest.TestCase):
     def test_ip_and_hostname_never_reach_the_dataset(self):
         records = load_records()
