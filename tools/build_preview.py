@@ -390,7 +390,18 @@ def render_observed(ident):
         for label, key in (("JA4", "ja4"), ("JA4H", "ja4h"), ("HTTP/2 fingerprint", "http2_fingerprint")):
             val = tls.get(key)
             rows.append(field(label, f"<code>{esc(val)}</code>" if val else '<span class="muted">Not recorded</span>'))
+        if tls.get("captured_on"):
+            rows.append(field("Captured", esc(tls["captured_on"])))
         parts.append(f'<dl class="fields">{"".join(rows)}</dl>')
+        others = tls.get("other_captures") or []
+        if others:
+            parts.append("<h4>Other captures</h4>")
+            for o in others:
+                line = f'<div class="ua"><div>captured {esc(o.get("captured_on") or "date unknown")}</div>'
+                line += f'<div class="sample">JA4 {esc(o.get("ja4"))}</div>'
+                if o.get("http2_fingerprint"):
+                    line += f'<div class="src">HTTP/2 {esc(o["http2_fingerprint"])}</div>'
+                parts.append(line + "</div>")
         observations = tls.get("observations") or []
         if observations:
             parts.append("<h4>Measured per client version</h4>")
