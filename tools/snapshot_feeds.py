@@ -11,7 +11,12 @@ For each record with a feed_url this tool:
      contains CIDR prefixes,
   3. compares its prefix set with the record's current snapshot_file,
   4. when the prefixes differ (or the snapshot is missing), writes
-     data/ip-snapshots/<record-id>-<date>.json and points snapshot_file at it.
+     data/ip-snapshots/<record-id>-<date>.json and points snapshot_file at it,
+  5. records the date in ip_ranges.checked_on, whether or not the feed
+     changed. The snapshot file's date says when the prefixes last changed;
+     checked_on says when they were last confirmed against the live feed.
+     Consumers use checked_on to decide whether a snapshot is fresh enough
+     to verify or reject a request.
 
 It never edits last_verified: that field means a human re-checked the
 vendor's documentation, and a fetched feed does not prove that.
@@ -124,6 +129,10 @@ def main():
             except Exception:
                 previous = None
 
+        if not args.dry_run and ip.get("checked_on") != args.date:
+            ip["checked_on"] = args.date
+            changed_records = True
+
         if previous is not None and previous == current and not args.force:
             print(f"{rid}: unchanged ({len(current)} prefixes)")
             continue
@@ -145,7 +154,7 @@ def main():
 
     if changed_records:
         DATA_PATH.write_text(json.dumps(records, indent=2, sort_keys=True) + "\n")
-        print("agents.json snapshot_file pointers updated")
+        print("agents.json snapshot pointers and checked_on dates updated")
 
     if failures:
         print(f"{len(failures)} feed(s) failed")
