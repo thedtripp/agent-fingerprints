@@ -132,6 +132,14 @@
                 "string",
                 "null"
               ]
+            },
+            "checked_on": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "description": "Date the snapshot's prefixes were last confirmed against the live feed (set by tools/snapshot_feeds.py)."
             }
           },
           "type": [
