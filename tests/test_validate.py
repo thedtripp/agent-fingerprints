@@ -1,7 +1,7 @@
 import re
 import unittest
 
-from helpers import TempRepo, dump, record, ROOT  # noqa: F401  (helpers sets sys.path)
+from helpers import TempRepo, dump, load_records, record, ROOT  # noqa: F401  (helpers sets sys.path)
 import validate
 
 
@@ -55,6 +55,40 @@ class Failures(unittest.TestCase):
         # Applied case-insensitively, so "FACEBOOKEXTERNALHIT" excludes the record's own sample.
         out = self.excluding("FACEBOOKEXTERNALHIT/1\\.1$")
         self.assertIn("matches the record's own sample 'facebookexternalhit/1.1'", out)
+
+    def sample_on(self, rid, sample):
+        def mutate(rs):
+            next(r for r in rs if r["id"] == rid)["identity"]["user_agents"][0]["samples"].append(sample)
+        return self.check(mutate)
+
+    def test_sample_claimed_by_another_record(self):
+        # A ClaudeBot sample that also names GPTBot would be ambiguous in the API.
+        out = self.sample_on("anthropic-claudebot", "Mozilla/5.0 (compatible; ClaudeBot/1.0; GPTBot/1.2)")
+        self.assertIn("is also claimed by openai-gptbot", out)
+
+    def test_bare_token_counts_as_a_claim(self):
+        # The API matches "GPTBot/\d..." by its bare token too, as a whole word.
+        out = self.sample_on("anthropic-claudebot", "Mozilla/5.0 (compatible; ClaudeBot/1.0; GPTBot)")
+        self.assertIn("is also claimed by openai-gptbot", out)
+        self.assertEqual(self.sample_on("anthropic-claudebot", "Mozilla/5.0 (compatible; ClaudeBot/1.0; GPTBotX)"), "")
+
+    def test_overlapping_patterns_are_caught(self):
+        # Without its suffix, AdsBot-Google's pattern would also claim AdsBot-Google-Mobile.
+        def mutate(rs):
+            next(r for r in rs if r["id"] == "google-adsbot")["identity"]["user_agents"][0]["pattern"] = "AdsBot-Google"
+        self.assertIn("google-adsbot-mobile: sample", self.check(mutate))
+
+    def test_shared_pattern_is_one_claim(self):
+        # The OpenAI SDK and the frameworks built on it share one documented
+        # pattern; the API treats a match as one claim, so it is not a collision.
+        self.assertEqual(validate.check_ua_overlap([r for r in load_records() if r["id"] in (
+            "sdk-openai-python", "sdk-langchain-python", "sdk-llamaindex-python")]), [])
+
+    def test_exclude_is_not_a_claim(self):
+        # iMessage previews carry facebookexternalhit but are excluded from Meta's record.
+        recs = [r for r in load_records() if r["id"] == "meta-facebookexternalhit"]
+        found = validate.claims(validate.ua_matchers(recs), "Mozilla/5.0 Safari facebookexternalhit/1.1 Facebot Twitterbot/1.0")
+        self.assertEqual(found, {})
 
     def test_exclude_needs_reason_and_source(self):
         def mutate(rs):
