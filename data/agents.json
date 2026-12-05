@@ -3107,5 +3107,77 @@
       "spoofing_notes": "UA is trivially spoofed; rely on the source IP being in AS32934's routes. That check is operator-wide: it shows the request came from Meta's network, not which Meta crawler sent it.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "huawei-petalbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Huawei publishes no IP list for PetalBot; it tells sites to verify by reverse and forward DNS."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Petal's PetalBot page is rendered by JavaScript; this was read from the text the page ships (2026-12-05). The page is inconsistent: its verification steps say the reverse-DNS hostname must be in petalsearch.com, with the example petalbot-<ip>.petalsearch.com, while its per-platform instructions say the hostname is petalbot.*.aspiegel.com and anything else is an impostor (an older text, apparently, which Petal has not removed). Both domains are listed; the hostname must also forward-resolve to the source IP.",
+        "suffixes": [
+          "*.petalsearch.com",
+          "*.aspiegel.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "PetalBot",
+          "samples": [
+            "Mozilla/5.0 (compatible;PetalBot;+https://webmaster.petalsearch.com/site/petalbot)",
+            "Mozilla/5.0 (Linux; Android 7.0;) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; PetalBot;+https://webmaster.petalsearch.com/site/petalbot)"
+          ],
+          "source": "https://webmaster.petalsearch.com/site/petalbot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "PetalBot",
+    "operator": {
+      "name": "Huawei",
+      "url": "https://www.huawei.com"
+    },
+    "purpose": "The crawler of Petal Search, Huawei's search engine. It indexes PC and mobile sites for Petal Search and for content recommendations in Huawei Assistant and Huawei's AI Search services.",
+    "robots": {
+      "control_token": "PetalBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://webmaster.petalsearch.com/site/petalbot"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS.",
+      "tier": "vendor-verified"
+    }
   }
 ]
