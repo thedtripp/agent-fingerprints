@@ -15,6 +15,11 @@ Failing checks (exit code 1):
   7. A vendor-verified record names at least one verification method.
   8. tls.capture_status is "captured" only when a JA4 or HTTP/2 fingerprint
      is present, and a record with a JA4 says "captured".
+  9. data/ip-history.json is canonical and consistent: every record with a
+     snapshot_file has a history whose last entry is that file, last
+     confirmed on checked_on; every entry's file exists and holds prefixes,
+     first_seen is the date in its file name and its earliest confirmation,
+     and entries are in date order without overlapping.
 
 Warnings (printed, never fail): records not re-verified in STALE_DAYS days.
 
@@ -123,7 +128,93 @@ def check(root: Path, today=None):
         except ValueError:
             pass  # a malformed date is already a schema error
 
+    failures.extend(check_history(root, records))
     return failures, warnings, len(records)
+
+
+DATE_IN_NAME = re.compile(r"(\d{4}-\d{2}-\d{2})\.json$")
+
+
+def _is_date(value):
+    try:
+        datetime.date.fromisoformat(value)
+        return isinstance(value, str) and len(value) == 10
+    except (TypeError, ValueError):
+        return False
+
+
+def check_history(root, records):
+    """Check data/ip-history.json against agents.json and the snapshot files."""
+    path = root / "data" / "ip-history.json"
+    if not path.exists():
+        return ["data/ip-history.json is missing"]
+    raw = path.read_text()
+    try:
+        doc = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        return [f"data/ip-history.json does not parse: {exc}"]
+    failures = []
+    if raw != json.dumps(doc, indent=2, sort_keys=True) + "\n":
+        failures.append("data/ip-history.json is not in canonical format "
+                        "(rewrite with json.dumps(indent=2, sort_keys=True) + newline)")
+    feeds = doc.get("feeds") if isinstance(doc, dict) else None
+    if not isinstance(feeds, dict):
+        return failures + ["data/ip-history.json has no feeds object"]
+
+    by_id = {r.get("id"): r for r in records}
+    for rid, entries in feeds.items():
+        if rid not in by_id:
+            failures.append(f"ip-history: {rid} is not a record in agents.json")
+            continue
+        if not isinstance(entries, list) or not entries:
+            failures.append(f"ip-history: {rid} has no snapshots")
+            continue
+        prev_last = None
+        seen_files = set()
+        for e in entries:
+            f = e.get("file") if isinstance(e, dict) else None
+            first = e.get("first_seen") if isinstance(e, dict) else None
+            conf = e.get("confirmed") if isinstance(e, dict) else None
+            if not f or not _is_date(first) or not isinstance(conf, list) or not conf \
+                    or not all(_is_date(d) for d in conf):
+                failures.append(f"ip-history: {rid}: malformed entry {e!r}")
+                continue
+            if f in seen_files:
+                failures.append(f"ip-history: {rid}: {f} is listed twice")
+            seen_files.add(f)
+            if not has_prefixes(root / f):
+                failures.append(f"ip-history: {rid}: {f} is missing or holds no CIDR prefixes")
+            m = DATE_IN_NAME.search(f)
+            if not m or m.group(1) != first:
+                failures.append(f"ip-history: {rid}: first_seen {first} is not the date in {f}")
+            if conf != sorted(set(conf)):
+                failures.append(f"ip-history: {rid}: {f}: confirmed dates are not sorted and unique")
+            if conf[0] != first:
+                failures.append(f"ip-history: {rid}: {f}: the earliest confirmation is not first_seen")
+            if prev_last is not None and first <= prev_last:
+                failures.append(f"ip-history: {rid}: {f} was first seen on {first}, "
+                                f"not after the previous snapshot's last confirmation {prev_last}")
+            prev_last = max(conf)
+
+    for r in records:
+        ip = (r.get("identity") or {}).get("ip_ranges") or {}
+        snap = ip.get("snapshot_file")
+        if not ip.get("feed_url") or not snap:
+            continue
+        rid = r["id"]
+        entries = feeds.get(rid)
+        if not isinstance(entries, list) or not entries or not isinstance(entries[-1], dict):
+            failures.append(f"ip-history: {rid} has a snapshot_file but no history")
+            continue
+        last = entries[-1]
+        if last.get("file") != snap:
+            failures.append(f"ip-history: {rid}: the last snapshot is {last.get('file')}, "
+                            f"but snapshot_file is {snap}")
+        conf = last.get("confirmed") or []
+        if ip.get("checked_on") and (not conf or conf[-1] != ip["checked_on"]):
+            failures.append(f"ip-history: {rid}: last confirmed {conf[-1] if conf else None}, "
+                            f"but checked_on is {ip['checked_on']}")
+    return failures
 
 
 def main() -> int:
@@ -140,7 +231,7 @@ def main() -> int:
         for failure in failures:
             print(f"  - {failure}")
         return 1
-    print("validation: PASS (schema, canonical format, records, UA patterns, snapshots, tiers, TLS status)")
+    print("validation: PASS (schema, canonical format, records, UA patterns, snapshots, feed history, tiers, TLS status)")
     return 0
 
 
