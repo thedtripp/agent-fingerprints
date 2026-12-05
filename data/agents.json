@@ -3110,6 +3110,76 @@
     }
   },
   {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "duckduckgo-duckduckbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://duckduckgo.com/duckduckbot.json",
+        "snapshot_file": "data/ip-snapshots/duckduckgo-duckduckbot-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed. On 2026-12-05 this feed was byte-for-byte identical to DuckAssistBot's feed (duckassistbot.json), so an address in it does not tell DuckDuckBot from DuckAssistBot; the UA does."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "DuckDuckBot/\\d+\\.\\d+",
+          "samples": [
+            "DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)"
+          ],
+          "source": "https://duckduckgo.com/duckduckgo-help-pages/results/duckduckbot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "DuckDuckBot",
+    "operator": {
+      "name": "DuckDuckGo",
+      "url": "https://duckduckgo.com"
+    },
+    "purpose": "DuckDuckGo's web crawler, used to improve DuckDuckGo search results.",
+    "robots": {
+      "control_token": "DuckDuckBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://duckduckgo.com/duckduckgo-help-pages/results/duckduckbot",
+      "https://duckduckgo.com/duckduckbot.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
     "category": "browser-agent",
     "declared_vs_observed": {
       "discrepancies": []
