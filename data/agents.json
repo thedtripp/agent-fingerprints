@@ -2855,7 +2855,7 @@
           "last_verified": "2026-12-05",
           "pattern": "meta-externalagent/\\d+\\.\\d+",
           "samples": [
-            "meta-externalagent/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+            "meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)",
             "meta-externalagent/1.1"
           ],
           "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
@@ -2881,7 +2881,8 @@
     "sources": [
       "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
       "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
-      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
+      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
+      "https://github.com/monperrus/crawler-user-agents/blob/34c219c0709b26ad2f313dd52e6dfac7cc3b5501/crawler-user-agents.json"
     ],
     "status": "active",
     "verification": {
@@ -2927,7 +2928,7 @@
           "last_verified": "2026-12-05",
           "pattern": "meta-externalfetcher/\\d+\\.\\d+",
           "samples": [
-            "meta-externalfetcher/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+            "meta-externalfetcher/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)",
             "meta-externalfetcher/1.1"
           ],
           "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
@@ -2953,7 +2954,8 @@
     "sources": [
       "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
       "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
-      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
+      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
+      "https://github.com/monperrus/crawler-user-agents/blob/34c219c0709b26ad2f313dd52e6dfac7cc3b5501/crawler-user-agents.json"
     ],
     "status": "active",
     "verification": {
@@ -2999,7 +3001,7 @@
           "last_verified": "2026-12-05",
           "pattern": "meta-webindexer/\\d+\\.\\d+",
           "samples": [
-            "meta-webindexer/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+            "meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)",
             "meta-webindexer/1.1"
           ],
           "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
@@ -3025,7 +3027,8 @@
     "sources": [
       "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
       "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
-      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
+      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
+      "https://github.com/monperrus/crawler-user-agents/blob/34c219c0709b26ad2f313dd52e6dfac7cc3b5501/crawler-user-agents.json"
     ],
     "status": "active",
     "verification": {
