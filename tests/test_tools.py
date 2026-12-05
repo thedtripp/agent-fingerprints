@@ -23,6 +23,42 @@ class Snapshots(unittest.TestCase):
         self.assertEqual(snap.prefixes_of(body), {"3.81.245.78/32"})
         self.assertEqual(snap.stored_body(body).decode(), inner)
 
+    RIPESTAT = {
+        "data_call_name": "announced-prefixes", "status": "ok", "query_id": "changes-every-call",
+        "time": "2026-12-05T01:26:42.503590",
+        "data": {"resource": "32934", "latest_time": "2026-12-04T16:00:00",
+                 "query_starttime": "2026-11-20T16:00:00", "query_endtime": "2026-12-04T16:00:00",
+                 "prefixes": [{"prefix": "2a03:2880:f262::/48", "timelines": []},
+                              {"prefix": "157.240.0.0/17", "timelines": []},
+                              {"prefix": "31.13.24.0/21", "timelines": []},
+                              {"prefix": "31.13.24.0/21", "timelines": []}]},
+    }
+
+    def test_prefixes_of_reads_ripestat_announced_prefixes(self):
+        body = json.dumps(self.RIPESTAT).encode()
+        self.assertEqual(snap.prefixes_of(body), {"2a03:2880:f262::/48", "157.240.0.0/17", "31.13.24.0/21"})
+
+    def test_ripestat_snapshot_is_stable_and_in_vendor_feed_shape(self):
+        stored = snap.stored_body(json.dumps(self.RIPESTAT).encode())
+        doc = json.loads(stored)
+        # Sorted v4 then v6, deduplicated, under the keys every consumer reads.
+        self.assertEqual(doc["prefixes"], [{"ipv4Prefix": "31.13.24.0/21"}, {"ipv4Prefix": "157.240.0.0/17"},
+                                           {"ipv6Prefix": "2a03:2880:f262::/48"}])
+        self.assertEqual((doc["creationTime"], doc["resource"]), ("2026-12-04T16:00:00", "32934"))
+        self.assertNotIn("changes-every-call", stored.decode())
+        # A stored snapshot re-reads to the same prefix set, so refreshes only report real drift.
+        self.assertEqual(snap.prefixes_of(stored), snap.prefixes_of(json.dumps(self.RIPESTAT)))
+        # Per-query metadata does not change the stored bytes.
+        again = dict(self.RIPESTAT, query_id="another", time="2026-12-06T00:00:00")
+        self.assertEqual(snap.stored_body(json.dumps(again).encode()), stored)
+
+    def test_bad_ripestat_responses_are_errors(self):
+        for change in ({"status": "error"}, {"data": {"prefixes": []}},
+                       {"data": {"prefixes": [{"prefix": "31.13.24.1/21"}]}},
+                       {"data": {"prefixes": [{"prefix": "not-a-cidr"}]}}):
+            with self.assertRaises(ValueError):
+                snap.prefixes_of(json.dumps(dict(self.RIPESTAT, **change)))
+
     def test_empty_or_wrong_shape_feeds_are_errors(self):
         for body in ('{"prefixes": []}', "{}", "[]"):
             with self.assertRaises(ValueError):
