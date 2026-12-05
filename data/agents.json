@@ -13,7 +13,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://openai.com/gptbot.json",
         "snapshot_file": "data/ip-snapshots/openai-gptbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -83,7 +83,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://claude.com/crawling/bots.json",
         "snapshot_file": "data/ip-snapshots/anthropic-claudebot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed. The feed is shared by Anthropic's bots and does not say which of the three Anthropic bots a range belongs to."
@@ -153,7 +153,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://index.commoncrawl.org/ccbot.json",
         "snapshot_file": "data/ip-snapshots/commoncrawl-ccbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."
@@ -228,7 +228,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://www.perplexity.ai/perplexitybot.json",
         "snapshot_file": "data/ip-snapshots/perplexity-perplexitybot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -298,7 +298,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://www.perplexity.ai/perplexity-user.json",
         "snapshot_file": "data/ip-snapshots/perplexity-perplexity-user-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -368,7 +368,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://openai.com/chatgpt-user.json",
         "snapshot_file": "data/ip-snapshots/openai-chatgpt-user-2026-12-04.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -447,7 +447,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://openai.com/searchbot.json",
         "snapshot_file": "data/ip-snapshots/openai-oai-searchbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -518,7 +518,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://claude.com/crawling/bots.json",
         "snapshot_file": "data/ip-snapshots/anthropic-claude-user-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed. The feed is shared by Anthropic's bots and does not say which of the three Anthropic bots a range belongs to."
@@ -590,7 +590,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://mistral.ai/mistralai-user-ips.json",
         "snapshot_file": "data/ip-snapshots/mistral-mistralai-user-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -660,7 +660,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://duckduckgo.com/duckassistbot.json",
         "snapshot_file": "data/ip-snapshots/duckduckgo-duckassistbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -730,7 +730,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://search.developer.apple.com/applebot.json",
         "snapshot_file": "data/ip-snapshots/apple-applebot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified if FCrDNS confirms an *.applebot.apple.com hostname or its source IP is in the current feed."
@@ -804,7 +804,7 @@
         "header_order_notes": "To be captured."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://openai.com/adsbot.json",
         "snapshot_file": "data/ip-snapshots/openai-oai-adsbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -874,7 +874,7 @@
         "header_order_notes": "To be captured."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://mistral.ai/mistralai-index-ips.json",
         "snapshot_file": "data/ip-snapshots/mistral-mistralai-index-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -2145,7 +2145,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-googlebot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not Googlebot alone."
@@ -2245,7 +2245,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-googleother-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not GoogleOther alone."
@@ -2328,7 +2328,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://www.bing.com/toolbox/bingbot.json",
         "snapshot_file": "data/ip-snapshots/microsoft-bingbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."
@@ -2412,7 +2412,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://developer.amazon.com/amazonbot/ip-addresses/",
         "snapshot_file": "data/ip-snapshots/amazon-amazonbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."
@@ -2478,7 +2478,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://developer.amazon.com/amazonbot/searchbot-ip-addresses/",
         "snapshot_file": "data/ip-snapshots/amazon-amzn-searchbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."
@@ -2544,7 +2544,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://developer.amazon.com/amazonbot/live-ip-addresses/",
         "snapshot_file": "data/ip-snapshots/amazon-amzn-user-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."
@@ -2764,7 +2764,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://search.seznam.cz/ipranges/seznambot.json",
         "snapshot_file": "data/ip-snapshots/seznam-seznambot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."
