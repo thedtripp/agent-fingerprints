@@ -59,6 +59,22 @@ class Snapshots(unittest.TestCase):
             with self.assertRaises(ValueError):
                 snap.prefixes_of(json.dumps(dict(self.RIPESTAT, **change)))
 
+    def test_ripestat_low_visibility_exclusion_is_an_error(self):
+        # Without min_peers_seeing=1, RIPEstat drops routes fewer than 10 RIS peers see and says so.
+        partial = dict(self.RIPESTAT, messages=[[
+            "info", "Results exclude routes with very low visibility (less than 10 RIS full-feed peers seeing)."]])
+        with self.assertRaisesRegex(ValueError, "partial.*min_peers_seeing=1"):
+            snap.prefixes_of(json.dumps(partial))
+        # Other notices do not block a snapshot.
+        noted = dict(self.RIPESTAT, messages=[["info", "Some other notice."]])
+        self.assertEqual(len(snap.prefixes_of(json.dumps(noted))), 3)
+
+    def test_meta_feeds_ask_ripestat_for_every_route(self):
+        for rec in load_records():
+            url = ((rec.get("identity") or {}).get("ip_ranges") or {}).get("feed_url") or ""
+            if "stat.ripe.net" in url:
+                self.assertIn("min_peers_seeing=1", url, rec["id"])
+
     def test_empty_or_wrong_shape_feeds_are_errors(self):
         for body in ('{"prefixes": []}', "{}", "[]"):
             with self.assertRaises(ValueError):
