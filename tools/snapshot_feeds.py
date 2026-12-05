@@ -340,7 +340,9 @@ def prefixes_of(body, service=None):
     doc, _ = _feed_document(body, service)
     found = set()
     for item in doc.get("prefixes", []) if isinstance(doc, dict) else []:
-        for key in ("ipv4Prefix", "ipv6Prefix", "ip_prefix"):
+        # Google-style (ipv4Prefix/ipv6Prefix) and AWS-style (ip_prefix/ipv6_prefix)
+        # keys: the same set tools/validate.py and the API read.
+        for key in ("ipv4Prefix", "ipv6Prefix", "ip_prefix", "ipv6_prefix"):
             if isinstance(item, dict) and item.get(key):
                 found.add(item[key])
     if not found:

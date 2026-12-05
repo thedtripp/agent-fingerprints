@@ -23,6 +23,13 @@ class Snapshots(unittest.TestCase):
         body = json.dumps({"prefixes": [{"ip_prefix": "3.82.67.224/32"}]})
         self.assertEqual(snap.prefixes_of(body), {"3.82.67.224/32"})
 
+    def test_prefixes_of_reads_aws_ipv6_prefix_key(self):
+        # AWS-style feeds list IPv6 ranges under "ipv6_prefix".
+        body = json.dumps({"prefixes": [{"ip_prefix": "3.82.67.224/32"}, {"ipv6_prefix": "2600:1f18::/36"}]})
+        self.assertEqual(snap.prefixes_of(body), {"3.82.67.224/32", "2600:1f18::/36"})
+        self.assertEqual(snap.prefixes_of(json.dumps({"prefixes": [{"ipv6_prefix": "2600:1f18::/36"}]})),
+                         {"2600:1f18::/36"})
+
     def test_prefixes_of_extracts_json_embedded_in_html(self):
         inner = json.dumps({"prefixes": [{"ipv4Prefix": "3.81.245.78/32"}]})
         body = f"<html><body><pre><code>{inner}</code></pre></body></html>"
