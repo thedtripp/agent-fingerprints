@@ -2888,6 +2888,7 @@
     ],
     "status": "active",
     "verification": {
+      "attribution": "operator-network",
       "methods": [
         "ip-feed"
       ],
@@ -2961,6 +2962,7 @@
     ],
     "status": "active",
     "verification": {
+      "attribution": "operator-network",
       "methods": [
         "ip-feed"
       ],
@@ -3034,6 +3036,7 @@
     ],
     "status": "active",
     "verification": {
+      "attribution": "operator-network",
       "methods": [
         "ip-feed"
       ],
@@ -3113,6 +3116,7 @@
     ],
     "status": "active",
     "verification": {
+      "attribution": "operator-network",
       "methods": [
         "ip-feed"
       ],
@@ -5728,6 +5732,7 @@
     ],
     "status": "active",
     "verification": {
+      "attribution": "operator-customer",
       "methods": [
         "ip-feed",
         "fcrdns"
@@ -5803,6 +5808,7 @@
     ],
     "status": "active",
     "verification": {
+      "attribution": "operator-customer",
       "methods": [
         "ip-feed",
         "fcrdns"
@@ -5878,6 +5884,7 @@
     ],
     "status": "active",
     "verification": {
+      "attribution": "operator-customer",
       "methods": [
         "ip-feed",
         "fcrdns"
@@ -5953,6 +5960,7 @@
     ],
     "status": "active",
     "verification": {
+      "attribution": "operator-customer",
       "methods": [
         "ip-feed",
         "fcrdns"
