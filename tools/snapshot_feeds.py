@@ -19,6 +19,10 @@ For each record with a feed_url this tool:
      checked_on says when they were last confirmed against the live feed.
      Consumers use checked_on to decide whether a snapshot is fresh enough
      to verify or reject a request.
+  6. records the same in data/ip-history.json: per record, every snapshot
+     the feed has had (older snapshot files are never deleted), the date it
+     was first seen and every date it was confirmed. Consumers judging an
+     old request use it to find the prefixes in effect when it was made.
 
 It never edits last_verified: that field means a human re-checked the
 vendor's documentation, and a fetched feed does not prove that.
@@ -42,6 +46,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "agents.json"
 SNAP_DIR = ROOT / "data" / "ip-snapshots"
+HISTORY_PATH = ROOT / "data" / "ip-history.json"
+HISTORY_ABOUT = ("History of every vendor IP feed snapshot: for each record, each distinct prefix set "
+                 "the feed has published, the date it was first seen (the date in the file name), and "
+                 "every date it was confirmed against the live feed. Written by tools/snapshot_feeds.py; "
+                 "see README.md.")
+SNAPSHOT_DATE = re.compile(r"(\d{4}-\d{2}-\d{2})\.json$")
 USER_AGENT = "agent-fingerprints-dataset/1.0 (feed snapshot; +https://github.com/thedtripp/agent-fingerprints)"
 
 
@@ -329,6 +339,50 @@ def prefixes_of(body, service=None):
     return found
 
 
+def load_history(path=HISTORY_PATH):
+    if path.exists():
+        return json.loads(path.read_text())
+    return {"about": HISTORY_ABOUT, "feeds": {}}
+
+
+def dump_history(history):
+    return json.dumps(history, indent=2, sort_keys=True) + "\n"
+
+
+def note_history(history, rid, rel, date, new_snapshot):
+    """Record in history that record rid's feed was seen on date as snapshot rel.
+
+    new_snapshot says rel was (re)written today because the prefixes changed
+    or no snapshot existed. Otherwise rel is the unchanged current snapshot
+    and date is one more confirmation of it. Entries are never removed, so
+    the history keeps every prefix set the feed has had. Returns True if the
+    history changed.
+    """
+    entries = history.setdefault("feeds", {}).setdefault(rid, [])
+    last = entries[-1] if entries else None
+    if last is not None and last["file"] == rel:
+        if new_snapshot and last["first_seen"] == date:
+            # Rewritten on the day it was first seen: the file now holds the
+            # newer prefixes, observed only today.
+            if last["confirmed"] == [date]:
+                return False
+            last["confirmed"] = [date]
+            return True
+        if date in last["confirmed"]:
+            return False
+        last["confirmed"] = sorted(set(last["confirmed"]) | {date})
+        return True
+    if new_snapshot:
+        entries.append({"file": rel, "first_seen": date, "confirmed": [date]})
+        return True
+    # An unchanged snapshot the history does not know yet (history started
+    # after it): its file name is the date it was first seen.
+    m = SNAPSHOT_DATE.search(rel)
+    first = m.group(1) if m else date
+    entries.append({"file": rel, "first_seen": first, "confirmed": sorted({first, date})})
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="report only; write nothing")
@@ -339,6 +393,8 @@ def main():
     args = parser.parse_args()
 
     records = json.loads(DATA_PATH.read_text())
+    history = load_history()
+    changed_history = False
     cache = {}
     failures = []
     changed_records = False
@@ -374,6 +430,8 @@ def main():
 
         if previous is not None and previous == current and not args.force:
             print(f"{rid}: unchanged ({len(current)} prefixes)")
+            if not args.dry_run:
+                changed_history |= note_history(history, rid, ip["snapshot_file"], args.date, False)
             continue
 
         if previous is None:
@@ -387,6 +445,7 @@ def main():
         rel = f"data/ip-snapshots/{rid}-{args.date}.json"
         SNAP_DIR.mkdir(parents=True, exist_ok=True)
         (ROOT / rel).write_bytes(body)
+        changed_history |= note_history(history, rid, rel, args.date, True)
         if ip.get("snapshot_file") != rel:
             ip["snapshot_file"] = rel
             changed_records = True
@@ -394,6 +453,9 @@ def main():
     if changed_records:
         DATA_PATH.write_text(json.dumps(records, indent=2, sort_keys=True) + "\n")
         print("agents.json snapshot pointers and checked_on dates updated")
+    if changed_history:
+        HISTORY_PATH.write_text(dump_history(history))
+        print("ip-history.json updated")
 
     if failures:
         print(f"{len(failures)} feed(s) failed")
