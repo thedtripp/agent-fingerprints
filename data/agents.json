@@ -20,7 +20,7 @@
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -31,7 +31,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "GPTBot/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot"
@@ -45,7 +45,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "GPTBot",
     "operator": {
       "name": "OpenAI",
@@ -374,7 +374,7 @@
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -393,7 +393,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "ChatGPT-User/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot"
@@ -407,7 +407,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "ChatGPT-User",
     "operator": {
       "name": "OpenAI",
@@ -453,7 +453,7 @@
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -464,10 +464,11 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "OAI-SearchBot/\\d+\\.\\d+",
           "samples": [
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot"
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; robots.txt; +https://openai.com/searchbot"
           ],
           "source": "https://developers.openai.com/api/docs/bots"
         }
@@ -478,7 +479,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "OAI-SearchBot",
     "operator": {
       "name": "OpenAI",
@@ -809,7 +810,7 @@
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -820,7 +821,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "OAI-AdsBot/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot"
@@ -834,7 +835,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "OAI-AdsBot",
     "operator": {
       "name": "OpenAI",
@@ -3249,6 +3250,71 @@
         "ip-feed"
       ],
       "spoofing_notes": "UA is trivially spoofed (Anthropic says other parts of the string change, so match the Claude-Agent token); rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "browser-agent",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "openai-chatgpt-agent",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [
+          "Signature",
+          "Signature-Input",
+          "Signature-Agent"
+        ],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "OpenAI publishes no IP list for its cloud browser; verify signed requests with Web Bot Auth instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by Web Bot Auth.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [],
+      "web_bot_auth": {
+        "key_directory": "https://chatgpt.com/.well-known/http-message-signatures-directory",
+        "signature_agent": "https://chatgpt.com",
+        "signs_requests": true
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "ChatGPT Agent",
+    "operator": {
+      "name": "OpenAI",
+      "url": "https://openai.com"
+    },
+    "purpose": "ChatGPT's cloud browser (ChatGPT agent): a browser on a computer in the cloud that ChatGPT uses to read pages, click buttons and fill in forms on a user's behalf, including on sites where the user signs in. OpenAI says it is separate from its web crawlers.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://developers.openai.com/commerce/agent-access",
+      "https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt",
+      "https://chatgpt.com/.well-known/http-message-signatures-directory"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "web-bot-auth"
+      ],
+      "spoofing_notes": "OpenAI documents no user-agent string and no IP list for the cloud browser. A signed request carries Signature, Signature-Input and Signature-Agent: \"https://chatgpt.com\" (with the quotation marks); verify the signature against the key directory per RFC 9421. OpenAI does not sign every request by default (sites can ask webbotauth-inbox@openai.com for consistent signing), so an unsigned request is unverified rather than refuted.",
       "tier": "vendor-verified"
     }
   }
