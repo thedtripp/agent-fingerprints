@@ -66,6 +66,18 @@ Current release: 39 records from 22 operators. Twenty-four are vendor crawlers, 
 
 A record only enters the dataset with citable sources; agents nobody can source stay out until someone can. Claude-SearchBot, for example, is documented by Anthropic but without a published user-agent string, so it waits in the census.
 
+## Feed refresh
+
+Every Monday the `Refresh IP feeds` workflow (`.github/workflows/refresh-feeds.yml`, also runnable by hand from the Actions tab) runs `tools/snapshot_feeds.py`, rebuilds `docs/`, runs `tools/validate.py` and the tests, and opens a pull request on a `feeds/refresh-YYYY-MM-DD` branch. The pull request lists which feeds changed their prefixes and which were only re-confirmed (`checked_on` moved). It replaces any earlier refresh pull request that is still open. Nothing reaches `main` until a maintainer merges it, and merging also updates the Pages site.
+
+If any feed cannot be fetched or parsed (after two retries), the workflow fails, GitHub emails the repository owner, and no pull request is opened, so a refresh never silently drops a feed. Run `python3 tools/snapshot_feeds.py --dry-run` locally to see which feed is failing.
+
+Maintainers:
+
+- Merge the weekly refresh pull request. CI does not run on pull requests opened by GitHub Actions, so the workflow runs the same checks itself. To run CI on the pull request anyway, close and reopen it.
+- Enable Settings > Actions > General > Workflow permissions > "Allow GitHub Actions to create and approve pull requests". Without it, the workflow cannot open the pull request.
+- GitHub disables scheduled workflows in a public repository after 60 days without activity. Merging the weekly pull request counts as activity.
+
 ## Contributing
 
 Corrections and new records are welcome. The bar is sources: a vendor page, a published feed, or capture evidence for observed data. Never submit raw visitor IP addresses; fingerprints and counts only.
