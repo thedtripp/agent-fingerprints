@@ -165,7 +165,7 @@ jobs:
               "docs rebuild check passed in the workflow run (CI does not run on pull requests "
               "opened by GitHub Actions).",
               "",
-              "Merging updates main and the Pages site. Then the API repo's weekly dataset sync "
+              "Merging updates main and the Pages site. Then the API repo's daily dataset sync "
               "picks it up.",
           ]
           open(sys.argv[1], "w").write("\n".join(lines) + "\n")
