@@ -7,8 +7,8 @@ feed as it was when the record was verified, and so feed drift is visible.
 
 For each record with a feed_url this tool:
   1. downloads the feed (shared feeds are downloaded once),
-  2. checks it parses as JSON (plain, or embedded in an HTML page) and
-     contains CIDR prefixes,
+  2. checks it parses as JSON (plain, embedded in an HTML page, or a RIPEstat
+     announced-prefixes response) and contains CIDR prefixes,
   3. compares its prefix set with the record's current snapshot_file,
   4. when the prefixes differ (or the snapshot is missing), writes
      data/ip-snapshots/<record-id>-<date>.json and points snapshot_file at it,
@@ -29,6 +29,7 @@ Exit code 0 on success, 1 if any feed could not be fetched or parsed.
 import argparse
 import datetime
 import html
+import ipaddress
 import json
 import re
 import sys
@@ -47,18 +48,64 @@ def fetch(url):
         return resp.read()
 
 
+def _ripestat_document(doc):
+    """Convert a RIPEstat announced-prefixes response to the snapshot format.
+
+    Some operators (Meta) publish no IP feed of their own and instead point to
+    the routes their autonomous system announces. RIPEstat's announced-prefixes
+    data call serves those routes over HTTPS as
+    {"data_call_name": "announced-prefixes", "data": {"prefixes": [{"prefix": ...}]}}
+    wrapped in per-query metadata (query ids, timestamps) that changes on every
+    call. The snapshot keeps only what identifies the data (the resource and
+    the query window) and the prefixes, sorted and keyed ipv4Prefix /
+    ipv6Prefix like the vendor feeds, so every consumer reads it unchanged.
+
+    Returns None when doc is not an announced-prefixes response.
+    """
+    if not (isinstance(doc, dict) and doc.get("data_call_name") == "announced-prefixes"):
+        return None
+    if doc.get("status") != "ok":
+        raise ValueError(f"RIPEstat status is {doc.get('status')!r}, not 'ok'")
+    data = doc.get("data") or {}
+    networks = set()
+    for item in data.get("prefixes") or []:
+        text = item.get("prefix") if isinstance(item, dict) else None
+        if not text:
+            continue
+        try:
+            networks.add(ipaddress.ip_network(text, strict=True))
+        except ValueError as exc:
+            raise ValueError(f"RIPEstat prefix {text!r} is not a CIDR: {exc}") from None
+    ordered = sorted(networks, key=lambda n: (n.version, n.network_address, n.prefixlen))
+    return {
+        "creationTime": data.get("latest_time"),
+        "source": "RIPEstat announced-prefixes",
+        "resource": data.get("resource"),
+        "query_starttime": data.get("query_starttime"),
+        "query_endtime": data.get("query_endtime"),
+        "prefixes": [{("ipv4Prefix" if n.version == 4 else "ipv6Prefix"): str(n)} for n in ordered],
+    }
+
+
 def _feed_document(body):
     """Parse a feed body as JSON, returning (document, stored text).
 
     Most feeds are plain JSON. Amazon publishes its lists as JSON embedded
     in <pre><code> blocks inside HTML documentation pages; for those, the
     stored text is the extracted JSON, so a snapshot holds the list itself,
-    not the page around it.
+    not the page around it. A RIPEstat announced-prefixes response is
+    converted to the vendor-feed shape (see _ripestat_document); the stored
+    text is the converted document.
     """
     try:
-        return json.loads(body), None
+        doc = json.loads(body)
     except (ValueError, TypeError):
-        pass
+        doc = None
+    else:
+        converted = _ripestat_document(doc)
+        if converted is not None:
+            return converted, json.dumps(converted, indent=2) + "\n"
+        return doc, None
     text = body.decode("utf-8", "replace") if isinstance(body, bytes) else body
     for block in re.findall(r"<pre[^>]*>\s*<code[^>]*>(.*?)</code>\s*</pre>",
                             text, re.DOTALL | re.IGNORECASE):
