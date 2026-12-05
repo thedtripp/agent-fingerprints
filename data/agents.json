@@ -13,14 +13,14 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://openai.com/gptbot.json",
         "snapshot_file": "data/ip-snapshots/openai-gptbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -31,7 +31,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "GPTBot/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot"
@@ -45,7 +45,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "GPTBot",
     "operator": {
       "name": "OpenAI",
@@ -83,7 +83,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://claude.com/crawling/bots.json",
         "snapshot_file": "data/ip-snapshots/anthropic-claudebot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed. The feed is shared by Anthropic's bots and does not say which of the three Anthropic bots a range belongs to."
@@ -153,14 +153,14 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://index.commoncrawl.org/ccbot.json",
         "snapshot_file": "data/ip-snapshots/commoncrawl-ccbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."
       },
       "mcp": null,
       "rdns": {
-        "notes": "IPv4.",
+        "notes": "Common Crawl documents reverse DNS of the form 18-97-14-84.crawl.commoncrawl.org, confirmed by forward lookup, for its IPv4 ranges only: its IPv6 ranges have no reverse DNS yet, so verify IPv6 requests by the IP feed.",
         "suffixes": [
           "*.crawl.commoncrawl.org"
         ]
@@ -173,10 +173,11 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "CCBot/\\d+\\.\\d+",
           "samples": [
-            "CCBot/2.0 (https://commoncrawl.org/faq/)"
+            "CCBot/2.0 (https://commoncrawl.org/faq/)",
+            "CCBot/1.0 (+https://commoncrawl.org/bot.html)"
           ],
           "source": "https://commoncrawl.org/faq/"
         }
@@ -187,13 +188,13 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "CCBot",
     "operator": {
       "name": "Common Crawl",
       "url": "https://commoncrawl.org"
     },
-    "purpose": "Collects web content for the Common Crawl open corpus.",
+    "purpose": "Common Crawl's Nutch-based crawler, which collects web content for the Common Crawl open corpus. It checks robots.txt first and obeys Crawl-delay; it does not execute JavaScript or use cookies. CCBot/1.0 is the older version of its user agent.",
     "robots": {
       "control_token": "CCBot",
       "honors_robots_txt": true
@@ -227,14 +228,14 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
-        "feed_url": "https://perplexity.ai/perplexitybot.json",
+        "checked_on": "2026-12-05",
+        "feed_url": "https://www.perplexity.ai/perplexitybot.json",
         "snapshot_file": "data/ip-snapshots/perplexity-perplexitybot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -245,7 +246,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "PerplexityBot/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)"
@@ -259,20 +260,20 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "PerplexityBot",
     "operator": {
       "name": "Perplexity",
       "url": "https://perplexity.ai"
     },
-    "purpose": "Crawls web content to build the search index for Perplexity's AI search product.",
+    "purpose": "Crawls web content to surface and link websites in Perplexity's search results. Perplexity says it is not used to crawl content for AI foundation models.",
     "robots": {
       "control_token": "PerplexityBot",
       "honors_robots_txt": true
     },
     "sources": [
       "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
-      "https://perplexity.ai/perplexitybot.json"
+      "https://www.perplexity.ai/perplexitybot.json"
     ],
     "status": "active",
     "verification": {
@@ -297,14 +298,14 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
-        "feed_url": "https://perplexity.ai/perplexity-user.json",
+        "checked_on": "2026-12-05",
+        "feed_url": "https://www.perplexity.ai/perplexity-user.json",
         "snapshot_file": "data/ip-snapshots/perplexity-perplexity-user-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -315,7 +316,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "Perplexity-User/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)"
@@ -329,20 +330,20 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "Perplexity-User",
     "operator": {
       "name": "Perplexity",
       "url": "https://perplexity.ai"
     },
-    "purpose": "Fetches pages in response to user queries in Perplexity.",
+    "purpose": "Fetches pages when Perplexity users ask a question, to help answer it and link the page in the response. Not used for web crawling or to collect content for training AI foundation models. Perplexity says it generally ignores robots.txt because the fetch is user-requested.",
     "robots": {
       "control_token": "Perplexity-User",
       "honors_robots_txt": false
     },
     "sources": [
       "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
-      "https://perplexity.ai/perplexity-user.json"
+      "https://www.perplexity.ai/perplexity-user.json"
     ],
     "status": "active",
     "verification": {
@@ -367,14 +368,14 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://openai.com/chatgpt-user.json",
         "snapshot_file": "data/ip-snapshots/openai-chatgpt-user-2026-12-04.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -393,7 +394,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "ChatGPT-User/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot"
@@ -407,7 +408,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "ChatGPT-User",
     "operator": {
       "name": "OpenAI",
@@ -446,14 +447,14 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://openai.com/searchbot.json",
         "snapshot_file": "data/ip-snapshots/openai-oai-searchbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -464,10 +465,11 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "OAI-SearchBot/\\d+\\.\\d+",
           "samples": [
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot"
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; robots.txt; +https://openai.com/searchbot"
           ],
           "source": "https://developers.openai.com/api/docs/bots"
         }
@@ -478,7 +480,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "OAI-SearchBot",
     "operator": {
       "name": "OpenAI",
@@ -516,7 +518,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://claude.com/crawling/bots.json",
         "snapshot_file": "data/ip-snapshots/anthropic-claude-user-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed. The feed is shared by Anthropic's bots and does not say which of the three Anthropic bots a range belongs to."
@@ -588,14 +590,14 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://mistral.ai/mistralai-user-ips.json",
         "snapshot_file": "data/ip-snapshots/mistral-mistralai-user-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -606,7 +608,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "MistralAI-User/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-User/1.0; +https://docs.mistral.ai/robots)"
@@ -620,13 +622,13 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "MistralAI-User",
     "operator": {
       "name": "Mistral AI",
       "url": "https://mistral.ai"
     },
-    "purpose": "Fetches pages when a user asks a question in Vibe (Mistral's own documentation now names Vibe where this record said Le Chat).",
+    "purpose": "Fetches pages when a user asks Vibe, Mistral's assistant, a question, to help answer it and link the source. Not used for automatic crawling or to crawl content for generative AI training.",
     "robots": {
       "control_token": "MistralAI-User",
       "honors_robots_txt": true
@@ -658,7 +660,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://duckduckgo.com/duckassistbot.json",
         "snapshot_file": "data/ip-snapshots/duckduckgo-duckassistbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -728,14 +730,14 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://search.developer.apple.com/applebot.json",
         "snapshot_file": "data/ip-snapshots/apple-applebot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified if FCrDNS confirms an *.applebot.apple.com hostname or its source IP is in the current feed."
       },
       "mcp": null,
       "rdns": {
-        "notes": null,
+        "notes": "Apple documents reverse DNS in the applebot.apple.com domain, with hostnames such as 17-58-101-179.applebot.apple.com, confirmed by forward lookup.",
         "suffixes": [
           "*.applebot.apple.com"
         ]
@@ -748,7 +750,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "Applebot/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
@@ -763,13 +765,13 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "Applebot",
     "operator": {
       "name": "Apple",
       "url": "https://www.apple.com"
     },
-    "purpose": "Crawls web content for Apple's search features.",
+    "purpose": "Crawls web content for search in Apple products (Spotlight, Siri, Safari). Apple says the data may also be used to train its foundation models (opt out by disallowing Applebot-Extended) and as context for AI-generated answers in Siri and Search (opt out with the nosnippet meta tag). If robots.txt does not mention Applebot but mentions Googlebot, Applebot follows the Googlebot rules.",
     "robots": {
       "control_token": "Applebot",
       "honors_robots_txt": true
@@ -802,14 +804,14 @@
         "header_order_notes": "To be captured."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://openai.com/adsbot.json",
         "snapshot_file": "data/ip-snapshots/openai-oai-adsbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -820,7 +822,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "OAI-AdsBot/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot"
@@ -834,7 +836,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "OAI-AdsBot",
     "operator": {
       "name": "OpenAI",
@@ -872,14 +874,14 @@
         "header_order_notes": "To be captured."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://mistral.ai/mistralai-index-ips.json",
         "snapshot_file": "data/ip-snapshots/mistral-mistralai-index-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -890,7 +892,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "MistralAI-Index/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-Index/1.0; +https://docs.mistral.ai/robots)"
@@ -904,7 +906,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "MistralAI-Index",
     "operator": {
       "name": "Mistral AI",
@@ -944,11 +946,11 @@
       "ip_ranges": {
         "feed_url": null,
         "snapshot_file": null,
-        "verification_use": null
+        "verification_use": "Mistral publishes no IP list for MistralAI-Training (it does for MistralAI-User and MistralAI-Index)."
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes neither a reverse-DNS rule nor an IP list for this agent, so a claim cannot be verified.",
         "suffixes": []
       },
       "tls": {
@@ -959,7 +961,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "MistralAI-Training/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-Training/1.0; +https://docs.mistral.ai/robots)"
@@ -973,7 +975,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "MistralAI-Training",
     "operator": {
       "name": "Mistral AI",
@@ -1002,7 +1004,7 @@
     "first_seen": "2026-11-28",
     "id": "apple-applebot-extended",
     "identity": null,
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "Applebot-Extended",
     "operator": {
       "name": "Apple",
@@ -2143,7 +2145,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-googlebot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not Googlebot alone."
@@ -2243,7 +2245,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-googleother-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not GoogleOther alone."
@@ -2266,7 +2268,7 @@
       "user_agents": [
         {
           "last_verified": "2026-11-28",
-          "pattern": "GoogleOther",
+          "pattern": "compatible; GoogleOther\\)",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GoogleOther) Chrome/W.X.Y.Z Safari/537.36"
           ],
@@ -2274,7 +2276,7 @@
         },
         {
           "last_verified": "2026-11-17",
-          "pattern": "GoogleOther",
+          "pattern": "compatible; GoogleOther\\)",
           "samples": [
             "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; GoogleOther)"
           ],
@@ -2326,7 +2328,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://www.bing.com/toolbox/bingbot.json",
         "snapshot_file": "data/ip-snapshots/microsoft-bingbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."
@@ -2410,7 +2412,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://developer.amazon.com/amazonbot/ip-addresses/",
         "snapshot_file": "data/ip-snapshots/amazon-amazonbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."
@@ -2476,7 +2478,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://developer.amazon.com/amazonbot/searchbot-ip-addresses/",
         "snapshot_file": "data/ip-snapshots/amazon-amzn-searchbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."
@@ -2542,7 +2544,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://developer.amazon.com/amazonbot/live-ip-addresses/",
         "snapshot_file": "data/ip-snapshots/amazon-amzn-user-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."
@@ -2762,7 +2764,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-04",
+        "checked_on": "2026-12-05",
         "feed_url": "https://search.seznam.cz/ipranges/seznambot.json",
         "snapshot_file": "data/ip-snapshots/seznam-seznambot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."
@@ -2835,9 +2837,9 @@
       },
       "ip_ranges": {
         "checked_on": "2026-12-05",
-        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
+        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
         "snapshot_file": "data/ip-snapshots/meta-externalagent-2026-12-05.json",
-        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, including routes only a few RIS peers see (min_peers_seeing=1), standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
       },
       "mcp": null,
       "rdns": {
@@ -2855,7 +2857,7 @@
           "last_verified": "2026-12-05",
           "pattern": "meta-externalagent/\\d+\\.\\d+",
           "samples": [
-            "meta-externalagent/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+            "meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)",
             "meta-externalagent/1.1"
           ],
           "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
@@ -2881,7 +2883,8 @@
     "sources": [
       "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
       "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
-      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
+      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
+      "https://github.com/monperrus/crawler-user-agents/blob/34c219c0709b26ad2f313dd52e6dfac7cc3b5501/crawler-user-agents.json"
     ],
     "status": "active",
     "verification": {
@@ -2907,9 +2910,9 @@
       },
       "ip_ranges": {
         "checked_on": "2026-12-05",
-        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
+        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
         "snapshot_file": "data/ip-snapshots/meta-externalfetcher-2026-12-05.json",
-        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, including routes only a few RIS peers see (min_peers_seeing=1), standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
       },
       "mcp": null,
       "rdns": {
@@ -2927,7 +2930,7 @@
           "last_verified": "2026-12-05",
           "pattern": "meta-externalfetcher/\\d+\\.\\d+",
           "samples": [
-            "meta-externalfetcher/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+            "meta-externalfetcher/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)",
             "meta-externalfetcher/1.1"
           ],
           "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
@@ -2953,7 +2956,8 @@
     "sources": [
       "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
       "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
-      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
+      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
+      "https://github.com/monperrus/crawler-user-agents/blob/34c219c0709b26ad2f313dd52e6dfac7cc3b5501/crawler-user-agents.json"
     ],
     "status": "active",
     "verification": {
@@ -2979,9 +2983,9 @@
       },
       "ip_ranges": {
         "checked_on": "2026-12-05",
-        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
+        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
         "snapshot_file": "data/ip-snapshots/meta-webindexer-2026-12-05.json",
-        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, including routes only a few RIS peers see (min_peers_seeing=1), standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
       },
       "mcp": null,
       "rdns": {
@@ -2999,7 +3003,7 @@
           "last_verified": "2026-12-05",
           "pattern": "meta-webindexer/\\d+\\.\\d+",
           "samples": [
-            "meta-webindexer/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+            "meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)",
             "meta-webindexer/1.1"
           ],
           "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
@@ -3025,7 +3029,8 @@
     "sources": [
       "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
       "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
-      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
+      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
+      "https://github.com/monperrus/crawler-user-agents/blob/34c219c0709b26ad2f313dd52e6dfac7cc3b5501/crawler-user-agents.json"
     ],
     "status": "active",
     "verification": {
@@ -3051,9 +3056,9 @@
       },
       "ip_ranges": {
         "checked_on": "2026-12-05",
-        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
+        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
         "snapshot_file": "data/ip-snapshots/meta-facebookexternalhit-2026-12-05.json",
-        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, including routes only a few RIS peers see (min_peers_seeing=1), standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
       },
       "mcp": null,
       "rdns": {
@@ -3104,7 +3109,7 @@
     "sources": [
       "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
       "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
-      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
+      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1"
     ],
     "status": "active",
     "verification": {
@@ -3182,6 +3187,840 @@
         "ip-feed"
       ],
       "spoofing_notes": "UA is trivially spoofed; rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "browser-agent",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "anthropic-claude-agent",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_service": "Claude-Agent",
+        "feed_url": "https://claude.com/.well-known/sail",
+        "snapshot_file": "data/ip-snapshots/anthropic-claude-agent-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed. Anthropic publishes the addresses as a SAIL file (draft-kelley-webbotauth-sail-00, TOML), listed under the Claude-Agent service, which the file marks exhaustive: all of the service's egress comes from these addresses. The snapshot holds that service's prefixes in the vendor-feed shape. The file asks to be re-read hourly (expires_after = 3600) and Anthropic recommends updating rules from it automatically, so a weekly snapshot can lag it."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Claude-Agent/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-Agent/1.0) Chrome/154.0.0.0 Safari/537.36"
+          ],
+          "source": "https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Claude-Agent",
+    "operator": {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com"
+    },
+    "purpose": "A real browser hosted on Anthropic's infrastructure that Claude products (including Claude Duet) drive to complete tasks at a user's direction (agentic browser use). It sends the browser's own user agent with a Claude-Agent token added. Anthropic says it is separate from its robots (ClaudeBot, Claude-User, Claude-SearchBot), whose robots.txt preferences do not apply to it.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf",
+      "https://claude.com/.well-known/sail"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed (Anthropic says other parts of the string change, so match the Claude-Agent token); rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "browser-agent",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "openai-chatgpt-agent",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [
+          "Signature",
+          "Signature-Input",
+          "Signature-Agent"
+        ],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "OpenAI publishes no IP list for its cloud browser; verify signed requests with Web Bot Auth instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by Web Bot Auth.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [],
+      "web_bot_auth": {
+        "key_directory": "https://chatgpt.com/.well-known/http-message-signatures-directory",
+        "signature_agent": "https://chatgpt.com",
+        "signs_requests": true
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "ChatGPT Agent",
+    "operator": {
+      "name": "OpenAI",
+      "url": "https://openai.com"
+    },
+    "purpose": "ChatGPT's cloud browser (ChatGPT agent): a browser on a computer in the cloud that ChatGPT uses to read pages, click buttons and fill in forms on a user's behalf, including on sites where the user signs in. OpenAI says it is separate from its web crawlers.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://developers.openai.com/commerce/agent-access",
+      "https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt",
+      "https://chatgpt.com/.well-known/http-message-signatures-directory"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "web-bot-auth"
+      ],
+      "spoofing_notes": "OpenAI documents no user-agent string and no IP list for the cloud browser. A signed request carries Signature, Signature-Input and Signature-Agent: \"https://chatgpt.com\" (with the quotation marks); verify the signature against the key directory per RFC 9421. OpenAI does not sign every request by default (sites can ask webbotauth-inbox@openai.com for consistent signing), so an unsigned request is unverified rather than refuted.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "browser-agent",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-agent",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-agents.json",
+        "snapshot_file": "data/ip-snapshots/google-agent-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says Google-Agent uses the ranges in user-triggered-agents.json, a feed of its own."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google lists the masks ***-***-***-***.gae.googleusercontent.com and google-proxy-***-***-***-***.google.com for its user-triggered category, which includes user-triggered-agents.json, without saying which applies to Google-Agent. Addresses in that feed spot-checked on 2026-12-05 resolved to google-proxy-*.google.com, the mask of Google-controlled fetchers. A google.com hostname proves the request came from Google, not that Google-Agent sent it.",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-Agent",
+          "samples": [
+            "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)",
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent) Chrome/W.X.Y.Z Safari/537.36"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": "https://agent.bot.goog/.well-known/http-message-signatures-directory",
+        "signature_agent": "https://agent.bot.goog",
+        "signs_requests": true
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-Agent",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Used by agents hosted on Google infrastructure to navigate the web and perform actions upon user request. Google is experimenting with signing some of its requests with Web Bot Auth.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-agents.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/web-bot-auth"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns",
+        "web-bot-auth"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS. Some requests are signed with Web Bot Auth (Signature-Agent: g=\"https://agent.bot.goog\", keys at the key directory); Google signs only a subset of requests during its experiment, so an unsigned request is not evidence of spoofing.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-gemininotebook",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+        "snapshot_file": "data/ip-snapshots/google-gemininotebook-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its own user-triggered fetchers is google-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google fetcher sent it (special-case crawlers also resolve to google.com, as rate-limited-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-GeminiNotebook",
+          "samples": [
+            "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36 (compatible; Google-GeminiNotebook; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-gemininotebook)",
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36 (compatible; Google-GeminiNotebook; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-gemininotebook)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-GeminiNotebook",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Fetches individual URLs that Gemini Notebook users provide as sources for their projects. It replaces the Google-NotebookLM agent, which Google supported until August 2026.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-read-aloud",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+        "snapshot_file": "data/ip-snapshots/google-read-aloud-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its own user-triggered fetchers is google-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google fetcher sent it (special-case crawlers also resolve to google.com, as rate-limited-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-Read-Aloud",
+          "samples": [
+            "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36 (compatible; Google-Read-Aloud; +https://support.google.com/webmasters/answer/1061943)",
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36 (compatible; Google-Read-Aloud; +https://support.google.com/webmasters/answer/1061943)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-Read-Aloud",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Fetches and reads out web pages with text-to-speech at a user's request (Google Go, Read it, Read Aloud in the Google app). Not a crawler: it does not follow links. Sites opt out with the nopagereadaloud meta tag, not robots.txt. Its former agent, google-speakr, is deprecated.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/read-aloud-user-agent",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-site-verifier",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+        "snapshot_file": "data/ip-snapshots/google-site-verifier-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its own user-triggered fetchers is google-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google fetcher sent it (special-case crawlers also resolve to google.com, as rate-limited-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-Site-Verification/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; Google-Site-Verification/1.0)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-Site-Verification",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Fetches Search Console verification tokens when a user asks to verify a site.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-googleother-image",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-googleother-image-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not GoogleOther-Image alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Hostname masks published by Google: crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com.",
+        "suffixes": [
+          "*.googlebot.com",
+          "*.geo.googlebot.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "GoogleOther-Image/\\d+\\.\\d+",
+          "samples": [
+            "GoogleOther-Image/1.0"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "GoogleOther-Image",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "The version of GoogleOther optimized for fetching publicly accessible image URLs. Like GoogleOther, it serves no specific product. It obeys robots.txt rules for GoogleOther-Image and for GoogleOther.",
+    "robots": {
+      "control_token": "GoogleOther-Image",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/common-crawlers.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-googleother-video",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-googleother-video-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not GoogleOther-Video alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Hostname masks published by Google: crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com.",
+        "suffixes": [
+          "*.googlebot.com",
+          "*.geo.googlebot.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "GoogleOther-Video/\\d+\\.\\d+",
+          "samples": [
+            "GoogleOther-Video/1.0"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "GoogleOther-Video",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "The version of GoogleOther optimized for fetching publicly accessible video URLs. Like GoogleOther, it serves no specific product. It obeys robots.txt rules for GoogleOther-Video and for GoogleOther.",
+    "robots": {
+      "control_token": "GoogleOther-Video",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/common-crawlers.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-cloudvertexbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-cloudvertexbot-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not Google-CloudVertexBot alone. Google documents only a substring of this crawler's user agent, so the sample is that substring."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Hostname masks published by Google: crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com.",
+        "suffixes": [
+          "*.googlebot.com",
+          "*.geo.googlebot.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-CloudVertexBot",
+          "samples": [
+            "Google-CloudVertexBot"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-CloudVertexBot",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Crawls sites at their owners' request to build Vertex AI Agents on Google Cloud. It has no effect on Google Search. It obeys robots.txt rules for Google-CloudVertexBot and for Googlebot.",
+    "robots": {
+      "control_token": "Google-CloudVertexBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/common-crawlers.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "control-token",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-extended",
+    "identity": null,
+    "last_verified": "2026-12-05",
+    "name": "Google-Extended",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "A robots.txt token only. Disallowing it stops content crawled by Googlebot, GoogleOther and Google's other crawlers from being used to train Google's generative foundation models and for grounding in Google's generative AI products outside Search. It does not affect Google Search. It never sends requests.",
+    "robots": {
+      "control_token": "Google-Extended",
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/google-extended",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [],
+      "spoofing_notes": "Sends no traffic, so there is nothing to verify or spoof.",
+      "tier": "documented"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "baidu-baiduspider",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Baidu publishes no IP list for Baiduspider; it tells sites to verify by reverse and forward DNS."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Baidu's FAQ (in Chinese): the reverse-DNS hostname must be *.baidu.com or *.baidu.jp (for example baiduspider-123-125-66-120.crawl.baidu.com or BaiduMobaider-119-63-195-254.crawl.baidu.jp) and must forward-resolve to the source IP; any other hostname is an impostor. Baidu's own FAQ gives the mobile user agent with a full-width closing parenthesis on the PC string; the PC sample here uses the ASCII one.",
+        "suffixes": [
+          "*.baidu.com",
+          "*.baidu.jp"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Baiduspider/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)",
+            "Mozilla/5.0 (Linux;u;Android 4.2.2;zh-cn;) AppleWebKit/534.46 (KHTML,like Gecko) Version/5.1 Mobile Safari/10600.6.3 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)"
+          ],
+          "source": "https://help.baidu.com/question?prod_id=99&class=476&id=2996"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Baiduspider",
+    "operator": {
+      "name": "Baidu",
+      "url": "https://www.baidu.com"
+    },
+    "purpose": "Crawls web pages to build the index for Baidu web and mobile search. Baidu's other products crawl as Baiduspider-image, -video, -news, -favo, -cpro and -ads; disallowing Baiduspider in robots.txt blocks all of them. Baiduspider-cpro and Baiduspider-ads do not follow robots.txt.",
+    "robots": {
+      "control_token": "Baiduspider",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://help.baidu.com/question?prod_id=99&class=476&id=2996"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "huawei-petalbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Huawei publishes no IP list for PetalBot; it tells sites to verify by reverse and forward DNS."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Petal's PetalBot page is rendered by JavaScript; this was read from the text the page ships (2026-12-05). The page is inconsistent: its verification steps say the reverse-DNS hostname must be in petalsearch.com, with the example petalbot-<ip>.petalsearch.com, while its per-platform instructions say the hostname is petalbot.*.aspiegel.com and anything else is an impostor (an older text, apparently, which Petal has not removed). Both domains are listed; the hostname must also forward-resolve to the source IP.",
+        "suffixes": [
+          "*.petalsearch.com",
+          "*.aspiegel.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "PetalBot",
+          "samples": [
+            "Mozilla/5.0 (compatible;PetalBot;+https://webmaster.petalsearch.com/site/petalbot)",
+            "Mozilla/5.0 (Linux; Android 7.0;) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; PetalBot;+https://webmaster.petalsearch.com/site/petalbot)"
+          ],
+          "source": "https://webmaster.petalsearch.com/site/petalbot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "PetalBot",
+    "operator": {
+      "name": "Huawei",
+      "url": "https://www.huawei.com"
+    },
+    "purpose": "The crawler of Petal Search, Huawei's search engine. It indexes PC and mobile sites for Petal Search and for content recommendations in Huawei Assistant and Huawei's AI Search services.",
+    "robots": {
+      "control_token": "PetalBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://webmaster.petalsearch.com/site/petalbot"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS.",
       "tier": "vendor-verified"
     }
   }
