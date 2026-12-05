@@ -81,6 +81,15 @@
         "first_seen": "2026-11-28"
       }
     ],
+    "duckduckgo-duckduckbot": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/duckduckgo-duckduckbot-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
     "google-googlebot": [
       {
         "confirmed": [
