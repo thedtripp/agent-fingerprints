@@ -3107,5 +3107,76 @@
       "spoofing_notes": "UA is trivially spoofed; rely on the source IP being in AS32934's routes. That check is operator-wide: it shows the request came from Meta's network, not which Meta crawler sent it.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "browser-agent",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "anthropic-claude-agent",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_service": "Claude-Agent",
+        "feed_url": "https://claude.com/.well-known/sail",
+        "snapshot_file": "data/ip-snapshots/anthropic-claude-agent-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed. Anthropic publishes the addresses as a SAIL file (draft-kelley-webbotauth-sail-00, TOML), listed under the Claude-Agent service, which the file marks exhaustive: all of the service's egress comes from these addresses. The snapshot holds that service's prefixes in the vendor-feed shape. The file asks to be re-read hourly (expires_after = 3600) and Anthropic recommends updating rules from it automatically, so a weekly snapshot can lag it."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Claude-Agent/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-Agent/1.0) Chrome/154.0.0.0 Safari/537.36"
+          ],
+          "source": "https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Claude-Agent",
+    "operator": {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com"
+    },
+    "purpose": "A real browser hosted on Anthropic's infrastructure that Claude products (including Claude Duet) drive to complete tasks at a user's direction (agentic browser use). It sends the browser's own user agent with a Claude-Agent token added. Anthropic says it is separate from its robots (ClaudeBot, Claude-User, Claude-SearchBot), whose robots.txt preferences do not apply to it.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf",
+      "https://claude.com/.well-known/sail"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed (Anthropic says other parts of the string change, so match the Claude-Agent token); rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
   }
 ]
