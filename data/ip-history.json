@@ -99,6 +99,33 @@
         "first_seen": "2026-12-05"
       }
     ],
+    "google-agent": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-agent-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-cloudvertexbot": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-cloudvertexbot-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-gemininotebook": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-gemininotebook-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
     "google-googlebot": [
       {
         "confirmed": [
@@ -117,6 +144,42 @@
         ],
         "file": "data/ip-snapshots/google-googleother-2026-11-28.json",
         "first_seen": "2026-11-28"
+      }
+    ],
+    "google-googleother-image": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-googleother-image-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-googleother-video": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-googleother-video-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-read-aloud": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-read-aloud-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-site-verifier": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-site-verifier-2026-12-05.json",
+        "first_seen": "2026-12-05"
       }
     ],
     "meta-externalagent": [
