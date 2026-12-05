@@ -595,7 +595,7 @@
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -606,7 +606,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "MistralAI-User/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-User/1.0; +https://docs.mistral.ai/robots)"
@@ -620,13 +620,13 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "MistralAI-User",
     "operator": {
       "name": "Mistral AI",
       "url": "https://mistral.ai"
     },
-    "purpose": "Fetches pages when a user asks a question in Vibe (Mistral's own documentation now names Vibe where this record said Le Chat).",
+    "purpose": "Fetches pages when a user asks Vibe, Mistral's assistant, a question, to help answer it and link the source. Not used for automatic crawling or to crawl content for generative AI training.",
     "robots": {
       "control_token": "MistralAI-User",
       "honors_robots_txt": true
@@ -879,7 +879,7 @@
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -890,7 +890,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "MistralAI-Index/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-Index/1.0; +https://docs.mistral.ai/robots)"
@@ -904,7 +904,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "MistralAI-Index",
     "operator": {
       "name": "Mistral AI",
@@ -944,11 +944,11 @@
       "ip_ranges": {
         "feed_url": null,
         "snapshot_file": null,
-        "verification_use": null
+        "verification_use": "Mistral publishes no IP list for MistralAI-Training (it does for MistralAI-User and MistralAI-Index)."
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes neither a reverse-DNS rule nor an IP list for this agent, so a claim cannot be verified.",
         "suffixes": []
       },
       "tls": {
@@ -959,7 +959,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "MistralAI-Training/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-Training/1.0; +https://docs.mistral.ai/robots)"
@@ -973,7 +973,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "MistralAI-Training",
     "operator": {
       "name": "Mistral AI",
