@@ -1,7 +1,10 @@
+import io
 import json
 import unittest
+from contextlib import redirect_stdout
+from unittest import mock
 
-from helpers import ROOT, load_records, record  # noqa: F401
+from helpers import ROOT, TempRepo, load_records, record  # noqa: F401
 import build_agentdex as dex
 import build_preview
 import import_census as census
@@ -65,6 +68,54 @@ class Snapshots(unittest.TestCase):
                 snap.prefixes_of(body)
         with self.assertRaises(ValueError):
             snap.prefixes_of("not json")
+
+
+class PrefixDrop(unittest.TestCase):
+    def test_prefix_drop_threshold(self):
+        before = {f"10.0.{i}.0/24" for i in range(8)}
+        self.assertIsNone(snap.prefix_drop(None, before, 0.25))  # new feed
+        self.assertIsNone(snap.prefix_drop(before, before | {"10.1.0.0/24"}, 0.25))
+        self.assertIsNone(snap.prefix_drop(before, set(sorted(before)[2:]), 0.25))  # lost 2 of 8
+        self.assertIn("lost 3 of 8 prefixes (38%)", snap.prefix_drop(before, set(sorted(before)[3:]), 0.25))
+        self.assertIn("lost 8 of 8", snap.prefix_drop(before, set(), 1.0))  # empty always fails
+        self.assertIsNone(snap.prefix_drop(before, {"10.9.9.0/24"}, 1.0))  # override
+
+    def run_refresh(self, gptbot_feed, *argv):
+        """Run snapshot_feeds.main() on a copy of the dataset with every feed served
+        from its current snapshot, except openai-gptbot's, which serves gptbot_feed."""
+        repo = TempRepo().__enter__()
+        self.addCleanup(repo.__exit__)
+        records = repo.records()
+        urls = {}
+        for rec in records:
+            ip = (rec.get("identity") or {}).get("ip_ranges") or {}
+            if ip.get("feed_url"):
+                urls.setdefault(ip["feed_url"], (repo.root / ip["snapshot_file"]).read_bytes())
+        gpt = next(r for r in records if r["id"] == "openai-gptbot")["identity"]["ip_ranges"]
+        urls[gpt["feed_url"]] = json.dumps(gptbot_feed).encode()
+        out = io.StringIO()
+        with mock.patch.multiple(snap, ROOT=repo.root, DATA_PATH=repo.root / "data" / "agents.json",
+                                 SNAP_DIR=repo.root / "data" / "ip-snapshots", fetch=urls.__getitem__), \
+                mock.patch("sys.argv", ["snapshot_feeds.py", "--date", "2099-01-01", *argv]), \
+                redirect_stdout(out):
+            code = snap.main()
+        after = {r["id"]: r for r in repo.records()}
+        return code, out.getvalue(), gpt, after
+
+    def test_large_drop_fails_and_keeps_the_snapshot(self):
+        code, out, gpt, after = self.run_refresh({"prefixes": [{"ipv4Prefix": "192.0.2.0/24"}]})
+        self.assertEqual(code, 1)
+        self.assertIn("openai-gptbot: PREFIX DROP (lost", out)
+        ip = after["openai-gptbot"]["identity"]["ip_ranges"]
+        self.assertEqual((ip["snapshot_file"], ip["checked_on"]), (gpt["snapshot_file"], gpt["checked_on"]))
+        # Other feeds were still re-confirmed.
+        self.assertEqual(after["google-googlebot"]["identity"]["ip_ranges"]["checked_on"], "2099-01-01")
+
+    def test_max_drop_override_writes_the_new_snapshot(self):
+        code, out, _, after = self.run_refresh({"prefixes": [{"ipv4Prefix": "192.0.2.0/24"}]}, "--max-drop", "1")
+        self.assertEqual(code, 0, out)
+        ip = after["openai-gptbot"]["identity"]["ip_ranges"]
+        self.assertEqual(ip["snapshot_file"], "data/ip-snapshots/openai-gptbot-2099-01-01.json")
 
 
 class Census(unittest.TestCase):

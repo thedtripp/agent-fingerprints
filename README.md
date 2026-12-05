@@ -70,7 +70,9 @@ A record only enters the dataset with citable sources; agents nobody can source 
 
 Every Monday the `Refresh IP feeds` workflow (`.github/workflows/refresh-feeds.yml`, also runnable by hand from the Actions tab) runs `tools/snapshot_feeds.py`, rebuilds `docs/`, runs `tools/validate.py` and the tests, and opens a pull request on a `feeds/refresh-YYYY-MM-DD` branch. The pull request lists which feeds changed their prefixes and which were only re-confirmed (`checked_on` moved). It replaces any earlier refresh pull request that is still open. Nothing reaches `main` until a maintainer merges it, and merging also updates the Pages site.
 
-If any feed cannot be fetched or parsed (after two retries), the workflow fails, GitHub emails the repository owner, and no pull request is opened, so a refresh never silently drops a feed. Run `python3 tools/snapshot_feeds.py --dry-run` locally to see which feed is failing.
+If any feed cannot be fetched or parsed (after two retries), the workflow fails, GitHub emails the repository owner, and no pull request is opened, so a refresh never silently drops a feed. The same happens when a feed loses more than 25% of its snapshot's prefixes, or all of them: a vendor that answers with part of its list must not replace a good snapshot. The failed run names each feed in its error annotations and job summary. Run `python3 tools/snapshot_feeds.py --dry-run` locally to see which feed is failing.
+
+If a vendor really did withdraw that many ranges, check its feed, then run the workflow by hand (Actions > Refresh IP feeds > Run workflow) with **allow_large_drop** ticked. The pull request it opens says the override was used. Locally, `python3 tools/snapshot_feeds.py --max-drop 1` does the same. An empty feed fails either way.
 
 Maintainers:
 
