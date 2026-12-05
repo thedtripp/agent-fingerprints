@@ -41,7 +41,7 @@ Every record carries a verification tier: `vendor-verified` (the vendor publishe
 
 A typical check against one incoming request:
 
-1. Match the user agent against the records' `user_agents` patterns. A match names a candidate agent, nothing more. User agents are trivially spoofed.
+1. Match the user agent against the records' `user_agents` patterns (case-insensitively). A match names a candidate agent, nothing more. User agents are trivially spoofed. If the user agent also matches one of that entry's `excludes` patterns, it is not that agent: for example, Apple's iMessage link previews carry Meta's `facebookexternalhit` token but come from users' own devices.
 2. If the record has an IP feed, check the source IP against the current feed. Inside the feed, the claim is verified. Outside it, the request is a claimant, not the agent.
 3. If the record has a captured JA4, compare it with the connection's TLS fingerprint. A mismatch means the client's stack is not the stack the real agent runs on.
 4. For MCP connections, compare the handshake's `clientInfo` name and the client's advertised capabilities against the record's `mcp` section.
@@ -49,7 +49,7 @@ A typical check against one incoming request:
 Supporting pieces in this repo:
 
 - `schema/agent.schema.json` is the record format (JSON Schema, draft 2020-12). If you build tooling on the dataset, validate against it.
-- `python3 tools/validate.py` checks the dataset itself: schema conformance, canonical file format, that every user-agent pattern matches at least one real sample, that every IP feed has a snapshot on disk, and that TLS capture status agrees with the data. CI runs it, plus `python3 -m unittest discover -s tests`, on every push.
+- `python3 tools/validate.py` checks the dataset itself: schema conformance, canonical file format, that every user-agent pattern matches at least one real sample and no exclusion matches one, that every IP feed has a snapshot on disk, and that TLS capture status agrees with the data. CI runs it, plus `python3 -m unittest discover -s tests`, on every push.
 - `data/ip-snapshots/` holds each IP feed verbatim as of a date, so a claim can be checked against the feed as it was. Meta publishes no crawler feed, so its snapshots hold the prefixes Meta's network (AS32934) announces, taken from RIPEstat and stored in the same shape as the vendor feeds. `python3 tools/snapshot_feeds.py` refreshes them and reports drift; it never edits `last_verified`, because a fetched feed is not a human re-reading the vendor's docs.
 - `docs/index.html` is the [landing page](https://www.ddtripp.com/agent-fingerprints/). `docs/dataset.html` is the [dataset as a browsable page](https://www.ddtripp.com/agent-fingerprints/dataset.html), an index table plus one card per agent; regenerate it with `python3 tools/build_preview.py`.
 - `docs/agentdex.html` is the [coverage dashboard](https://www.ddtripp.com/agent-fingerprints/agentdex.html) (see below). Regenerate it with `python3 tools/build_agentdex.py`.

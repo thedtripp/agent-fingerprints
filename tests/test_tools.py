@@ -136,6 +136,14 @@ class Pages(unittest.TestCase):
         rec["purpose"] = "<script>alert(1)</script>"
         self.assertNotIn("<script>alert(1)</script>", build_preview.render_detail(rec))
 
+    def test_preview_lists_user_agent_exclusions(self):
+        rec = record("meta-facebookexternalhit")
+        rec["identity"]["user_agents"][0]["excludes"] = [
+            {"pattern": "Facebot <Twitterbot>", "reason": "iMessage & co.", "source": "observed"}]
+        html = build_preview.render_detail(rec)
+        self.assertIn("Not this agent: <code>Facebot &lt;Twitterbot&gt;</code>", html)
+        self.assertIn("iMessage &amp; co.", html)
+
     def test_agentdex_page_escapes_and_renders(self):
         rows = dex.classify([{"token": "<b>x</b>", "function": "<i>", "operator": "o"}], [], {})
         page = dex.render(rows, 0, 0)

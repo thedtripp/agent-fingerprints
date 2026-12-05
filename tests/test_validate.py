@@ -1,6 +1,7 @@
+import re
 import unittest
 
-from helpers import TempRepo, dump, ROOT  # noqa: F401  (helpers sets sys.path)
+from helpers import TempRepo, dump, record, ROOT  # noqa: F401  (helpers sets sys.path)
 import validate
 
 
@@ -33,6 +34,51 @@ class Failures(unittest.TestCase):
         def mutate(rs):
             next(r for r in rs if r["id"] == "openai-gptbot")["identity"]["user_agents"][0]["samples"] = ["curl/8.0.0"]
         self.assertIn("does not match its sample", self.check(mutate))
+
+    def excluding(self, pattern, rid="meta-facebookexternalhit"):
+        def mutate(rs):
+            ua = next(r for r in rs if r["id"] == rid)["identity"]["user_agents"][0]
+            ua["excludes"] = [{"pattern": pattern, "reason": "test", "source": "observed"}]
+        return self.check(mutate)
+
+    def test_valid_exclude_passes(self):
+        self.assertEqual(self.excluding("Facebot Twitterbot"), "")
+
+    def test_exclude_must_compile(self):
+        self.assertIn("exclude pattern does not compile", self.excluding("Facebot ("))
+
+    def test_exclude_must_be_re2_compatible(self):
+        for pattern in ("facebookexternalhit(?=.*Twitterbot)", "(?<!meta)Facebot", "(Facebot) \\1"):
+            self.assertIn("which RE2", self.excluding(pattern), pattern)
+
+    def test_exclude_must_not_match_own_samples(self):
+        # Applied case-insensitively, so "FACEBOOKEXTERNALHIT" excludes the record's own sample.
+        out = self.excluding("FACEBOOKEXTERNALHIT/1\\.1$")
+        self.assertIn("matches the record's own sample 'facebookexternalhit/1.1'", out)
+
+    def test_exclude_needs_reason_and_source(self):
+        def mutate(rs):
+            ua = next(r for r in rs if r["id"] == "meta-facebookexternalhit")["identity"]["user_agents"][0]
+            ua["excludes"] = [{"pattern": "Facebot Twitterbot"}]
+        self.assertIn("schema error at identity.user_agents.0.excludes.0", self.check(mutate))
+
+    def test_shipped_imessage_exclude(self):
+        # The iMessage link-preview UA matches FacebookExternalHit's pattern and is excluded.
+        imessage = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_1) AppleWebKit/601.2.4 (KHTML, like Gecko) "
+                    "Version/9.0.1 Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0")
+        ua = record("meta-facebookexternalhit")["identity"]["user_agents"][0]
+        self.assertTrue(re.search(ua["pattern"], imessage, re.IGNORECASE))
+        self.assertTrue(any(re.search(ex["pattern"], imessage, re.IGNORECASE) for ex in ua["excludes"]))
+
+    def test_non_re2_scanner(self):
+        self.assertIsNone(validate.non_re2("Facebot Twitterbot"))
+        self.assertIsNone(validate.non_re2("\\(?=x"))  # escaped paren, then optional "("
+        self.assertIsNone(validate.non_re2("[(?=]x"))  # inside a character class
+        self.assertIsNone(validate.non_re2("a\\\\1"))  # a literal backslash, then "1"
+        self.assertIsNone(validate.non_re2("(?P<n>a)(?i)b"))
+        self.assertEqual(validate.non_re2("a(?!b)"), "(?!")
+        self.assertEqual(validate.non_re2("(?P<n>a)(?P=n)"), "(?P=")
+        self.assertEqual(validate.non_re2("(a)\\2"), "\\2")
 
     def test_missing_snapshot_file(self):
         def mutate(rs):
