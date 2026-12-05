@@ -480,6 +480,15 @@
     "verification": {
       "additionalProperties": true,
       "properties": {
+        "attribution": {
+          "description": "What a passing check proves about who sent the request. agent (the default when absent): the operator's ranges or hostnames for this agent or a family of its agents. operator-network: a list covering the operator's whole network (such as the routes its autonomous system announces), which shows the operator, not which of its agents. operator-customer: infrastructure the operator runs on behalf of its customers (such as Google's fetchers driven by Google Cloud customers' code), which shows the request came through the operator's service for some customer, not which one.",
+          "enum": [
+            "agent",
+            "operator-network",
+            "operator-customer"
+          ],
+          "type": "string"
+        },
         "methods": {
           "description": "Verification methods backing the tier, e.g. ip-feed, fcrdns, web-bot-auth.",
           "items": {
