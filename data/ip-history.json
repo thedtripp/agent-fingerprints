@@ -107,6 +107,24 @@
         "first_seen": "2026-12-05"
       }
     ],
+    "google-adsbot": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-adsbot-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-adsbot-mobile": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-adsbot-mobile-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
     "google-agent": [
       {
         "confirmed": [
@@ -116,12 +134,102 @@
         "first_seen": "2026-12-05"
       }
     ],
+    "google-analytics-postbacks": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-analytics-postbacks-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-apis": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-apis-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-appengine": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-appengine-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-apps-script": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-apps-script-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-calendar-importer": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-calendar-importer-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-cloud-tasks": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-cloud-tasks-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
     "google-cloudvertexbot": [
       {
         "confirmed": [
           "2026-12-05"
         ],
         "file": "data/ip-snapshots/google-cloudvertexbot-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-cws": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-cws-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-docs": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-docs-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-edu": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-edu-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-feedfetcher": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-feedfetcher-2026-12-05.json",
         "first_seen": "2026-12-05"
       }
     ],
@@ -143,6 +251,24 @@
         ],
         "file": "data/ip-snapshots/google-googlebot-2026-11-28.json",
         "first_seen": "2026-11-28"
+      }
+    ],
+    "google-googlebot-image": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-googlebot-image-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-googlebot-video": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-googlebot-video-2026-12-05.json",
+        "first_seen": "2026-12-05"
       }
     ],
     "google-googleother": [
@@ -174,6 +300,87 @@
         "first_seen": "2026-12-05"
       }
     ],
+    "google-imageproxy": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-imageproxy-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-inspectiontool": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-inspectiontool-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-lens": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-lens-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-mediapartners": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-mediapartners-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-messages": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-messages-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-pageburst": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-pageburst-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-pinpoint": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-pinpoint-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-playstore": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-playstore-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-producer": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-producer-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
     "google-read-aloud": [
       {
         "confirmed": [
@@ -183,12 +390,39 @@
         "first_seen": "2026-12-05"
       }
     ],
+    "google-safety": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-safety-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
     "google-site-verifier": [
       {
         "confirmed": [
           "2026-12-05"
         ],
         "file": "data/ip-snapshots/google-site-verifier-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-storebot": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-storebot-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "google-web-preview": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/google-web-preview-2026-12-05.json",
         "first_seen": "2026-12-05"
       }
     ],
