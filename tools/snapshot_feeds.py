@@ -27,9 +27,18 @@ For each record with a feed_url this tool:
 It never edits last_verified: that field means a human re-checked the
 vendor's documentation, and a fetched feed does not prove that.
 
+A feed that loses more than --max-drop (default 25%) of its snapshot's
+prefixes is treated as a failure, not drift: a vendor that answers with
+part of its list would otherwise replace a good snapshot with a partial
+one. Its snapshot and checked_on are left as they were and the run exits
+1, printing "<id>: PREFIX DROP (...)". For a genuine large change, re-run
+with --max-drop 1 after checking the vendor's feed.
+
 Usage:
   python3 tools/snapshot_feeds.py [--dry-run] [--date YYYY-MM-DD] [--force]
-Exit code 0 on success, 1 if any feed could not be fetched or parsed.
+                                  [--max-drop FRACTION]
+Exit code 0 on success, 1 if any feed could not be fetched or parsed or
+lost more than --max-drop of its prefixes.
 """
 
 import argparse
@@ -339,6 +348,23 @@ def prefixes_of(body, service=None):
     return found
 
 
+def prefix_drop(previous, current, max_drop):
+    """Return a reason when current lost too many of previous's prefixes, else None.
+
+    The share lost is the prefixes in previous that are missing from current,
+    so a feed that renumbers most of its ranges also needs a human to look.
+    An empty current list always counts as a drop.
+    """
+    if not previous:
+        return None
+    lost = len(previous - current)
+    share = lost / len(previous)
+    if not current or share > max_drop:
+        return (f"lost {lost} of {len(previous)} prefixes ({share:.0%}), "
+                f"more than the {max_drop:.0%} allowed; snapshot not updated")
+    return None
+
+
 def load_history(path=HISTORY_PATH):
     if path.exists():
         return json.loads(path.read_text())
@@ -390,6 +416,9 @@ def main():
                         help="snapshot date (default: today)")
     parser.add_argument("--force", action="store_true",
                         help="write a new snapshot even when prefixes are unchanged")
+    parser.add_argument("--max-drop", type=float, default=0.25, metavar="FRACTION",
+                        help="fail a feed that loses more than this share of its prefixes "
+                             "(default 0.25; 1 allows any drop short of an empty feed)")
     args = parser.parse_args()
 
     records = json.loads(DATA_PATH.read_text())
@@ -423,6 +452,12 @@ def main():
                 previous = prefixes_of(old_path.read_bytes())
             except Exception:
                 previous = None
+
+        drop = prefix_drop(previous, current, args.max_drop)
+        if drop:
+            failures.append(f"{rid}: {url}: {drop}")
+            print(f"{rid}: PREFIX DROP ({drop})")
+            continue
 
         if not args.dry_run and ip.get("checked_on") != args.date:
             ip["checked_on"] = args.date
@@ -458,7 +493,7 @@ def main():
         print("ip-history.json updated")
 
     if failures:
-        print(f"{len(failures)} feed(s) failed")
+        print(f"{len(failures)} feed(s) failed (could not be fetched or parsed, or lost too many prefixes)")
         return 1
     return 0
 
