@@ -1,8 +1,13 @@
+import io
+
+
 import ipaddress
 import json
 import unittest
+from contextlib import redirect_stdout
+from unittest import mock
 
-from helpers import ROOT, load_records, record  # noqa: F401
+from helpers import ROOT, TempRepo, load_records, record  # noqa: F401
 import build_agentdex as dex
 import build_preview
 import import_census as census
@@ -17,6 +22,13 @@ class Snapshots(unittest.TestCase):
     def test_prefixes_of_reads_ip_prefix_key(self):
         body = json.dumps({"prefixes": [{"ip_prefix": "3.82.67.224/32"}]})
         self.assertEqual(snap.prefixes_of(body), {"3.82.67.224/32"})
+
+    def test_prefixes_of_reads_aws_ipv6_prefix_key(self):
+        # AWS-style feeds list IPv6 ranges under "ipv6_prefix".
+        body = json.dumps({"prefixes": [{"ip_prefix": "3.82.67.224/32"}, {"ipv6_prefix": "2600:1f18::/36"}]})
+        self.assertEqual(snap.prefixes_of(body), {"3.82.67.224/32", "2600:1f18::/36"})
+        self.assertEqual(snap.prefixes_of(json.dumps({"prefixes": [{"ipv6_prefix": "2600:1f18::/36"}]})),
+                         {"2600:1f18::/36"})
 
     def test_prefixes_of_extracts_json_embedded_in_html(self):
         inner = json.dumps({"prefixes": [{"ipv4Prefix": "3.81.245.78/32"}]})
@@ -59,6 +71,22 @@ class Snapshots(unittest.TestCase):
                        {"data": {"prefixes": [{"prefix": "not-a-cidr"}]}}):
             with self.assertRaises(ValueError):
                 snap.prefixes_of(json.dumps(dict(self.RIPESTAT, **change)))
+
+    def test_ripestat_low_visibility_exclusion_is_an_error(self):
+        # Without min_peers_seeing=1, RIPEstat drops routes fewer than 10 RIS peers see and says so.
+        partial = dict(self.RIPESTAT, messages=[[
+            "info", "Results exclude routes with very low visibility (less than 10 RIS full-feed peers seeing)."]])
+        with self.assertRaisesRegex(ValueError, "partial.*min_peers_seeing=1"):
+            snap.prefixes_of(json.dumps(partial))
+        # Other notices do not block a snapshot.
+        noted = dict(self.RIPESTAT, messages=[["info", "Some other notice."]])
+        self.assertEqual(len(snap.prefixes_of(json.dumps(noted))), 3)
+
+    def test_meta_feeds_ask_ripestat_for_every_route(self):
+        for rec in load_records():
+            url = ((rec.get("identity") or {}).get("ip_ranges") or {}).get("feed_url") or ""
+            if "stat.ripe.net" in url:
+                self.assertIn("min_peers_seeing=1", url, rec["id"])
 
     # Prefixes must be globally reachable unicast space, so these tests use
     # real-looking public addresses rather than documentation prefixes.
@@ -175,6 +203,55 @@ prefix_sets = ["browsers"]
             snap.prefixes_of("not json")
 
 
+class PrefixDrop(unittest.TestCase):
+    def test_prefix_drop_threshold(self):
+        before = {f"10.0.{i}.0/24" for i in range(8)}
+        self.assertIsNone(snap.prefix_drop(None, before, 0.25))  # new feed
+        self.assertIsNone(snap.prefix_drop(before, before | {"10.1.0.0/24"}, 0.25))
+        self.assertIsNone(snap.prefix_drop(before, set(sorted(before)[2:]), 0.25))  # lost 2 of 8
+        self.assertIn("lost 3 of 8 prefixes (38%)", snap.prefix_drop(before, set(sorted(before)[3:]), 0.25))
+        self.assertIn("lost 8 of 8", snap.prefix_drop(before, set(), 1.0))  # empty always fails
+        self.assertIsNone(snap.prefix_drop(before, {"10.9.9.0/24"}, 1.0))  # override
+
+    def run_refresh(self, gptbot_feed, *argv):
+        """Run snapshot_feeds.main() on a copy of the dataset with every feed served
+        from its current snapshot, except openai-gptbot's, which serves gptbot_feed."""
+        repo = TempRepo().__enter__()
+        self.addCleanup(repo.__exit__)
+        records = repo.records()
+        urls = {}
+        for rec in records:
+            ip = (rec.get("identity") or {}).get("ip_ranges") or {}
+            if ip.get("feed_url"):
+                urls.setdefault(ip["feed_url"], (repo.root / ip["snapshot_file"]).read_bytes())
+        gpt = next(r for r in records if r["id"] == "openai-gptbot")["identity"]["ip_ranges"]
+        urls[gpt["feed_url"]] = json.dumps(gptbot_feed).encode()
+        out = io.StringIO()
+        with mock.patch.multiple(snap, ROOT=repo.root, DATA_PATH=repo.root / "data" / "agents.json",
+                                 SNAP_DIR=repo.root / "data" / "ip-snapshots",
+                                 HISTORY_PATH=repo.root / "data" / "ip-history.json", fetch=urls.__getitem__), \
+                mock.patch("sys.argv", ["snapshot_feeds.py", "--date", "2099-01-01", *argv]), \
+                redirect_stdout(out):
+            code = snap.main()
+        after = {r["id"]: r for r in repo.records()}
+        return code, out.getvalue(), gpt, after
+
+    def test_large_drop_fails_and_keeps_the_snapshot(self):
+        code, out, gpt, after = self.run_refresh({"prefixes": [{"ipv4Prefix": "192.0.2.0/24"}]})
+        self.assertEqual(code, 1)
+        self.assertIn("openai-gptbot: PREFIX DROP (lost", out)
+        ip = after["openai-gptbot"]["identity"]["ip_ranges"]
+        self.assertEqual((ip["snapshot_file"], ip["checked_on"]), (gpt["snapshot_file"], gpt["checked_on"]))
+        # Other feeds were still re-confirmed.
+        self.assertEqual(after["google-googlebot"]["identity"]["ip_ranges"]["checked_on"], "2099-01-01")
+
+    def test_max_drop_override_writes_the_new_snapshot(self):
+        code, out, _, after = self.run_refresh({"prefixes": [{"ipv4Prefix": "192.0.2.0/24"}]}, "--max-drop", "1")
+        self.assertEqual(code, 0, out)
+        ip = after["openai-gptbot"]["identity"]["ip_ranges"]
+        self.assertEqual(ip["snapshot_file"], "data/ip-snapshots/openai-gptbot-2099-01-01.json")
+
+
 class FeedHistory(unittest.TestCase):
     """snapshot_feeds.py keeps every snapshot and records when each was confirmed."""
 
@@ -197,12 +274,15 @@ class FeedHistory(unittest.TestCase):
                        if ((r.get("identity") or {}).get("ip_ranges") or {}).get("snapshot_file")}
             changed = "openai-gptbot"
             gptbot_url = next(r for r in repo.records() if r["id"] == changed)["identity"]["ip_ranges"]["feed_url"]
-            new_body = json.dumps({"prefixes": [{"ipv4Prefix": "192.0.2.0/24"}]}).encode()
             by_url = {}
             for r in repo.records():
                 ip = (r.get("identity") or {}).get("ip_ranges") or {}
                 if ip.get("feed_url"):
                     by_url.setdefault(ip["feed_url"], (repo.root / ip["snapshot_file"]).read_bytes())
+            # The feed gains a prefix (losing most of them would trip the drop guard).
+            grown = json.loads(by_url[gptbot_url])
+            grown["prefixes"].append({"ipv4Prefix": "192.0.2.0/24"})
+            new_body = json.dumps(grown).encode()
 
             def bodies(url):
                 return new_body if url == gptbot_url else by_url[url]
