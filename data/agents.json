@@ -160,7 +160,7 @@
       },
       "mcp": null,
       "rdns": {
-        "notes": "IPv4.",
+        "notes": "Common Crawl documents reverse DNS of the form 18-97-14-84.crawl.commoncrawl.org, confirmed by forward lookup, for its IPv4 ranges only: its IPv6 ranges have no reverse DNS yet, so verify IPv6 requests by the IP feed.",
         "suffixes": [
           "*.crawl.commoncrawl.org"
         ]
@@ -173,10 +173,11 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "CCBot/\\d+\\.\\d+",
           "samples": [
-            "CCBot/2.0 (https://commoncrawl.org/faq/)"
+            "CCBot/2.0 (https://commoncrawl.org/faq/)",
+            "CCBot/1.0 (+https://commoncrawl.org/bot.html)"
           ],
           "source": "https://commoncrawl.org/faq/"
         }
@@ -187,13 +188,13 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "CCBot",
     "operator": {
       "name": "Common Crawl",
       "url": "https://commoncrawl.org"
     },
-    "purpose": "Collects web content for the Common Crawl open corpus.",
+    "purpose": "Common Crawl's Nutch-based crawler, which collects web content for the Common Crawl open corpus. It checks robots.txt first and obeys Crawl-delay; it does not execute JavaScript or use cookies. CCBot/1.0 is the older version of its user agent.",
     "robots": {
       "control_token": "CCBot",
       "honors_robots_txt": true
@@ -228,13 +229,13 @@
       },
       "ip_ranges": {
         "checked_on": "2026-12-04",
-        "feed_url": "https://perplexity.ai/perplexitybot.json",
+        "feed_url": "https://www.perplexity.ai/perplexitybot.json",
         "snapshot_file": "data/ip-snapshots/perplexity-perplexitybot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -245,7 +246,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "PerplexityBot/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)"
@@ -259,20 +260,20 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "PerplexityBot",
     "operator": {
       "name": "Perplexity",
       "url": "https://perplexity.ai"
     },
-    "purpose": "Crawls web content to build the search index for Perplexity's AI search product.",
+    "purpose": "Crawls web content to surface and link websites in Perplexity's search results. Perplexity says it is not used to crawl content for AI foundation models.",
     "robots": {
       "control_token": "PerplexityBot",
       "honors_robots_txt": true
     },
     "sources": [
       "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
-      "https://perplexity.ai/perplexitybot.json"
+      "https://www.perplexity.ai/perplexitybot.json"
     ],
     "status": "active",
     "verification": {
@@ -298,13 +299,13 @@
       },
       "ip_ranges": {
         "checked_on": "2026-12-04",
-        "feed_url": "https://perplexity.ai/perplexity-user.json",
+        "feed_url": "https://www.perplexity.ai/perplexity-user.json",
         "snapshot_file": "data/ip-snapshots/perplexity-perplexity-user-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -315,7 +316,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "Perplexity-User/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)"
@@ -329,20 +330,20 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "Perplexity-User",
     "operator": {
       "name": "Perplexity",
       "url": "https://perplexity.ai"
     },
-    "purpose": "Fetches pages in response to user queries in Perplexity.",
+    "purpose": "Fetches pages when Perplexity users ask a question, to help answer it and link the page in the response. Not used for web crawling or to collect content for training AI foundation models. Perplexity says it generally ignores robots.txt because the fetch is user-requested.",
     "robots": {
       "control_token": "Perplexity-User",
       "honors_robots_txt": false
     },
     "sources": [
       "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
-      "https://perplexity.ai/perplexity-user.json"
+      "https://www.perplexity.ai/perplexity-user.json"
     ],
     "status": "active",
     "verification": {
@@ -736,7 +737,7 @@
       },
       "mcp": null,
       "rdns": {
-        "notes": null,
+        "notes": "Apple documents reverse DNS in the applebot.apple.com domain, with hostnames such as 17-58-101-179.applebot.apple.com, confirmed by forward lookup.",
         "suffixes": [
           "*.applebot.apple.com"
         ]
@@ -749,7 +750,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "Applebot/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
@@ -764,13 +765,13 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "Applebot",
     "operator": {
       "name": "Apple",
       "url": "https://www.apple.com"
     },
-    "purpose": "Crawls web content for Apple's search features.",
+    "purpose": "Crawls web content for search in Apple products (Spotlight, Siri, Safari). Apple says the data may also be used to train its foundation models (opt out by disallowing Applebot-Extended) and as context for AI-generated answers in Siri and Search (opt out with the nosnippet meta tag). If robots.txt does not mention Applebot but mentions Googlebot, Applebot follows the Googlebot rules.",
     "robots": {
       "control_token": "Applebot",
       "honors_robots_txt": true
@@ -1003,7 +1004,7 @@
     "first_seen": "2026-11-28",
     "id": "apple-applebot-extended",
     "identity": null,
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "Applebot-Extended",
     "operator": {
       "name": "Apple",
