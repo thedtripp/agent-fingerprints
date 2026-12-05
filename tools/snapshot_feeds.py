@@ -64,6 +64,12 @@ SNAPSHOT_DATE = re.compile(r"(\d{4}-\d{2}-\d{2})\.json$")
 USER_AGENT = "agent-fingerprints-dataset/1.0 (feed snapshot; +https://github.com/thedtripp/agent-fingerprints)"
 
 
+# RIPEstat's notice that a response leaves out routes with low visibility,
+# e.g. "Results exclude routes with very low visibility (less than 10 RIS
+# full-feed peers seeing)."
+LOW_VISIBILITY = re.compile(r"exclude.*visib", re.IGNORECASE)
+
+
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -75,7 +81,8 @@ def _ripestat_document(doc):
 
     Some operators (Meta) publish no IP feed of their own and instead point to
     the routes their autonomous system announces. RIPEstat's announced-prefixes
-    data call serves those routes over HTTPS as
+    data call (queried with min_peers_seeing=1, so routes few RIS peers see
+    are kept) serves those routes over HTTPS as
     {"data_call_name": "announced-prefixes", "data": {"prefixes": [{"prefix": ...}]}}
     wrapped in per-query metadata (query ids, timestamps) that changes on every
     call. The snapshot keeps only what identifies the data (the resource and
@@ -88,6 +95,15 @@ def _ripestat_document(doc):
         return None
     if doc.get("status") != "ok":
         raise ValueError(f"RIPEstat status is {doc.get('status')!r}, not 'ok'")
+    # By default RIPEstat leaves out routes fewer than 10 RIS peers see and
+    # says so in an info message. The feed URL asks for every route
+    # (min_peers_seeing=1); a response that still reports leaving routes out
+    # would make a partial snapshot, so it is an error, not a feed.
+    for message in doc.get("messages") or []:
+        text = " ".join(str(part) for part in message) if isinstance(message, list) else str(message)
+        if LOW_VISIBILITY.search(text):
+            raise ValueError(f"RIPEstat results are partial: {text!r} "
+                             "(add min_peers_seeing=1 to the feed URL)")
     data = doc.get("data") or {}
     networks = set()
     for item in data.get("prefixes") or []:
