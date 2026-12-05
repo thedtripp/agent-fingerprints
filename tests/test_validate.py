@@ -86,3 +86,64 @@ class Failures(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FeedHistory(unittest.TestCase):
+    """data/ip-history.json must agree with agents.json and the snapshot files."""
+
+    def check(self, mutate_history, mutate_records=None):
+        import json
+        with TempRepo() as repo:
+            path = repo.root / "data" / "ip-history.json"
+            doc = json.loads(path.read_text())
+            mutate_history(doc)
+            path.write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n")
+            if mutate_records:
+                records = repo.records()
+                mutate_records(records)
+                repo.write(records)
+            failures, _, _ = validate.check(repo.root)
+            return "\n".join(failures)
+
+    def test_shipped_history_keeps_chatgpt_user_change(self):
+        import json
+        doc = json.loads((ROOT / "data" / "ip-history.json").read_text())
+        files = [e["file"] for e in doc["feeds"]["openai-chatgpt-user"]]
+        self.assertEqual(files, ["data/ip-snapshots/openai-chatgpt-user-2026-11-28.json",
+                                 "data/ip-snapshots/openai-chatgpt-user-2026-12-04.json"])
+
+    def test_missing_history_for_a_feed(self):
+        self.assertIn("has a snapshot_file but no history",
+                      self.check(lambda d: d["feeds"].pop("openai-gptbot")))
+
+    def test_last_entry_must_be_the_current_snapshot(self):
+        self.assertIn("but snapshot_file is",
+                      self.check(lambda d: d["feeds"]["openai-chatgpt-user"].pop()))
+
+    def test_last_confirmation_must_be_checked_on(self):
+        def mutate(d):
+            d["feeds"]["openai-gptbot"][-1]["confirmed"].pop()
+        self.assertIn("but checked_on is", self.check(mutate))
+
+    def test_deleted_snapshot_file_is_reported(self):
+        def mutate(d):
+            d["feeds"]["openai-gptbot"].insert(0, {"file": "data/ip-snapshots/openai-gptbot-2026-11-01.json",
+                                                   "first_seen": "2026-11-01", "confirmed": ["2026-11-01"]})
+        self.assertIn("is missing or holds no CIDR prefixes", self.check(mutate))
+
+    def test_first_seen_is_the_file_date_and_earliest_confirmation(self):
+        def mutate(d):
+            d["feeds"]["openai-gptbot"][0]["first_seen"] = "2026-11-27"
+        out = self.check(mutate)
+        self.assertIn("is not the date in", out)
+        self.assertIn("earliest confirmation is not first_seen", out)
+
+    def test_overlapping_entries_are_rejected(self):
+        def mutate(d):
+            d["feeds"]["openai-chatgpt-user"][0]["confirmed"].append("2026-12-05")
+        self.assertIn("not after the previous snapshot's last confirmation", self.check(mutate))
+
+    def test_unknown_record_is_rejected(self):
+        def mutate(d):
+            d["feeds"]["nobody"] = d["feeds"]["openai-gptbot"]
+        self.assertIn("nobody is not a record", self.check(mutate))

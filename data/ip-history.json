@@ -1,0 +1,247 @@
+{
+  "about": "History of every vendor IP feed snapshot: for each record, each distinct prefix set the feed has published, the date it was first seen (the date in the file name), and every date it was confirmed against the live feed. Written by tools/snapshot_feeds.py; see README.md.",
+  "feeds": {
+    "amazon-amazonbot": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/amazon-amazonbot-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "amazon-amzn-searchbot": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/amazon-amzn-searchbot-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "amazon-amzn-user": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/amazon-amzn-user-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "anthropic-claude-user": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/anthropic-claude-user-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "anthropic-claudebot": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/anthropic-claudebot-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "apple-applebot": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/apple-applebot-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "commoncrawl-ccbot": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/commoncrawl-ccbot-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "duckduckgo-duckassistbot": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/duckduckgo-duckassistbot-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "google-googlebot": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/google-googlebot-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "google-googleother": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/google-googleother-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "meta-externalagent": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/meta-externalagent-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "meta-externalfetcher": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/meta-externalfetcher-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "meta-facebookexternalhit": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/meta-facebookexternalhit-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "meta-webindexer": [
+      {
+        "confirmed": [
+          "2026-12-05"
+        ],
+        "file": "data/ip-snapshots/meta-webindexer-2026-12-05.json",
+        "first_seen": "2026-12-05"
+      }
+    ],
+    "microsoft-bingbot": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/microsoft-bingbot-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "mistral-mistralai-index": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/mistral-mistralai-index-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "mistral-mistralai-user": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/mistral-mistralai-user-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "openai-chatgpt-user": [
+      {
+        "confirmed": [
+          "2026-11-28"
+        ],
+        "file": "data/ip-snapshots/openai-chatgpt-user-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      },
+      {
+        "confirmed": [
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/openai-chatgpt-user-2026-12-04.json",
+        "first_seen": "2026-12-04"
+      }
+    ],
+    "openai-gptbot": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/openai-gptbot-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "openai-oai-adsbot": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/openai-oai-adsbot-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "openai-oai-searchbot": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/openai-oai-searchbot-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "perplexity-perplexity-user": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/perplexity-perplexity-user-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "perplexity-perplexitybot": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/perplexity-perplexitybot-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ],
+    "seznam-seznambot": [
+      {
+        "confirmed": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "file": "data/ip-snapshots/seznam-seznambot-2026-11-28.json",
+        "first_seen": "2026-11-28"
+      }
+    ]
+  }
+}

@@ -67,6 +67,69 @@ class Snapshots(unittest.TestCase):
             snap.prefixes_of("not json")
 
 
+class FeedHistory(unittest.TestCase):
+    """snapshot_feeds.py keeps every snapshot and records when each was confirmed."""
+
+    def run_refresh(self, root, bodies, date):
+        from unittest import mock
+        with mock.patch.multiple(snap, ROOT=root, DATA_PATH=root / "data" / "agents.json",
+                                 SNAP_DIR=root / "data" / "ip-snapshots",
+                                 HISTORY_PATH=root / "data" / "ip-history.json",
+                                 fetch=lambda url: bodies(url)), \
+                mock.patch("sys.argv", ["snapshot_feeds.py", "--date", date]), \
+                mock.patch("builtins.print"):
+            self.assertEqual(snap.main(), 0)
+        return json.loads((root / "data" / "ip-history.json").read_text())
+
+    def test_refresh_confirms_unchanged_and_appends_changed(self):
+        from helpers import TempRepo
+        with TempRepo() as repo:
+            snapdir = repo.root / "data" / "ip-snapshots"
+            current = {r["id"]: r["identity"]["ip_ranges"]["snapshot_file"] for r in repo.records()
+                       if ((r.get("identity") or {}).get("ip_ranges") or {}).get("snapshot_file")}
+            changed = "openai-gptbot"
+            gptbot_url = next(r for r in repo.records() if r["id"] == changed)["identity"]["ip_ranges"]["feed_url"]
+            new_body = json.dumps({"prefixes": [{"ipv4Prefix": "192.0.2.0/24"}]}).encode()
+            by_url = {}
+            for r in repo.records():
+                ip = (r.get("identity") or {}).get("ip_ranges") or {}
+                if ip.get("feed_url"):
+                    by_url.setdefault(ip["feed_url"], (repo.root / ip["snapshot_file"]).read_bytes())
+
+            def bodies(url):
+                return new_body if url == gptbot_url else by_url[url]
+
+            hist = self.run_refresh(repo.root, bodies, "2026-12-11")
+            g = hist["feeds"][changed]
+            self.assertEqual([e["file"] for e in g], [current[changed], "data/ip-snapshots/openai-gptbot-2026-12-11.json"])
+            self.assertEqual(g[-1]["confirmed"], ["2026-12-11"])
+            self.assertEqual(g[0]["confirmed"][-1], "2026-12-04")
+            self.assertTrue((repo.root / current[changed]).exists(), "the old snapshot must be kept")
+            c = hist["feeds"]["anthropic-claudebot"]
+            self.assertEqual(len(c), 1)
+            self.assertEqual(c[0]["confirmed"][-1], "2026-12-11")
+
+            # A second run the same day changes nothing; the tree still validates.
+            again = self.run_refresh(repo.root, bodies, "2026-12-11")
+            self.assertEqual(again, hist)
+            import validate
+            failures, _, _ = validate.check(repo.root)
+            self.assertEqual(failures, [])
+
+    def test_note_history_rules(self):
+        h = {"feeds": {}}
+        self.assertTrue(snap.note_history(h, "x", "data/ip-snapshots/x-2026-11-28.json", "2026-12-04", False))
+        self.assertEqual(h["feeds"]["x"], [{"file": "data/ip-snapshots/x-2026-11-28.json",
+                                             "first_seen": "2026-11-28", "confirmed": ["2026-11-28", "2026-12-04"]}])
+        self.assertFalse(snap.note_history(h, "x", "data/ip-snapshots/x-2026-11-28.json", "2026-12-04", False))
+        self.assertTrue(snap.note_history(h, "x", "data/ip-snapshots/x-2026-12-11.json", "2026-12-11", True))
+        # Rewritten the same day with other prefixes: only that observation counts.
+        h["feeds"]["x"][-1]["confirmed"].append("2026-12-12")
+        self.assertTrue(snap.note_history(h, "x", "data/ip-snapshots/x-2026-12-11.json", "2026-12-11", True))
+        self.assertEqual(h["feeds"]["x"][-1]["confirmed"], ["2026-12-11"])
+        self.assertEqual(len(h["feeds"]["x"]), 2)
+
+
 class Census(unittest.TestCase):
     def test_function_normalization(self):
         self.assertEqual(census.normalize_function("AI Assistants"), ("AI Assistants", None))
