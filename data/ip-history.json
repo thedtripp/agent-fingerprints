@@ -5,7 +5,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/amazon-amazonbot-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -15,7 +16,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/amazon-amzn-searchbot-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -25,7 +27,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/amazon-amzn-user-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -44,7 +47,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/anthropic-claude-user-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -54,7 +58,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/anthropic-claudebot-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -64,7 +69,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/apple-applebot-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -74,7 +80,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/commoncrawl-ccbot-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -84,7 +91,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/duckduckgo-duckassistbot-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -130,7 +138,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/google-googlebot-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -140,7 +149,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/google-googleother-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -222,7 +232,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/microsoft-bingbot-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -232,7 +243,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/mistral-mistralai-index-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -242,7 +254,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/mistral-mistralai-user-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -258,7 +271,8 @@
       },
       {
         "confirmed": [
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/openai-chatgpt-user-2026-12-04.json",
         "first_seen": "2026-12-04"
@@ -268,7 +282,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/openai-gptbot-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -278,7 +293,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/openai-oai-adsbot-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -288,7 +304,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/openai-oai-searchbot-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -298,7 +315,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/perplexity-perplexity-user-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -308,7 +326,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/perplexity-perplexitybot-2026-11-28.json",
         "first_seen": "2026-11-28"
@@ -318,7 +337,8 @@
       {
         "confirmed": [
           "2026-11-28",
-          "2026-12-04"
+          "2026-12-04",
+          "2026-12-05"
         ],
         "file": "data/ip-snapshots/seznam-seznambot-2026-11-28.json",
         "first_seen": "2026-11-28"
