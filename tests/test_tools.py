@@ -59,6 +59,66 @@ class Snapshots(unittest.TestCase):
             with self.assertRaises(ValueError):
                 snap.prefixes_of(json.dumps(dict(self.RIPESTAT, **change)))
 
+    SAIL = """schema        = "draft-kelley-webbotauth-sail-00"
+modified      = 2026-11-14T02:20:00Z
+expires_after = 3600  # seconds
+
+[[prefix_sets]]
+name          = "browsers"
+exclusive     = true
+ipv4_prefixes = ["34.31.25.14", "34.31.25.14", "10.1.0.0/16"]
+ipv6_prefixes = ["2001:db8::1"]
+
+[[prefix_sets]]
+name          = "fetchers"
+ipv4_prefixes = ["192.0.2.0/24"]
+ipv6_prefixes = []
+
+[[services]]
+name        = "Claude-Agent"
+exhaustive  = true
+prefix_sets = ["browsers"]
+"""
+
+    def test_sail_single_service_needs_no_name(self):
+        expected = {"10.1.0.0/16", "34.31.25.14/32", "2001:db8::1/128"}
+        self.assertEqual(snap.prefixes_of(self.SAIL.encode()), expected)
+        self.assertEqual(snap.prefixes_of(self.SAIL.encode(), "Claude-Agent"), expected)
+
+    def test_sail_snapshot_is_stable_and_in_vendor_feed_shape(self):
+        stored = snap.stored_body(self.SAIL.encode(), "Claude-Agent")
+        doc = json.loads(stored)
+        # Bare addresses become host CIDRs; sorted v4 then v6, deduplicated.
+        self.assertEqual(doc["prefixes"], [{"ipv4Prefix": "10.1.0.0/16"}, {"ipv4Prefix": "34.31.25.14/32"},
+                                           {"ipv6Prefix": "2001:db8::1/128"}])
+        self.assertEqual((doc["service"], doc["creationTime"], doc["exhaustive"]),
+                         ("Claude-Agent", "2026-11-14T02:20:00+00:00", True))
+        # The stored snapshot re-reads (as JSON) to the same prefix set.
+        self.assertEqual(snap.prefixes_of(stored), snap.prefixes_of(self.SAIL))
+        # Comments and the order of addresses do not change the stored bytes.
+        reordered = self.SAIL.replace('["34.31.25.14", "34.31.25.14", "10.1.0.0/16"]',
+                                      '["10.1.0.0/16", "34.31.25.14"]  # reordered')
+        self.assertEqual(snap.stored_body(reordered, "Claude-Agent"), stored)
+
+    def test_sail_reads_only_the_named_service(self):
+        two = self.SAIL + '\n[[services]]\nname = "Other"\nprefix_sets = ["fetchers"]\n'
+        self.assertEqual(snap.prefixes_of(two, "Other"), {"192.0.2.0/24"})
+        self.assertNotIn("192.0.2.0/24", snap.prefixes_of(two, "Claude-Agent"))
+        with self.assertRaises(ValueError):
+            snap.prefixes_of(two)  # two services and no name: ambiguous
+
+    def test_bad_sail_files_are_errors(self):
+        for body, service in ((self.SAIL, "Nope"),
+                              (self.SAIL.replace('prefix_sets = ["browsers"]', 'prefix_sets = ["gone"]'), None),
+                              (self.SAIL.replace('"34.31.25.14", "34.31.25.14"', '"34.31.25.1/24"'), None),
+                              (self.SAIL.replace('"34.31.25.14", "34.31.25.14"', '"not-an-ip"'), None)):
+            with self.assertRaises(ValueError):
+                snap.prefixes_of(body, service)
+
+    def test_toml_that_is_not_sail_is_not_a_feed(self):
+        with self.assertRaises(ValueError):
+            snap.prefixes_of('schema = "something-else"\nprefixes = []\n')
+
     def test_empty_or_wrong_shape_feeds_are_errors(self):
         for body in ('{"prefixes": []}', "{}", "[]"):
             with self.assertRaises(ValueError):
