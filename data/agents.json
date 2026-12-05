@@ -2267,7 +2267,7 @@
       "user_agents": [
         {
           "last_verified": "2026-11-28",
-          "pattern": "GoogleOther",
+          "pattern": "compatible; GoogleOther\\)",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GoogleOther) Chrome/W.X.Y.Z Safari/537.36"
           ],
@@ -2275,7 +2275,7 @@
         },
         {
           "last_verified": "2026-11-17",
-          "pattern": "GoogleOther",
+          "pattern": "compatible; GoogleOther\\)",
           "samples": [
             "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; GoogleOther)"
           ],
@@ -3315,6 +3315,704 @@
         "web-bot-auth"
       ],
       "spoofing_notes": "OpenAI documents no user-agent string and no IP list for the cloud browser. A signed request carries Signature, Signature-Input and Signature-Agent: \"https://chatgpt.com\" (with the quotation marks); verify the signature against the key directory per RFC 9421. OpenAI does not sign every request by default (sites can ask webbotauth-inbox@openai.com for consistent signing), so an unsigned request is unverified rather than refuted.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "browser-agent",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-agent",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-agents.json",
+        "snapshot_file": "data/ip-snapshots/google-agent-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says Google-Agent uses the ranges in user-triggered-agents.json, a feed of its own."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google lists the masks ***-***-***-***.gae.googleusercontent.com and google-proxy-***-***-***-***.google.com for its user-triggered category, which includes user-triggered-agents.json, without saying which applies to Google-Agent. Addresses in that feed spot-checked on 2026-12-05 resolved to google-proxy-*.google.com, the mask of Google-controlled fetchers. A google.com hostname proves the request came from Google, not that Google-Agent sent it.",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-Agent",
+          "samples": [
+            "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)",
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent) Chrome/W.X.Y.Z Safari/537.36"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": "https://agent.bot.goog/.well-known/http-message-signatures-directory",
+        "signature_agent": "https://agent.bot.goog",
+        "signs_requests": true
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-Agent",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Used by agents hosted on Google infrastructure to navigate the web and perform actions upon user request. Google is experimenting with signing some of its requests with Web Bot Auth.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-agents.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/web-bot-auth"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns",
+        "web-bot-auth"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS. Some requests are signed with Web Bot Auth (Signature-Agent: g=\"https://agent.bot.goog\", keys at the key directory); Google signs only a subset of requests during its experiment, so an unsigned request is not evidence of spoofing.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-gemininotebook",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+        "snapshot_file": "data/ip-snapshots/google-gemininotebook-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its own user-triggered fetchers is google-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google fetcher sent it (special-case crawlers also resolve to google.com, as rate-limited-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-GeminiNotebook",
+          "samples": [
+            "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36 (compatible; Google-GeminiNotebook; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-gemininotebook)",
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36 (compatible; Google-GeminiNotebook; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-gemininotebook)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-GeminiNotebook",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Fetches individual URLs that Gemini Notebook users provide as sources for their projects. It replaces the Google-NotebookLM agent, which Google supported until August 2026.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-read-aloud",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+        "snapshot_file": "data/ip-snapshots/google-read-aloud-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its own user-triggered fetchers is google-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google fetcher sent it (special-case crawlers also resolve to google.com, as rate-limited-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-Read-Aloud",
+          "samples": [
+            "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36 (compatible; Google-Read-Aloud; +https://support.google.com/webmasters/answer/1061943)",
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36 (compatible; Google-Read-Aloud; +https://support.google.com/webmasters/answer/1061943)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-Read-Aloud",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Fetches and reads out web pages with text-to-speech at a user's request (Google Go, Read it, Read Aloud in the Google app). Not a crawler: it does not follow links. Sites opt out with the nopagereadaloud meta tag, not robots.txt. Its former agent, google-speakr, is deprecated.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/read-aloud-user-agent",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-site-verifier",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+        "snapshot_file": "data/ip-snapshots/google-site-verifier-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its own user-triggered fetchers is google-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google fetcher sent it (special-case crawlers also resolve to google.com, as rate-limited-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-Site-Verification/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; Google-Site-Verification/1.0)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-Site-Verification",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Fetches Search Console verification tokens when a user asks to verify a site.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-googleother-image",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-googleother-image-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not GoogleOther-Image alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Hostname masks published by Google: crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com.",
+        "suffixes": [
+          "*.googlebot.com",
+          "*.geo.googlebot.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "GoogleOther-Image/\\d+\\.\\d+",
+          "samples": [
+            "GoogleOther-Image/1.0"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "GoogleOther-Image",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "The version of GoogleOther optimized for fetching publicly accessible image URLs. Like GoogleOther, it serves no specific product. It obeys robots.txt rules for GoogleOther-Image and for GoogleOther.",
+    "robots": {
+      "control_token": "GoogleOther-Image",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/common-crawlers.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-googleother-video",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-googleother-video-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not GoogleOther-Video alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Hostname masks published by Google: crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com.",
+        "suffixes": [
+          "*.googlebot.com",
+          "*.geo.googlebot.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "GoogleOther-Video/\\d+\\.\\d+",
+          "samples": [
+            "GoogleOther-Video/1.0"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "GoogleOther-Video",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "The version of GoogleOther optimized for fetching publicly accessible video URLs. Like GoogleOther, it serves no specific product. It obeys robots.txt rules for GoogleOther-Video and for GoogleOther.",
+    "robots": {
+      "control_token": "GoogleOther-Video",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/common-crawlers.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-cloudvertexbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-cloudvertexbot-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not Google-CloudVertexBot alone. Google documents only a substring of this crawler's user agent, so the sample is that substring."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Hostname masks published by Google: crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com.",
+        "suffixes": [
+          "*.googlebot.com",
+          "*.geo.googlebot.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-CloudVertexBot",
+          "samples": [
+            "Google-CloudVertexBot"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-CloudVertexBot",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Crawls sites at their owners' request to build Vertex AI Agents on Google Cloud. It has no effect on Google Search. It obeys robots.txt rules for Google-CloudVertexBot and for Googlebot.",
+    "robots": {
+      "control_token": "Google-CloudVertexBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/common-crawlers.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "control-token",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-extended",
+    "identity": null,
+    "last_verified": "2026-12-05",
+    "name": "Google-Extended",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "A robots.txt token only. Disallowing it stops content crawled by Googlebot, GoogleOther and Google's other crawlers from being used to train Google's generative foundation models and for grounding in Google's generative AI products outside Search. It does not affect Google Search. It never sends requests.",
+    "robots": {
+      "control_token": "Google-Extended",
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/google-extended",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [],
+      "spoofing_notes": "Sends no traffic, so there is nothing to verify or spoof.",
+      "tier": "documented"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "baidu-baiduspider",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Baidu publishes no IP list for Baiduspider; it tells sites to verify by reverse and forward DNS."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Baidu's FAQ (in Chinese): the reverse-DNS hostname must be *.baidu.com or *.baidu.jp (for example baiduspider-123-125-66-120.crawl.baidu.com or BaiduMobaider-119-63-195-254.crawl.baidu.jp) and must forward-resolve to the source IP; any other hostname is an impostor. Baidu's own FAQ gives the mobile user agent with a full-width closing parenthesis on the PC string; the PC sample here uses the ASCII one.",
+        "suffixes": [
+          "*.baidu.com",
+          "*.baidu.jp"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Baiduspider/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)",
+            "Mozilla/5.0 (Linux;u;Android 4.2.2;zh-cn;) AppleWebKit/534.46 (KHTML,like Gecko) Version/5.1 Mobile Safari/10600.6.3 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)"
+          ],
+          "source": "https://help.baidu.com/question?prod_id=99&class=476&id=2996"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Baiduspider",
+    "operator": {
+      "name": "Baidu",
+      "url": "https://www.baidu.com"
+    },
+    "purpose": "Crawls web pages to build the index for Baidu web and mobile search. Baidu's other products crawl as Baiduspider-image, -video, -news, -favo, -cpro and -ads; disallowing Baiduspider in robots.txt blocks all of them. Baiduspider-cpro and Baiduspider-ads do not follow robots.txt.",
+    "robots": {
+      "control_token": "Baiduspider",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://help.baidu.com/question?prod_id=99&class=476&id=2996"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "huawei-petalbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Huawei publishes no IP list for PetalBot; it tells sites to verify by reverse and forward DNS."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Petal's PetalBot page is rendered by JavaScript; this was read from the text the page ships (2026-12-05). The page is inconsistent: its verification steps say the reverse-DNS hostname must be in petalsearch.com, with the example petalbot-<ip>.petalsearch.com, while its per-platform instructions say the hostname is petalbot.*.aspiegel.com and anything else is an impostor (an older text, apparently, which Petal has not removed). Both domains are listed; the hostname must also forward-resolve to the source IP.",
+        "suffixes": [
+          "*.petalsearch.com",
+          "*.aspiegel.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "PetalBot",
+          "samples": [
+            "Mozilla/5.0 (compatible;PetalBot;+https://webmaster.petalsearch.com/site/petalbot)",
+            "Mozilla/5.0 (Linux; Android 7.0;) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; PetalBot;+https://webmaster.petalsearch.com/site/petalbot)"
+          ],
+          "source": "https://webmaster.petalsearch.com/site/petalbot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "PetalBot",
+    "operator": {
+      "name": "Huawei",
+      "url": "https://www.huawei.com"
+    },
+    "purpose": "The crawler of Petal Search, Huawei's search engine. It indexes PC and mobile sites for Petal Search and for content recommendations in Huawei Assistant and Huawei's AI Search services.",
+    "robots": {
+      "control_token": "PetalBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://webmaster.petalsearch.com/site/petalbot"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS.",
       "tier": "vendor-verified"
     }
   }
