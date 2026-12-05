@@ -23,6 +23,11 @@ Failing checks (exit code 1):
      confirmed on checked_on; every entry's file exists and holds prefixes,
      first_seen is the date in its file name and its earliest confirmation,
      and entries are in date order without overlapping.
+ 10. No user-agent sample names two agents. Each sample is matched against
+     every record the way the Go API matches a request (check_ua_overlap):
+     if two or more records claim it and they share no pattern or sample
+     that matched, the API would call such a request ambiguous and decide
+     nothing, so the records collide.
 
 Warnings (printed, never fail): records not re-verified in STALE_DAYS days.
 
@@ -189,7 +194,75 @@ def check(root: Path, today=None):
             pass  # a malformed date is already a schema error
 
     failures.extend(check_history(root, records))
+    failures.extend(check_ua_overlap(records))
     return failures, warnings, len(records)
+
+
+# The Go API (data.go) also matches a pattern shaped "Token/\d..." by its bare
+# product token, without a version ("GPTBot;"), case-sensitively and only as
+# a whole token. These mirror tokenRe and bareTokenRe there.
+_TOKEN_PATTERN = re.compile(r"^([A-Za-z][A-Za-z0-9-]*)/\\d")
+
+
+def _bare_token(token):
+    return re.compile(r"(^|[ (;,])" + re.escape(token) + r"($|[ ;),/])")
+
+
+def ua_matchers(records):
+    """Per record: (id, [(key, matcher)], [exclude regexes]), as the API builds them."""
+    out = []
+    for record in records:
+        identity = record.get("identity") or {}
+        rules, excludes = [], []
+        for ua in identity.get("user_agents") or []:
+            pattern = ua.get("pattern", "")
+            try:
+                compiled = re.compile(pattern, re.IGNORECASE)
+            except re.error:
+                continue  # reported by the pattern check
+            token = _TOKEN_PATTERN.match(pattern)
+            bare = _bare_token(token.group(1)) if token else None
+            rules.append((pattern, lambda s, c=compiled, b=bare: bool(c.search(s) or (b and b.search(s)))))
+            for sample in ua.get("samples") or []:
+                rules.append(("sample:" + sample, lambda s, x=sample: s == x))
+            for exclude in ua.get("excludes") or []:
+                try:
+                    excludes.append(re.compile(exclude.get("pattern", ""), re.IGNORECASE))
+                except (re.error, AttributeError):
+                    pass  # reported by the exclude check
+        out.append((record.get("id", "<missing id>"), rules, excludes))
+    return out
+
+
+def claims(matchers, ua):
+    """Return {record id: set of keys that matched} for a user agent."""
+    found = {}
+    for rid, rules, excludes in matchers:
+        if any(x.search(ua) for x in excludes):
+            continue
+        keys = {key for key, match in rules if match(ua)}
+        if keys:
+            found[rid] = keys
+    return found
+
+
+def check_ua_overlap(records):
+    """Report samples that two or more records claim with no shared key."""
+    matchers = ua_matchers(records)
+    failures, seen = [], set()
+    for record in records:
+        rid = record.get("id", "<missing id>")
+        for ua in (record.get("identity") or {}).get("user_agents") or []:
+            for sample in ua.get("samples") or []:
+                if sample in seen:
+                    continue
+                seen.add(sample)
+                found = claims(matchers, sample)
+                if len(found) > 1 and not set.intersection(*found.values()):
+                    others = ", ".join(sorted(r for r in found if r != rid))
+                    failures.append(f"{rid}: sample {sample!r} is also claimed by {others}; "
+                                    "the API would treat it as naming several agents")
+    return failures
 
 
 DATE_IN_NAME = re.compile(r"(\d{4}-\d{2}-\d{2})\.json$")
@@ -291,7 +364,7 @@ def main() -> int:
         for failure in failures:
             print(f"  - {failure}")
         return 1
-    print("validation: PASS (schema, canonical format, records, UA patterns, snapshots, feed history, tiers, TLS status)")
+    print("validation: PASS (schema, canonical format, records, UA patterns, UA overlap, snapshots, feed history, tiers, TLS status)")
     return 0
 
 
