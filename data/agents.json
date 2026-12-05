@@ -160,7 +160,7 @@
       },
       "mcp": null,
       "rdns": {
-        "notes": "IPv4.",
+        "notes": "Common Crawl documents reverse DNS of the form 18-97-14-84.crawl.commoncrawl.org, confirmed by forward lookup, for its IPv4 ranges only: its IPv6 ranges have no reverse DNS yet, so verify IPv6 requests by the IP feed.",
         "suffixes": [
           "*.crawl.commoncrawl.org"
         ]
@@ -173,10 +173,11 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "CCBot/\\d+\\.\\d+",
           "samples": [
-            "CCBot/2.0 (https://commoncrawl.org/faq/)"
+            "CCBot/2.0 (https://commoncrawl.org/faq/)",
+            "CCBot/1.0 (+https://commoncrawl.org/bot.html)"
           ],
           "source": "https://commoncrawl.org/faq/"
         }
@@ -187,13 +188,13 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "CCBot",
     "operator": {
       "name": "Common Crawl",
       "url": "https://commoncrawl.org"
     },
-    "purpose": "Collects web content for the Common Crawl open corpus.",
+    "purpose": "Common Crawl's Nutch-based crawler, which collects web content for the Common Crawl open corpus. It checks robots.txt first and obeys Crawl-delay; it does not execute JavaScript or use cookies. CCBot/1.0 is the older version of its user agent.",
     "robots": {
       "control_token": "CCBot",
       "honors_robots_txt": true
