@@ -2819,5 +2819,293 @@
       "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "training-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "meta-externalagent",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
+        "snapshot_file": "data/ip-snapshots/meta-externalagent-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for Meta's crawlers; verify by IP.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "meta-externalagent/\\d+\\.\\d+",
+          "samples": [
+            "meta-externalagent/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+            "meta-externalagent/1.1"
+          ],
+          "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Meta-ExternalAgent",
+    "operator": {
+      "name": "Meta",
+      "url": "https://www.meta.com"
+    },
+    "purpose": "Crawls the web for use cases such as training Meta's foundation AI models or improving products by indexing content directly.",
+    "robots": {
+      "control_token": "meta-externalagent",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
+      "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
+      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the source IP being in AS32934's routes. That check is operator-wide: it shows the request came from Meta's network, not which Meta crawler sent it.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "meta-externalfetcher",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
+        "snapshot_file": "data/ip-snapshots/meta-externalfetcher-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for Meta's crawlers; verify by IP.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "meta-externalfetcher/\\d+\\.\\d+",
+          "samples": [
+            "meta-externalfetcher/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+            "meta-externalfetcher/1.1"
+          ],
+          "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Meta-ExternalFetcher",
+    "operator": {
+      "name": "Meta",
+      "url": "https://www.meta.com"
+    },
+    "purpose": "Fetches individual links at a user's request and supports product functions such as evaluating and improving agentic AI capabilities, including helping AI navigate websites to complete tasks for users. Meta says it may bypass robots.txt because the fetches are user-requested.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
+      "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
+      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the source IP being in AS32934's routes. That check is operator-wide: it shows the request came from Meta's network, not which Meta crawler sent it.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "meta-webindexer",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
+        "snapshot_file": "data/ip-snapshots/meta-webindexer-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for Meta's crawlers; verify by IP.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "meta-webindexer/\\d+\\.\\d+",
+          "samples": [
+            "meta-webindexer/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+            "meta-webindexer/1.1"
+          ],
+          "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Meta-WebIndexer",
+    "operator": {
+      "name": "Meta",
+      "url": "https://www.meta.com"
+    },
+    "purpose": "Crawls the web to improve the quality of AI search results in Meta's AI products, which cite and link to the content.",
+    "robots": {
+      "control_token": "meta-webindexer",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
+      "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
+      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the source IP being in AS32934's routes. That check is operator-wide: it shows the request came from Meta's network, not which Meta crawler sent it.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "meta-facebookexternalhit",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
+        "snapshot_file": "data/ip-snapshots/meta-facebookexternalhit-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for Meta's crawlers; verify by IP.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "facebookexternalhit/\\d+\\.\\d+",
+          "samples": [
+            "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+            "facebookexternalhit/1.1"
+          ],
+          "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "FacebookExternalHit",
+    "operator": {
+      "name": "Meta",
+      "url": "https://www.meta.com"
+    },
+    "purpose": "Fetches an app or website shared on Meta's apps (Facebook, Instagram, Messenger) to build its link preview: title, description and thumbnail image. Meta says it might bypass robots.txt when performing security or integrity checks.",
+    "robots": {
+      "control_token": "facebookexternalhit",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
+      "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
+      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the source IP being in AS32934's routes. That check is operator-wide: it shows the request came from Meta's network, not which Meta crawler sent it.",
+      "tier": "vendor-verified"
+    }
   }
 ]
