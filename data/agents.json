@@ -4023,5 +4023,1942 @@
       "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-googlebot-image",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-googlebot-image-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not Googlebot-Image alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Hostname masks published by Google: crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com.",
+        "suffixes": [
+          "*.googlebot.com",
+          "*.geo.googlebot.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Googlebot-Image/\\d+\\.\\d+",
+          "samples": [
+            "Googlebot-Image/1.0"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Googlebot-Image",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Crawls images for Google Images, Discover, Video mode and the Google Search features that present images, logos and favicons. It obeys robots.txt rules for Googlebot-Image and for Googlebot.",
+    "robots": {
+      "control_token": "Googlebot-Image",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-googlebot-video",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-googlebot-video-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not Googlebot-Video alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Hostname masks published by Google: crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com.",
+        "suffixes": [
+          "*.googlebot.com",
+          "*.geo.googlebot.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Googlebot-Video/\\d+\\.\\d+",
+          "samples": [
+            "Googlebot-Video/1.0"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Googlebot-Video",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Crawls videos for Google Search's video features and other products that depend on videos. It obeys robots.txt rules for Googlebot-Video and for Googlebot.",
+    "robots": {
+      "control_token": "Googlebot-Video",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-inspectiontool",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-inspectiontool-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not Google-InspectionTool alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Hostname masks published by Google: crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com.",
+        "suffixes": [
+          "*.googlebot.com",
+          "*.geo.googlebot.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-InspectionTool/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; Google-InspectionTool/1.0)",
+            "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36 (compatible; Google-InspectionTool/1.0)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-InspectionTool",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Fetches pages for Google Search's testing tools, such as the Rich Result Test and URL inspection in Search Console. It has no effect on Google Search or other products. It obeys robots.txt rules for Google-InspectionTool and for Googlebot.",
+    "robots": {
+      "control_token": "Google-InspectionTool",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-adsbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-adsbot-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not AdsBot-Google alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its special-case crawlers is rate-limited-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google crawler or fetcher sent it (Google's own user-triggered fetchers also resolve to google.com, as google-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "AdsBot-Google([^-A-Za-z0-9]|$)",
+          "samples": [
+            "AdsBot-Google (+http://www.google.com/adsbot.html)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "AdsBot-Google",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Checks the ad quality of web pages for Google Ads. It obeys robots.txt rules addressed to AdsBot-Google but ignores the global user agent (*), with the ad publisher's permission.",
+    "robots": {
+      "control_token": "AdsBot-Google",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-adsbot-mobile",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-adsbot-mobile-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not AdsBot-Google-Mobile alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its special-case crawlers is rate-limited-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google crawler or fetcher sent it (Google's own user-triggered fetchers also resolve to google.com, as google-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "AdsBot-Google-Mobile([^-A-Za-z0-9]|$)",
+          "samples": [
+            "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "AdsBot-Google-Mobile",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Checks the ad quality of mobile web pages for Google Ads. It obeys robots.txt rules addressed to AdsBot-Google-Mobile but ignores the global user agent (*). Google lists an older iPhone user agent with the same token as retired.",
+    "robots": {
+      "control_token": "AdsBot-Google-Mobile",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-analytics-postbacks",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-analytics-postbacks-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not Google-analytics-postbacks alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its special-case crawlers is rate-limited-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google crawler or fetcher sent it (Google's own user-triggered fetchers also resolve to google.com, as google-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-analytics-postbacks",
+          "samples": [
+            "Google-analytics-postbacks"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-analytics-postbacks",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Delivers attribution postback requests from Google Analytics to the ad network endpoints a customer configured, when conversion events occur. It ignores robots.txt.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-calendar-importer",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-calendar-importer-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not Google-Calendar-Importer alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its special-case crawlers is rate-limited-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google crawler or fetcher sent it (Google's own user-triggered fetchers also resolve to google.com, as google-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-Calendar-Importer",
+          "samples": [
+            "Google-Calendar-Importer"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-Calendar-Importer",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Periodically fetches and refreshes the external calendar feeds (.ics) that Google Calendar users subscribe to. It ignores robots.txt.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-docs",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-docs-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not GoogleDocs alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its special-case crawlers is rate-limited-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google crawler or fetcher sent it (Google's own user-triggered fetchers also resolve to google.com, as google-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "compatible; GoogleDocs;",
+          "samples": [
+            "Mozilla/5.0 (compatible; GoogleDocs; apps-spreadsheets; +http://docs.google.com)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "GoogleDocs",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Powers the Google Sheets functions that fetch data from user-specified web URLs, such as IMPORTHTML. It ignores robots.txt.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-edu",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-edu-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not Google-Edu alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its special-case crawlers is rate-limited-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google crawler or fetcher sent it (Google's own user-triggered fetchers also resolve to google.com, as google-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-Edu",
+          "samples": [
+            "Google-Edu"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-Edu",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Verifies the institutional domains that administrators submit when applying for Google Workspace for Education. It ignores robots.txt.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-safety",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-safety-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not Google-Safety alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its special-case crawlers is rate-limited-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google crawler or fetcher sent it (Google's own user-triggered fetchers also resolve to google.com, as google-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-Safety",
+          "samples": [
+            "Google-Safety"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-Safety",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Handles abuse-specific crawling, such as malware discovery for links posted publicly on Google properties. It ignores robots.txt and crawling preferences.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-storebot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-storebot-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not Storebot-Google alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its special-case crawlers is rate-limited-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google crawler or fetcher sent it (Google's own user-triggered fetchers also resolve to google.com, as google-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Storebot-Google/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (X11; Linux x86_64; Storebot-Google/1.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Safari/537.36",
+            "Mozilla/5.0 (Linux; Android 10.0; Pixel 2 Build/OPD3.170816.012; Storebot-Google/1.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Storebot-Google",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Crawls for Google Shopping (all its surfaces, such as the Shopping tab in Google Search). It obeys robots.txt rules for Storebot-Google, but may ignore robots.txt rules, including the global user agent (*), when crawling merchant sites under Google Merchant Center agreements.",
+    "robots": {
+      "control_token": "Storebot-Google",
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-mediapartners",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-mediapartners-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not Mediapartners-Google alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its special-case crawlers is rate-limited-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google crawler or fetcher sent it (Google's own user-triggered fetchers also resolve to google.com, as google-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Mediapartners-Google",
+          "samples": [
+            "Mediapartners-Google",
+            "(Various mobile device types) (compatible; Mediapartners-Google/2.1; +http://www.google.com/bot.html)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Mediapartners-Google",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Visits sites that take part in Google's ad products (for example AdSense and Ad Manager) to provide them with relevant ads. It obeys robots.txt rules addressed to Mediapartners-Google but ignores the global user agent (*). Google prints the mobile user agent with \"(Various mobile device types)\" in place of the device string; the sample keeps it as published.",
+    "robots": {
+      "control_token": "Mediapartners-Google",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-pageburst",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-pageburst-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not Pageburst alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its special-case crawlers is rate-limited-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google crawler or fetcher sent it (Google's own user-triggered fetchers also resolve to google.com, as google-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "compatible; pageburst\\)",
+          "samples": [
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; compatible; pageburst) Chrome/W.X.Y.Z Safari/537.36",
+            "Mozilla/5.0 (iPad; CPU OS 9_1 like Mac OS X) AppleWebKit/601.1 (KHTML, like Gecko; compatible; pageburst) CriOS/79.0.3945.117 Mobile/13B143 Safari/601.1.46"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Pageburst",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Renders web pages for Google Ads quality, landing-page safety and page understanding. It ignores robots.txt and crawling preferences.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-playstore",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+        "snapshot_file": "data/ip-snapshots/google-playstore-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not PlayStore-Google alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its special-case crawlers is rate-limited-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google crawler or fetcher sent it (Google's own user-triggered fetchers also resolve to google.com, as google-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "PlayStore-Google",
+          "samples": [
+            "PlayStore-Google",
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Safari/537.36 PlayStore-Google"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "PlayStore-Google",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Fetches and validates the URLs developers submit in Google Play Store app listings. It ignores robots.txt.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers",
+      "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-cws",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+        "snapshot_file": "data/ip-snapshots/google-cws-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its own user-triggered fetchers is google-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google fetcher sent it (special-case crawlers also resolve to google.com, as rate-limited-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-CWS",
+          "samples": [
+            "Mozilla/5.0 (compatible; Google-CWS)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-CWS",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "The Chrome Web Store fetcher: requests the URLs that developers provide in the metadata of their Chrome extensions and themes.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-feedfetcher",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+        "snapshot_file": "data/ip-snapshots/google-feedfetcher-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its own user-triggered fetchers is google-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google fetcher sent it (special-case crawlers also resolve to google.com, as rate-limited-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "FeedFetcher-Google",
+          "samples": [
+            "FeedFetcher-Google; (+http://www.google.com/feedfetcher.html)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "FeedFetcher-Google",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Crawls RSS and Atom feeds for Google News and WebSub.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-imageproxy",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+        "snapshot_file": "data/ip-snapshots/google-imageproxy-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its own user-triggered fetchers is google-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google fetcher sent it (special-case crawlers also resolve to google.com, as rate-limited-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "GoogleImageProxy",
+          "samples": [
+            "Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0 (via ggpht.com GoogleImageProxy)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "GoogleImageProxy",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Google Image Proxy: fetches external images embedded in emails and documents when a user opens them (for example images in Gmail), to protect users from image-based security and privacy risks.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-lens",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+        "snapshot_file": "data/ip-snapshots/google-lens-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its own user-triggered fetchers is google-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google fetcher sent it (special-case crawlers also resolve to google.com, as rate-limited-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-Lens",
+          "samples": [
+            "Google-Lens"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-Lens",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Requests the URLs users provide when searching with Google Lens and Google Search, for example an image URL submitted as input.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-messages",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+        "snapshot_file": "data/ip-snapshots/google-messages-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its own user-triggered fetchers is google-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google fetcher sent it (special-case crawlers also resolve to google.com, as rate-limited-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "GoogleMessages",
+          "samples": [
+            "GoogleMessages"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "GoogleMessages",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Generates link previews for URLs sent in Google Messages chats.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-pinpoint",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+        "snapshot_file": "data/ip-snapshots/google-pinpoint-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its own user-triggered fetchers is google-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google fetcher sent it (special-case crawlers also resolve to google.com, as rate-limited-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-Pinpoint",
+          "samples": [
+            "Google-Pinpoint"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-Pinpoint",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Requests the individual URLs that Pinpoint users specify as sources for their personal document collections.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-producer",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+        "snapshot_file": "data/ip-snapshots/google-producer-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its own user-triggered fetchers is google-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google fetcher sent it (special-case crawlers also resolve to google.com, as rate-limited-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "GoogleProducer",
+          "samples": [
+            "GoogleProducer; (+https://developers.google.com/search/docs/crawling-indexing/google-producer)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "GoogleProducer",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Google Publisher Center: fetches and processes the feeds publishers explicitly supply for their Google News landing pages.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-web-preview",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+        "snapshot_file": "data/ip-snapshots/google-web-preview-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google's hostname mask for its own user-triggered fetchers is google-proxy-***-***-***-***.google.com. A google.com hostname proves the request came from Google, not which Google fetcher sent it (special-case crawlers also resolve to google.com, as rate-limited-proxy-***-***-***-***.google.com).",
+        "suffixes": [
+          "*.google.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google Web Preview",
+          "samples": [
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; Google Web Preview) Chrome/W.X.Y.Z Safari/537.36"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google Web Preview",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Fetches web pages on demand to generate link preview thumbnails when users attach or share URLs in Google products such as Google Classroom.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-apis",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
+        "snapshot_file": "data/ip-snapshots/google-apis-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com or gae.googleusercontent.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: fetchers controlled by Google originate from user-triggered-fetchers-google.json (google.com hostnames), and fetches that Google Cloud customers' own code or configuration causes come from user-triggered-fetchers.json (gae.googleusercontent.com). Google's APIs-Google page says a reverse DNS lookup of an APIs-Google address shows either the google.com or the gae.googleusercontent.com domain, so this fetcher uses both. The record therefore uses user-triggered-fetchers.json and also accepts both documented hostname masks, so a request from either origin verifies; addresses outside that feed are only rejected when their hostname is under neither. Addresses in user-triggered-fetchers.json spot-checked on 2026-12-05 did not all resolve to gae.googleusercontent.com (some had no working reverse DNS), so for them the feed is the check. The feed is shared by every customer-driven user-triggered fetcher, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google documents two hostname masks for user-triggered fetchers: google-proxy-***-***-***-***.google.com for fetchers Google controls and ***-***-***-***.gae.googleusercontent.com for fetches on behalf of Google Cloud customers. A gae.googleusercontent.com hostname proves only that the request left Google's infrastructure on some customer's behalf, and a google.com hostname only that it came from Google, not which fetcher sent it.",
+        "suffixes": [
+          "*.google.com",
+          "*.gae.googleusercontent.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "APIs-Google",
+          "samples": [
+            "APIs-Google; (+https://developers.google.com/webmasters/APIs-Google.html)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "APIs-Google",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Delivers the webhook push notifications developers configure in Google Cloud and Google Workspace APIs, such as Pub/Sub push subscriptions and Google Drive change notifications, as HTTPS POST requests, retrying with exponential backoff for up to several days. It ignores robots.txt.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/apis-user-agent",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS. The fetch is configured or coded by a Google Cloud or Workspace customer, so a verified request proves it came through Google's service on someone's behalf, not who that is. Google notes that some services, such as Pub/Sub push subscriptions, need no proof of domain ownership to target an endpoint.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-appengine",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
+        "snapshot_file": "data/ip-snapshots/google-appengine-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com or gae.googleusercontent.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: fetchers controlled by Google originate from user-triggered-fetchers-google.json (google.com hostnames), and fetches that Google Cloud customers' own code or configuration causes come from user-triggered-fetchers.json (gae.googleusercontent.com). App Engine URL Fetch runs customers' application code, the case Google gives for user-triggered-fetchers.json. The record therefore uses user-triggered-fetchers.json and also accepts both documented hostname masks, so a request from either origin verifies; addresses outside that feed are only rejected when their hostname is under neither. Addresses in user-triggered-fetchers.json spot-checked on 2026-12-05 did not all resolve to gae.googleusercontent.com (some had no working reverse DNS), so for them the feed is the check. The feed is shared by every customer-driven user-triggered fetcher, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google documents two hostname masks for user-triggered fetchers: google-proxy-***-***-***-***.google.com for fetchers Google controls and ***-***-***-***.gae.googleusercontent.com for fetches on behalf of Google Cloud customers. A gae.googleusercontent.com hostname proves only that the request left Google's infrastructure on some customer's behalf, and a google.com hostname only that it came from Google, not which fetcher sent it.",
+        "suffixes": [
+          "*.google.com",
+          "*.gae.googleusercontent.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "AppEngine-Google",
+          "samples": [
+            "AppEngine-Google; (+http://code.google.com/appengine; appid: APPID)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "AppEngine-Google",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Sends the requests that applications on the Google App Engine standard environment make with the URL Fetch service. The token is appended to any custom user agent the app sets, and appid names the App Engine project, so it identifies the platform and the project, not who runs them.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS. The fetch is configured or coded by a Google Cloud or Workspace customer, so a verified request proves it came through Google's service on someone's behalf, not who that is.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-apps-script",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
+        "snapshot_file": "data/ip-snapshots/google-apps-script-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com or gae.googleusercontent.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: fetchers controlled by Google originate from user-triggered-fetchers-google.json (google.com hostnames), and fetches that Google Cloud customers' own code or configuration causes come from user-triggered-fetchers.json (gae.googleusercontent.com). Apps Script runs code its users write, and Google does not say which of the two origins its fetches use. The record therefore uses user-triggered-fetchers.json and also accepts both documented hostname masks, so a request from either origin verifies; addresses outside that feed are only rejected when their hostname is under neither. Addresses in user-triggered-fetchers.json spot-checked on 2026-12-05 did not all resolve to gae.googleusercontent.com (some had no working reverse DNS), so for them the feed is the check. The feed is shared by every customer-driven user-triggered fetcher, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google documents two hostname masks for user-triggered fetchers: google-proxy-***-***-***-***.google.com for fetchers Google controls and ***-***-***-***.gae.googleusercontent.com for fetches on behalf of Google Cloud customers. A gae.googleusercontent.com hostname proves only that the request left Google's infrastructure on some customer's behalf, and a google.com hostname only that it came from Google, not which fetcher sent it.",
+        "suffixes": [
+          "*.google.com",
+          "*.gae.googleusercontent.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-Apps-Script",
+          "samples": [
+            "Mozilla/5.0 (compatible; Google-Apps-Script; beanserver; +https://script.google.com; id: SCRIPT_ID)"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-Apps-Script",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Fetches external URLs and APIs on behalf of user-created Google Apps Script scripts that call the UrlFetchApp service; id names the script.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS. The fetch is configured or coded by a Google Cloud or Workspace customer, so a verified request proves it came through Google's service on someone's behalf, not who that is.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "google-cloud-tasks",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-05",
+        "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
+        "snapshot_file": "data/ip-snapshots/google-cloud-tasks-2026-12-05.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com or gae.googleusercontent.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: fetchers controlled by Google originate from user-triggered-fetchers-google.json (google.com hostnames), and fetches that Google Cloud customers' own code or configuration causes come from user-triggered-fetchers.json (gae.googleusercontent.com). Cloud Tasks sends requests its customers configure, and Google does not say which of the two origins they use. The record therefore uses user-triggered-fetchers.json and also accepts both documented hostname masks, so a request from either origin verifies; addresses outside that feed are only rejected when their hostname is under neither. Addresses in user-triggered-fetchers.json spot-checked on 2026-12-05 did not all resolve to gae.googleusercontent.com (some had no working reverse DNS), so for them the feed is the check. The feed is shared by every customer-driven user-triggered fetcher, not this one alone."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Google documents two hostname masks for user-triggered fetchers: google-proxy-***-***-***-***.google.com for fetchers Google controls and ***-***-***-***.gae.googleusercontent.com for fetches on behalf of Google Cloud customers. A gae.googleusercontent.com hostname proves only that the request left Google's infrastructure on some customer's behalf, and a google.com hostname only that it came from Google, not which fetcher sent it.",
+        "suffixes": [
+          "*.google.com",
+          "*.gae.googleusercontent.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "Google-Cloud-Tasks",
+          "samples": [
+            "Google-Cloud-Tasks"
+          ],
+          "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "Google-Cloud-Tasks",
+    "operator": {
+      "name": "Google",
+      "url": "https://www.google.com"
+    },
+    "purpose": "Dispatches the asynchronous HTTP requests and scheduled webhooks that developers configure in Cloud Tasks HTTP target queues.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS. The fetch is configured or coded by a Google Cloud or Workspace customer, so a verified request proves it came through Google's service on someone's behalf, not who that is.",
+      "tier": "vendor-verified"
+    }
   }
 ]
