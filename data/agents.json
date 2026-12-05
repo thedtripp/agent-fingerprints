@@ -20,7 +20,7 @@
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -31,7 +31,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "GPTBot/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot"
@@ -45,7 +45,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "GPTBot",
     "operator": {
       "name": "OpenAI",
@@ -374,7 +374,7 @@
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -393,7 +393,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "ChatGPT-User/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot"
@@ -407,7 +407,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "ChatGPT-User",
     "operator": {
       "name": "OpenAI",
@@ -453,7 +453,7 @@
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -464,10 +464,11 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "OAI-SearchBot/\\d+\\.\\d+",
           "samples": [
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot"
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; robots.txt; +https://openai.com/searchbot"
           ],
           "source": "https://developers.openai.com/api/docs/bots"
         }
@@ -478,7 +479,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "OAI-SearchBot",
     "operator": {
       "name": "OpenAI",
@@ -809,7 +810,7 @@
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -820,7 +821,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "OAI-AdsBot/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot"
@@ -834,7 +835,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "OAI-AdsBot",
     "operator": {
       "name": "OpenAI",
@@ -2835,9 +2836,9 @@
       },
       "ip_ranges": {
         "checked_on": "2026-12-05",
-        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
+        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
         "snapshot_file": "data/ip-snapshots/meta-externalagent-2026-12-05.json",
-        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, including routes only a few RIS peers see (min_peers_seeing=1), standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
       },
       "mcp": null,
       "rdns": {
@@ -2855,7 +2856,7 @@
           "last_verified": "2026-12-05",
           "pattern": "meta-externalagent/\\d+\\.\\d+",
           "samples": [
-            "meta-externalagent/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+            "meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)",
             "meta-externalagent/1.1"
           ],
           "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
@@ -2881,7 +2882,8 @@
     "sources": [
       "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
       "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
-      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
+      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
+      "https://github.com/monperrus/crawler-user-agents/blob/34c219c0709b26ad2f313dd52e6dfac7cc3b5501/crawler-user-agents.json"
     ],
     "status": "active",
     "verification": {
@@ -2907,9 +2909,9 @@
       },
       "ip_ranges": {
         "checked_on": "2026-12-05",
-        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
+        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
         "snapshot_file": "data/ip-snapshots/meta-externalfetcher-2026-12-05.json",
-        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, including routes only a few RIS peers see (min_peers_seeing=1), standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
       },
       "mcp": null,
       "rdns": {
@@ -2927,7 +2929,7 @@
           "last_verified": "2026-12-05",
           "pattern": "meta-externalfetcher/\\d+\\.\\d+",
           "samples": [
-            "meta-externalfetcher/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+            "meta-externalfetcher/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)",
             "meta-externalfetcher/1.1"
           ],
           "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
@@ -2953,7 +2955,8 @@
     "sources": [
       "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
       "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
-      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
+      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
+      "https://github.com/monperrus/crawler-user-agents/blob/34c219c0709b26ad2f313dd52e6dfac7cc3b5501/crawler-user-agents.json"
     ],
     "status": "active",
     "verification": {
@@ -2979,9 +2982,9 @@
       },
       "ip_ranges": {
         "checked_on": "2026-12-05",
-        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
+        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
         "snapshot_file": "data/ip-snapshots/meta-webindexer-2026-12-05.json",
-        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, including routes only a few RIS peers see (min_peers_seeing=1), standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
       },
       "mcp": null,
       "rdns": {
@@ -2999,7 +3002,7 @@
           "last_verified": "2026-12-05",
           "pattern": "meta-webindexer/\\d+\\.\\d+",
           "samples": [
-            "meta-webindexer/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+            "meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)",
             "meta-webindexer/1.1"
           ],
           "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
@@ -3025,7 +3028,8 @@
     "sources": [
       "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
       "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
-      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
+      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
+      "https://github.com/monperrus/crawler-user-agents/blob/34c219c0709b26ad2f313dd52e6dfac7cc3b5501/crawler-user-agents.json"
     ],
     "status": "active",
     "verification": {
@@ -3051,9 +3055,9 @@
       },
       "ip_ranges": {
         "checked_on": "2026-12-05",
-        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934",
+        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
         "snapshot_file": "data/ip-snapshots/meta-facebookexternalhit-2026-12-05.json",
-        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, including routes only a few RIS peers see (min_peers_seeing=1), standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
       },
       "mcp": null,
       "rdns": {
@@ -3097,7 +3101,7 @@
     "sources": [
       "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
       "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
-      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
+      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1"
     ],
     "status": "active",
     "verification": {
@@ -3246,6 +3250,71 @@
         "ip-feed"
       ],
       "spoofing_notes": "UA is trivially spoofed (Anthropic says other parts of the string change, so match the Claude-Agent token); rely on the IP feed.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "browser-agent",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-05",
+    "id": "openai-chatgpt-agent",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [
+          "Signature",
+          "Signature-Input",
+          "Signature-Agent"
+        ],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "OpenAI publishes no IP list for its cloud browser; verify signed requests with Web Bot Auth instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by Web Bot Auth.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [],
+      "web_bot_auth": {
+        "key_directory": "https://chatgpt.com/.well-known/http-message-signatures-directory",
+        "signature_agent": "https://chatgpt.com",
+        "signs_requests": true
+      }
+    },
+    "last_verified": "2026-12-05",
+    "name": "ChatGPT Agent",
+    "operator": {
+      "name": "OpenAI",
+      "url": "https://openai.com"
+    },
+    "purpose": "ChatGPT's cloud browser (ChatGPT agent): a browser on a computer in the cloud that ChatGPT uses to read pages, click buttons and fill in forms on a user's behalf, including on sites where the user signs in. OpenAI says it is separate from its web crawlers.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://developers.openai.com/commerce/agent-access",
+      "https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt",
+      "https://chatgpt.com/.well-known/http-message-signatures-directory"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "web-bot-auth"
+      ],
+      "spoofing_notes": "OpenAI documents no user-agent string and no IP list for the cloud browser. A signed request carries Signature, Signature-Input and Signature-Agent: \"https://chatgpt.com\" (with the quotation marks); verify the signature against the key directory per RFC 9421. OpenAI does not sign every request by default (sites can ask webbotauth-inbox@openai.com for consistent signing), so an unsigned request is unverified rather than refuted.",
       "tier": "vendor-verified"
     }
   },
