@@ -205,7 +205,8 @@ class PrefixDrop(unittest.TestCase):
         urls[gpt["feed_url"]] = json.dumps(gptbot_feed).encode()
         out = io.StringIO()
         with mock.patch.multiple(snap, ROOT=repo.root, DATA_PATH=repo.root / "data" / "agents.json",
-                                 SNAP_DIR=repo.root / "data" / "ip-snapshots", fetch=urls.__getitem__), \
+                                 SNAP_DIR=repo.root / "data" / "ip-snapshots",
+                                 HISTORY_PATH=repo.root / "data" / "ip-history.json", fetch=urls.__getitem__), \
                 mock.patch("sys.argv", ["snapshot_feeds.py", "--date", "2099-01-01", *argv]), \
                 redirect_stdout(out):
             code = snap.main()
@@ -250,12 +251,15 @@ class FeedHistory(unittest.TestCase):
                        if ((r.get("identity") or {}).get("ip_ranges") or {}).get("snapshot_file")}
             changed = "openai-gptbot"
             gptbot_url = next(r for r in repo.records() if r["id"] == changed)["identity"]["ip_ranges"]["feed_url"]
-            new_body = json.dumps({"prefixes": [{"ipv4Prefix": "192.0.2.0/24"}]}).encode()
             by_url = {}
             for r in repo.records():
                 ip = (r.get("identity") or {}).get("ip_ranges") or {}
                 if ip.get("feed_url"):
                     by_url.setdefault(ip["feed_url"], (repo.root / ip["snapshot_file"]).read_bytes())
+            # The feed gains a prefix (losing most of them would trip the drop guard).
+            grown = json.loads(by_url[gptbot_url])
+            grown["prefixes"].append({"ipv4Prefix": "192.0.2.0/24"})
+            new_body = json.dumps(grown).encode()
 
             def bodies(url):
                 return new_body if url == gptbot_url else by_url[url]
