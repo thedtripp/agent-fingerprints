@@ -8,7 +8,9 @@ feed as it was when the record was verified, and so feed drift is visible.
 For each record with a feed_url this tool:
   1. downloads the feed (shared feeds are downloaded once),
   2. checks it parses as JSON (plain, embedded in an HTML page, or a RIPEstat
-     announced-prefixes response) and contains CIDR prefixes,
+     announced-prefixes response) or as a SAIL file (TOML; the record's
+     ip_ranges.feed_service names the service to read), and contains CIDR
+     prefixes,
   3. compares its prefix set with the record's current snapshot_file,
   4. when the prefixes differ (or the snapshot is missing), writes
      data/ip-snapshots/<record-id>-<date>.json and points snapshot_file at it,
@@ -37,6 +39,7 @@ import ipaddress
 import json
 import re
 import sys
+import tomllib
 import urllib.request
 from pathlib import Path
 
@@ -97,15 +100,200 @@ def _ripestat_document(doc):
     }
 
 
-def _feed_document(body):
+SAIL_SCHEMA_PREFIX = "draft-kelley-webbotauth-sail"
+SAIL_MAX_OCTETS = 524288
+SAIL_MAX_EXPIRES_AFTER = 2592000
+SAIL_IDENTIFIER = re.compile(r"[!#$%&'*+\-.^_`|~0-9A-Za-z]{1,128}")
+# Address space a SAIL prefix must not overlap (draft section 4.4.2) beyond
+# what ipaddress reports as not global: transition mechanisms, shared anycast
+# and IPv4-embedding IPv6 blocks.
+SAIL_FORBIDDEN = [ipaddress.ip_network(n) for n in (
+    "192.88.99.0/24", "192.31.196.0/24", "192.175.48.0/24", "192.52.193.0/24",
+    "2002::/16", "2001::/32", "64:ff9b::/96", "2001:4:112::/48", "2620:4f:8000::/48",
+    "2001:3::/32", "::ffff:0:0/96", "::/96")]
+
+
+def _sail_prefix(text, version):
+    """Parse one SAIL prefix (CIDR or bare address) of the given IP version."""
+    if not isinstance(text, str) or "-" in text or "," in text or " " in text.strip():
+        raise ValueError(f"SAIL prefix {text!r} is not an address or CIDR")
+    try:
+        net = ipaddress.ip_network(text, strict=False)  # host bits are cleared, as the draft requires
+    except ValueError as exc:
+        raise ValueError(f"SAIL prefix {text!r} is not an address or CIDR: {exc}") from None
+    if net.version != version:
+        raise ValueError(f"SAIL prefix {text!r} is listed under the wrong address family")
+    first, last = net.network_address, net.broadcast_address
+    if (not first.is_global or not last.is_global or net.is_multicast
+            or any(net.overlaps(bad) for bad in SAIL_FORBIDDEN if bad.version == version)):
+        raise ValueError(f"SAIL prefix {text!r} is outside globally reachable unicast space")
+    return net
+
+
+def _sail_prefixes(table):
+    nets = []
+    for key, version in (("ipv4_prefixes", 4), ("ipv6_prefixes", 6)):
+        values = table.get(key) or []
+        if not isinstance(values, list):
+            raise ValueError(f"SAIL {key} is not an array")
+        nets.extend(_sail_prefix(v, version) for v in values)
+    return nets
+
+
+def _sail_identifier(value, what):
+    if not isinstance(value, str) or not SAIL_IDENTIFIER.fullmatch(value):
+        raise ValueError(f"SAIL {what} {value!r} is not a valid identifier")
+    return value.lower()  # identifiers compare ASCII-case-insensitively
+
+
+def _sail_document(text, service=None):
+    """Convert a SAIL document to the snapshot format for one of its services.
+
+    SAIL (draft-kelley-webbotauth-sail-00, "Source Address Identity List") is
+    a TOML document served at /.well-known/sail; Anthropic serves one at
+    https://claude.com/.well-known/sail. It names prefix sets ([[prefix_sets]]
+    with ipv4_prefixes / ipv6_prefixes, CIDRs or bare addresses) and services
+    ([[services]], each naming the prefix sets it sends from and/or listing
+    prefixes directly). One document can describe several services, so the
+    record says which one it is about (ip_ranges.feed_service, compared
+    case-insensitively like every SAIL identifier); a document with a single
+    service needs no name.
+
+    The draft says a consumer must ignore an invalid document in its
+    entirety, so any validity problem raises ValueError (the refresh then
+    fails loudly instead of acting on part of it): oversize or non-UTF-8 text,
+    a missing schema or modified, neither expires nor expires_after, expires
+    not after modified, bad or duplicate identifiers, a dangling prefix-set
+    reference, or a malformed, wrong-family or non-global prefix (the
+    non-global check uses the ipaddress module's view of the IANA
+    special-purpose registries plus the blocks the draft names).
+
+    The service's prefixes are resolved as the draft's section 4.4.3 says: an
+    address belongs to the service only if the service is among the services
+    of the longest listed prefix containing it, so a more specific prefix
+    carved out of the service's range for another service (or for no
+    service) is removed. The snapshot keeps the document's schema, its
+    modification time, the service's canonical name, its exhaustive flag,
+    the named prefix sets it references, and the resolved prefixes as CIDRs,
+    collapsed, sorted and keyed ipv4Prefix / ipv6Prefix like the vendor
+    feeds, so every consumer reads it unchanged.
+
+    Returns None when text is not a SAIL document.
+    """
+    raw = text.encode("utf-8", "surrogatepass") if isinstance(text, str) else text
+    if isinstance(text, bytes):
+        try:
+            text = text.decode("utf-8")
+        except UnicodeDecodeError:
+            return None
+    try:
+        doc = tomllib.loads(text)
+    except (tomllib.TOMLDecodeError, TypeError):
+        return None
+    schema = doc.get("schema")
+    if not (isinstance(schema, str) and schema.startswith(SAIL_SCHEMA_PREFIX)):
+        return None
+    if len(raw) > SAIL_MAX_OCTETS:
+        raise ValueError(f"SAIL document is larger than {SAIL_MAX_OCTETS} octets")
+    modified = doc.get("modified")
+    if not isinstance(modified, datetime.datetime) or modified.tzinfo is None:
+        raise ValueError("SAIL document has no modified offset date-time")
+    expires, expires_after = doc.get("expires"), doc.get("expires_after")
+    if expires is None and expires_after is None:
+        raise ValueError("SAIL document has neither expires nor expires_after")
+    if expires is not None:
+        if not isinstance(expires, datetime.datetime) or expires.tzinfo is None:
+            raise ValueError("SAIL expires is not an offset date-time")
+        if expires <= modified:
+            raise ValueError("SAIL expires is not later than modified")
+    if expires_after is not None and (isinstance(expires_after, bool) or not isinstance(expires_after, int)
+                                      or expires_after < 0):
+        raise ValueError("SAIL expires_after is not a non-negative integer")
+
+    sets = {}
+    for entry in doc.get("prefix_sets") or []:
+        key = _sail_identifier(entry.get("name"), "prefix set name")
+        if key in sets:
+            raise ValueError(f"SAIL prefix set name {entry.get('name')!r} is duplicated")
+        sets[key] = entry
+    services = {}
+    for entry in doc.get("services") or []:
+        key = _sail_identifier(entry.get("name"), "service name")
+        if key in services:
+            raise ValueError(f"SAIL service name {entry.get('name')!r} is duplicated")
+        services[key] = entry
+
+    # Resolve every prefix to the set of services that send from it (4.4.3).
+    resolved = {}
+    referenced = set()
+    for skey, entry in services.items():
+        for ref in entry.get("prefix_sets") or []:
+            rkey = _sail_identifier(ref, "prefix set reference")
+            if rkey not in sets:
+                raise ValueError(f"SAIL service {entry['name']!r} names a missing prefix set {ref!r}")
+            referenced.add(rkey)
+            for net in _sail_prefixes(sets[rkey]):
+                resolved.setdefault(net, set()).add(skey)
+        for net in _sail_prefixes(entry):
+            resolved.setdefault(net, set()).add(skey)
+    for rkey, entry in sets.items():
+        prefixes = _sail_prefixes(entry)  # every prefix is validated, used or not
+        if rkey not in referenced and entry.get("exclusive"):
+            for net in prefixes:
+                resolved.setdefault(net, set())
+
+    if service is None:
+        if len(services) != 1:
+            raise ValueError(f"SAIL document lists {len(services)} services; the record must name one "
+                             "in ip_ranges.feed_service")
+        skey = next(iter(services))
+    else:
+        skey = service.lower()
+        if skey not in services:
+            raise ValueError(f"SAIL document has no service {service!r} "
+                             f"(it has {sorted(s['name'] for s in services.values())})")
+    entry = services[skey]
+
+    mine = []
+    for net, owners in resolved.items():
+        if skey not in owners:
+            continue
+        pieces = [net]
+        for other, other_owners in resolved.items():
+            if skey in other_owners or other.version != net.version or other.prefixlen <= net.prefixlen:
+                continue
+            next_pieces = []
+            for piece in pieces:
+                if other.subnet_of(piece):
+                    next_pieces.extend(piece.address_exclude(other))
+                else:
+                    next_pieces.append(piece)
+            pieces = next_pieces
+        mine.extend(pieces)
+    ordered = []
+    for version in (4, 6):
+        ordered.extend(sorted(ipaddress.collapse_addresses(n for n in mine if n.version == version)))
+    return {
+        "creationTime": modified.isoformat(),
+        "source": "SAIL",
+        "schema": schema,
+        "service": entry["name"],
+        "exhaustive": entry.get("exhaustive"),
+        "prefix_sets": list(entry.get("prefix_sets") or []),
+        "prefixes": [{("ipv4Prefix" if n.version == 4 else "ipv6Prefix"): str(n)} for n in ordered],
+    }
+
+
+def _feed_document(body, service=None):
     """Parse a feed body as JSON, returning (document, stored text).
 
     Most feeds are plain JSON. Amazon publishes its lists as JSON embedded
     in <pre><code> blocks inside HTML documentation pages; for those, the
     stored text is the extracted JSON, so a snapshot holds the list itself,
-    not the page around it. A RIPEstat announced-prefixes response is
-    converted to the vendor-feed shape (see _ripestat_document); the stored
-    text is the converted document.
+    not the page around it. A RIPEstat announced-prefixes response and a SAIL
+    file are converted to the vendor-feed shape (see _ripestat_document and
+    _sail_document); the stored text is the converted document. service
+    selects the service of a SAIL file and is ignored for every other format.
     """
     try:
         doc = json.loads(body)
@@ -117,6 +305,9 @@ def _feed_document(body):
             return converted, json.dumps(converted, indent=2) + "\n"
         return doc, None
     text = body.decode("utf-8", "replace") if isinstance(body, bytes) else body
+    converted = _sail_document(text, service)
+    if converted is not None:
+        return converted, json.dumps(converted, indent=2) + "\n"
     for block in re.findall(r"<pre[^>]*>\s*<code[^>]*>(.*?)</code>\s*</pre>",
                             text, re.DOTALL | re.IGNORECASE):
         candidate = html.unescape(block).strip()
@@ -127,17 +318,17 @@ def _feed_document(body):
     raise ValueError("feed is not JSON and holds no embedded JSON block")
 
 
-def stored_body(body):
+def stored_body(body, service=None):
     """Return the bytes to save as the snapshot for a fetched feed body."""
-    _, stored = _feed_document(body)
+    _, stored = _feed_document(body, service)
     if stored is not None:
         return stored.encode()
     return body if isinstance(body, bytes) else body.encode()
 
 
-def prefixes_of(body):
+def prefixes_of(body, service=None):
     """Return the set of CIDR strings in a feed body (raises ValueError if none)."""
-    doc, _ = _feed_document(body)
+    doc, _ = _feed_document(body, service)
     found = set()
     for item in doc.get("prefixes", []) if isinstance(doc, dict) else []:
         for key in ("ipv4Prefix", "ipv6Prefix", "ip_prefix"):
@@ -214,11 +405,12 @@ def main():
         if not url:
             continue
         rid = rec["id"]
+        service = ip.get("feed_service")
         try:
             if url not in cache:
-                body = fetch(url)
-                cache[url] = (stored_body(body), prefixes_of(body))
-            body, current = cache[url]
+                cache[url] = fetch(url)
+            raw = cache[url]
+            body, current = stored_body(raw, service), prefixes_of(raw, service)
         except Exception as exc:  # network, JSON, or empty-feed problems
             failures.append(f"{rid}: {url}: {exc}")
             print(f"{rid}: FETCH FAILED ({exc})")
