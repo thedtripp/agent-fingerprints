@@ -228,13 +228,13 @@
       },
       "ip_ranges": {
         "checked_on": "2026-12-04",
-        "feed_url": "https://perplexity.ai/perplexitybot.json",
+        "feed_url": "https://www.perplexity.ai/perplexitybot.json",
         "snapshot_file": "data/ip-snapshots/perplexity-perplexitybot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -245,7 +245,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "PerplexityBot/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)"
@@ -259,20 +259,20 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "PerplexityBot",
     "operator": {
       "name": "Perplexity",
       "url": "https://perplexity.ai"
     },
-    "purpose": "Crawls web content to build the search index for Perplexity's AI search product.",
+    "purpose": "Crawls web content to surface and link websites in Perplexity's search results. Perplexity says it is not used to crawl content for AI foundation models.",
     "robots": {
       "control_token": "PerplexityBot",
       "honors_robots_txt": true
     },
     "sources": [
       "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
-      "https://perplexity.ai/perplexitybot.json"
+      "https://www.perplexity.ai/perplexitybot.json"
     ],
     "status": "active",
     "verification": {
@@ -298,13 +298,13 @@
       },
       "ip_ranges": {
         "checked_on": "2026-12-04",
-        "feed_url": "https://perplexity.ai/perplexity-user.json",
+        "feed_url": "https://www.perplexity.ai/perplexity-user.json",
         "snapshot_file": "data/ip-snapshots/perplexity-perplexity-user-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
       },
       "mcp": null,
       "rdns": {
-        "notes": "The operator's documentation (checked 2026-11-28) publishes no reverse-DNS rule for this agent; verify by IP feed.",
+        "notes": "The operator's documentation (checked 2026-12-05) publishes no reverse-DNS rule for this agent; verify by IP feed.",
         "suffixes": []
       },
       "tls": {
@@ -315,7 +315,7 @@
       },
       "user_agents": [
         {
-          "last_verified": "2026-11-28",
+          "last_verified": "2026-12-05",
           "pattern": "Perplexity-User/\\d+\\.\\d+",
           "samples": [
             "Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)"
@@ -329,20 +329,20 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-28",
+    "last_verified": "2026-12-05",
     "name": "Perplexity-User",
     "operator": {
       "name": "Perplexity",
       "url": "https://perplexity.ai"
     },
-    "purpose": "Fetches pages in response to user queries in Perplexity.",
+    "purpose": "Fetches pages when Perplexity users ask a question, to help answer it and link the page in the response. Not used for web crawling or to collect content for training AI foundation models. Perplexity says it generally ignores robots.txt because the fetch is user-requested.",
     "robots": {
       "control_token": "Perplexity-User",
       "honors_robots_txt": false
     },
     "sources": [
       "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
-      "https://perplexity.ai/perplexity-user.json"
+      "https://www.perplexity.ai/perplexity-user.json"
     ],
     "status": "active",
     "verification": {
