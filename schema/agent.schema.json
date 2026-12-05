@@ -163,6 +163,13 @@
                 "null"
               ]
             },
+            "feed_service": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "For a feed that describes several services (a SAIL file), the service whose prefixes this record uses. tools/snapshot_feeds.py reads only that service's prefix sets."
+            },
             "checked_on": {
               "type": [
                 "string",
