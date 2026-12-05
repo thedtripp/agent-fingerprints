@@ -1,0 +1,174 @@
+name: Refresh IP feeds
+
+# Weekly: fetch every vendor IP feed, rebuild docs/, run the same checks as
+# ci.yml, and open (or update) one pull request with the result. Nothing is
+# pushed to main: the owner reviews and merges the pull request.
+#
+# A feed that cannot be fetched or parsed fails this workflow (GitHub emails
+# the owner) and no pull request is opened, so a refresh never silently drops
+# or skips a feed.
+#
+# Pull requests opened with GITHUB_TOKEN do not trigger other workflows, so
+# ci.yml does not run on them; this job runs its checks itself.
+on:
+  schedule:
+    - cron: "23 5 * * 1" # Mondays 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-feeds
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+
+      - name: Fetch vendor IP feeds
+        run: |
+          set -o pipefail
+          today="$(date -u +%Y-%m-%d)"
+          echo "DATE=${today}" >> "$GITHUB_ENV"
+          # snapshot_feeds.py exits 1 if any feed could not be fetched or
+          # parsed (and prints "<id>: FETCH FAILED (...)" for it). Retry twice
+          # for transient network errors; a re-run is idempotent.
+          ok=false
+          for attempt in 1 2 3; do
+            if python3 tools/snapshot_feeds.py --date "$today" 2>&1 | tee "$RUNNER_TEMP/snapshot.log"; then
+              ok=true
+              break
+            fi
+            [ "$attempt" = 3 ] || { echo "Attempt ${attempt} failed; retrying in 60s"; sleep 60; }
+          done
+          if [ "$ok" != true ]; then
+            failed="$(grep 'FETCH FAILED' "$RUNNER_TEMP/snapshot.log" || true)"
+            [ -n "$failed" ] || failed="tools/snapshot_feeds.py failed without naming a feed; see the log above"
+            while IFS= read -r line; do
+              echo "::error title=IP feed refresh failed::$line"
+            done <<< "$failed"
+            {
+              echo "## IP feed refresh failed"
+              echo
+              echo "No pull request was opened. Feeds that could not be fetched or parsed:"
+              echo
+              while IFS= read -r line; do echo "- $line"; done <<< "$failed"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: Rebuild docs
+        run: |
+          python3 tools/build_preview.py
+          python3 tools/build_agentdex.py
+
+      - name: Validate the dataset
+        run: python3 tools/validate.py
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Pages are up to date with the data
+        run: |
+          # Same check as ci.yml, on the refreshed tree: rebuilding again must
+          # not change docs/.
+          git add -A docs/
+          python3 tools/build_preview.py
+          python3 tools/build_agentdex.py
+          git diff --exit-code docs/ || (echo "docs/ is not reproducible from the refreshed data" && exit 1)
+
+      - name: Summarize changes
+        id: summary
+        run: |
+          git add -A data/ docs/
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing changed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          python3 - "$RUNNER_TEMP/body.md" <<'PY'
+          import json, subprocess, sys
+          sys.path.insert(0, "tools")
+          from snapshot_feeds import prefixes_of
+
+          def show(path):
+              return subprocess.run(["git", "show", f"HEAD:{path}"], capture_output=True, check=True).stdout
+
+          old = {r["id"]: r for r in json.loads(show("data/agents.json"))}
+          new = json.load(open("data/agents.json"))
+          drift, confirmed = [], []
+          for rec in new:
+              ip = (rec.get("identity") or {}).get("ip_ranges") or {}
+              if not ip.get("feed_url"):
+                  continue
+              rid = rec["id"]
+              before = ((old.get(rid, {}).get("identity") or {}).get("ip_ranges") or {})
+              if ip.get("snapshot_file") != before.get("snapshot_file"):
+                  now = prefixes_of(open(ip["snapshot_file"], "rb").read())
+                  try:
+                      was = prefixes_of(show(before["snapshot_file"]))
+                      drift.append(f"- `{rid}`: +{len(now - was)} / -{len(was - now)} prefixes "
+                                   f"({len(now)} now), `{ip['snapshot_file']}`")
+                  except Exception:
+                      drift.append(f"- `{rid}`: new snapshot ({len(now)} prefixes), `{ip['snapshot_file']}`")
+              elif ip.get("checked_on") != before.get("checked_on"):
+                  confirmed.append(f"`{rid}`")
+
+          lines = ["Weekly refresh of the vendor IP feeds by `.github/workflows/refresh-feeds.yml`.", ""]
+          if drift:
+              lines += ["### Feeds whose prefixes changed", ""] + drift + [""]
+          else:
+              lines += ["No feed changed its prefixes.", ""]
+          if confirmed:
+              lines += ["### Re-confirmed unchanged (only `checked_on` moved)", "", ", ".join(confirmed), ""]
+          lines += [
+              "Every feed was fetched successfully. `tools/validate.py`, the unit tests and the "
+              "docs rebuild check passed in the workflow run (CI does not run on pull requests "
+              "opened by GitHub Actions).",
+              "",
+              "Merging updates main and the Pages site. Then the API repo's weekly dataset sync "
+              "picks it up.",
+          ]
+          open(sys.argv[1], "w").write("\n".join(lines) + "\n")
+          PY
+          cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the pull request
+        if: steps.summary.outputs.changed == 'true'
+        run: |
+          branch="feeds/refresh-${DATE}"
+          title="Refresh vendor IP feeds (${DATE})"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -q -m "$title"
+          # The branch belongs to this workflow; a same-day re-run replaces it.
+          git push --force origin "$branch"
+
+          existing="$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh pr edit "$existing" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+            pr="$existing"
+          else
+            url="$(gh pr create --base main --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/body.md")"
+            pr="${url##*/}"
+          fi
+          echo "Pull request: #${pr}" >> "$GITHUB_STEP_SUMMARY"
+
+          # Close earlier refresh pull requests this one supersedes.
+          gh pr list --base main --state open --limit 100 --json number,headRefName \
+            --jq '.[] | select(.headRefName | startswith("feeds/refresh-")) | .number' |
+          while read -r num; do
+            [ "$num" = "$pr" ] && continue
+            gh pr close "$num" --delete-branch --comment "Superseded by #${pr}."
+          done
