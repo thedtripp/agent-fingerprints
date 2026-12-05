@@ -20,8 +20,9 @@ claim (a published IP feed with a snapshot, rDNS suffixes, Web Bot Auth, or a
 captured TLS fingerprint). Control-token records never send traffic, so a
 source and a tier are enough.
 
-Records the census does not list (the harness's HTTP clients and SDKs) are not
-counted in the progress figure; the page reports them separately.
+Records the census does not list (the harness's HTTP clients and SDKs, and
+vendor crawlers that are not AI agents) are not counted in the progress
+figure; the page reports them separately.
 
 Usage: python3 tools/build_agentdex.py   (writes docs/agentdex.html and docs/badge-caught.svg)
 """
@@ -275,7 +276,7 @@ dataset holds a complete, sourced record for it. Caught counts as seen, and both
 
 <footer class="page">The census ({total} agents) is seeded from the MIT-licensed
 <a href="https://github.com/ai-robots-txt/ai.robots.txt">ai.robots.txt</a> list; a census entry says an agent is reported to exist and is not
-evidence about it. {outside} of the dataset's {total_records} records are not in the census (the harness's HTTP clients and AI SDKs) and are not counted above.
+evidence about it. {outside} of the dataset's {total_records} records are not in the census (the harness's HTTP clients and AI SDKs, and vendor crawlers and fetchers that are not AI agents) and are not counted above.
 Logos are monochrome marks from <a href="https://simpleicons.org">Simple Icons</a> (CC0), shown only to identify each operator; the marks belong to their owners. Generated from <code>data/census.json</code>, <code>data/agents.json</code> and <code>data/sightings.json</code> by <code>tools/build_agentdex.py</code>.</footer>
 </div>
 <script>{JS}</script>
