@@ -2,6 +2,7 @@ import io
 
 
 import ipaddress
+import datetime
 import json
 import unittest
 from contextlib import redirect_stdout
@@ -287,18 +288,26 @@ class FeedHistory(unittest.TestCase):
             def bodies(url):
                 return new_body if url == gptbot_url else by_url[url]
 
-            hist = self.run_refresh(repo.root, bodies, "2026-12-11")
+            # Expectations come from the copied dataset, not from fixed dates,
+            # because the real history grows every time the feeds are refreshed
+            # (the refresh workflow runs these tests after confirming them).
+            before = json.loads((repo.root / "data" / "ip-history.json").read_text())["feeds"]
+            latest = max(d for entries in before.values() for e in entries for d in e["confirmed"])
+            run = (datetime.date.fromisoformat(latest) + datetime.timedelta(days=7)).isoformat()
+
+            hist = self.run_refresh(repo.root, bodies, run)
             g = hist["feeds"][changed]
-            self.assertEqual([e["file"] for e in g], [current[changed], "data/ip-snapshots/openai-gptbot-2026-12-11.json"])
-            self.assertEqual(g[-1]["confirmed"], ["2026-12-11"])
-            self.assertEqual(g[0]["confirmed"][-1], "2026-12-04")
+            self.assertEqual([e["file"] for e in g],
+                             [e["file"] for e in before[changed]] + [f"data/ip-snapshots/openai-gptbot-{run}.json"])
+            self.assertEqual(g[-1]["confirmed"], [run])
+            self.assertEqual(g[:-1], before[changed], "earlier entries must not change")
             self.assertTrue((repo.root / current[changed]).exists(), "the old snapshot must be kept")
             c = hist["feeds"]["anthropic-claudebot"]
-            self.assertEqual(len(c), 1)
-            self.assertEqual(c[0]["confirmed"][-1], "2026-12-11")
+            self.assertEqual(len(c), len(before["anthropic-claudebot"]))
+            self.assertEqual(c[-1]["confirmed"][-1], run)
 
             # A second run the same day changes nothing; the tree still validates.
-            again = self.run_refresh(repo.root, bodies, "2026-12-11")
+            again = self.run_refresh(repo.root, bodies, run)
             self.assertEqual(again, hist)
             import validate
             failures, _, _ = validate.check(repo.root)
