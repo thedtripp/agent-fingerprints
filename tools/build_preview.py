@@ -232,6 +232,7 @@ code{font-family:ui-monospace,"SF Mono",SFMono-Regular,Consolas,Menlo,monospace;
 .ua .sample{font-family:ui-monospace,"SF Mono",SFMono-Regular,Consolas,Menlo,monospace;
   font-size:12.5px;color:var(--muted);word-break:break-all;margin-top:8px}
 .ua .src{font-size:12.5px;color:var(--muted);margin-top:8px;word-break:break-all}
+.ua .excl{font-size:12.5px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);word-break:break-word}
 dl.fields{display:grid;grid-template-columns:180px 1fr;gap:7px 18px;margin:0}
 dl.fields dt{color:var(--muted);font-size:13.5px;font-weight:600}
 dl.fields dd{margin:0;word-break:break-word}
@@ -303,9 +304,14 @@ def render_ua_entry(entry, show_source=True):
             bits.append(f"verified {esc(entry['last_verified'])}")
         if bits:
             src_html = f'<div class="src">{" &middot; ".join(bits)}</div>'
+    excl_html = "".join(
+        f'<div class="excl">Not this agent: <code>{esc(ex.get("pattern"))}</code> '
+        f'&middot; {esc(ex.get("reason"))} &middot; Source: {linkify(ex.get("source"))}</div>'
+        for ex in entry.get("excludes") or []
+    )
     return (
         f'<div class="ua"><code class="pattern">{esc(entry.get("pattern"))}</code>'
-        f"{sample_html}{src_html}</div>"
+        f"{sample_html}{src_html}{excl_html}</div>"
     )
 
 

@@ -10,6 +10,9 @@ Failing checks (exit code 1):
   4. Record ids are unique and every record has at least one source.
   5. Every user_agents pattern compiles and matches each of its own samples,
      and has at least one sample (an empty list would make the check vacuous).
+     Every user_agents[].excludes pattern compiles, uses only RE2 syntax (no
+     lookarounds or backreferences, so the Go API can use it), and matches
+     none of the record's own samples (case-insensitively, as it is applied).
   6. A record with ip_ranges.feed_url has a snapshot_file that exists, parses,
      and holds at least one CIDR prefix.
   7. A vendor-verified record names at least one verification method.
@@ -37,6 +40,45 @@ from jsonschema import Draft202012Validator
 
 STALE_DAYS = 90
 PREFIX_KEYS = ("ipv4Prefix", "ipv6Prefix", "ip_prefix", "ipv6_prefix")
+
+# Group openers Python accepts and RE2 (Go's regexp) rejects: lookahead,
+# lookbehind, atomic groups, conditionals and named backreferences.
+NON_RE2_GROUPS = ("(?=", "(?!", "(?<=", "(?<!", "(?>", "(?(", "(?P=")
+
+
+def non_re2(pattern):
+    """Return the first construct in pattern that RE2 does not support, or None.
+
+    Scans the pattern token by token, so escaped characters ("\\(?=") and
+    character classes ("[(?=]") are not mistaken for groups, and a literal
+    backslash ("\\\\1") is not mistaken for a backreference.
+    """
+    i, n = 0, len(pattern)
+    while i < n:
+        c = pattern[i]
+        if c == "\\":
+            if pattern[i + 1:i + 2] in tuple("123456789"):
+                return pattern[i:i + 2]
+            if pattern[i + 1:i + 3] in ("g<", "k<"):
+                return pattern[i:i + 3]
+            i += 2
+        elif c == "[":
+            i += 1
+            if pattern[i:i + 1] == "^":
+                i += 1
+            if pattern[i:i + 1] == "]":
+                i += 1
+            while i < n and pattern[i] != "]":
+                i += 2 if pattern[i] == "\\" else 1
+            i += 1
+        elif c == "(":
+            for opener in NON_RE2_GROUPS:
+                if pattern.startswith(opener, i):
+                    return opener
+            i += 1
+        else:
+            i += 1
+    return None
 
 
 def has_prefixes(path):
@@ -101,6 +143,24 @@ def check(root: Path, today=None):
             for sample in ua.get("samples") or []:
                 if not compiled.search(sample):
                     failures.append(f"{rid}: pattern {pattern!r} does not match its sample {sample!r}")
+
+        own_samples = [s for ua in identity.get("user_agents") or [] for s in ua.get("samples") or []]
+        for ua in identity.get("user_agents") or []:
+            for exclude in ua.get("excludes") or []:
+                pattern = exclude.get("pattern", "") if isinstance(exclude, dict) else ""
+                try:
+                    compiled = re.compile(pattern, re.IGNORECASE)
+                except re.error as exc:
+                    failures.append(f"{rid}: exclude pattern does not compile: {pattern!r} ({exc})")
+                    continue
+                construct = non_re2(pattern)
+                if construct:
+                    failures.append(f"{rid}: exclude pattern {pattern!r} uses {construct!r}, "
+                                    "which RE2 (the Go API's regex engine) does not support")
+                for sample in own_samples:
+                    if compiled.search(sample):
+                        failures.append(f"{rid}: exclude pattern {pattern!r} matches the record's own "
+                                        f"sample {sample!r}")
 
         ip = identity.get("ip_ranges") or {}
         if ip.get("feed_url"):

@@ -8,6 +8,36 @@
     "userAgent": {
       "additionalProperties": true,
       "properties": {
+        "excludes": {
+          "description": "User agents that match pattern but are not this agent. A user agent matching any entry's pattern is not this agent, whatever pattern says. Use it for clients known to borrow this agent's token. Optional.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "pattern": {
+                "description": "Regex, matched case-insensitively like the entry's pattern. Must be RE2-compatible (no lookarounds or backreferences) so every consumer can use it, and must not match any of the record's own samples.",
+                "minLength": 1,
+                "type": "string"
+              },
+              "reason": {
+                "description": "What sends user agents matching this pattern and why it is not this agent.",
+                "minLength": 1,
+                "type": "string"
+              },
+              "source": {
+                "description": "URL of the evidence, or \"observed\" for traffic measured by this project.",
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "pattern",
+              "reason",
+              "source"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
         "last_verified": {
           "$ref": "#/$defs/date"
         },

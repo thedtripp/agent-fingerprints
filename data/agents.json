@@ -3073,6 +3073,13 @@
       },
       "user_agents": [
         {
+          "excludes": [
+            {
+              "pattern": "Facebot Twitterbot",
+              "reason": "Apple's iMessage link previews send \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_1) AppleWebKit/601.2.4 (KHTML, like Gecko) Version/9.0.1 Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0\", borrowing Meta's and Twitter's crawler tokens so that sites serve them preview tags. The fetch comes from the iMessage user's own device and network, not from Meta, so it arrives from outside Meta's routes without being a spoofed FacebookExternalHit. Meta's own crawler does not send \"Facebot Twitterbot\".",
+              "source": "https://github.com/danbooru/danbooru/blob/5629089480ebdbbf8a5ca7de10a95fa23fd5eedd/test/unit/danbooru_user_agent_test.rb#L164"
+            }
+          ],
           "last_verified": "2026-12-05",
           "pattern": "facebookexternalhit/\\d+\\.\\d+",
           "samples": [
