@@ -6504,5 +6504,238 @@
       "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Microsoft's page prints the mobile variant with a narrow no-break space (U+202F) before 'Mobile Safari'; the sample uses an ordinary space, as a user-agent header is ASCII.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-06",
+    "id": "yandex-yandexadditional",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Yandex does not publish an IP list; its robots use frequently changing addresses in AS13238, AS208722 and AS212066. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Yandex's verification page: all Yandex robots have reverse-DNS hostnames ending in yandex.ru, yandex.net or yandex.com, and the hostname must forward-resolve to the source IP; any other ending is not Yandex. The rule covers every Yandex robot, so it proves the request came from Yandex, not which Yandex robot sent it.",
+        "suffixes": [
+          "*.yandex.ru",
+          "*.yandex.net",
+          "*.yandex.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-06",
+          "pattern": "YandexAdditional/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; YandexAdditional/1.0; +http://yandex.com/bots)"
+          ],
+          "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+        },
+        {
+          "last_verified": "2026-12-06",
+          "pattern": "YandexAdditionalBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; YandexAdditionalBot/1.0; +http://yandex.com/bots)"
+          ],
+          "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-06",
+    "name": "YandexAdditional",
+    "operator": {
+      "name": "Yandex",
+      "url": "https://yandex.com"
+    },
+    "purpose": "Processes robots.txt so that pages a site disallows for it are kept out of the answers of Search with Yandex AI. It applies to pages the main crawler has indexed and makes no indexing requests. Yandex lists it under two names, YandexAdditional and YandexAdditionalBot, and accepts either in robots.txt.",
+    "robots": {
+      "control_token": "YandexAdditionalBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html",
+      "https://yandex.com/support/webmaster/en/yandex-ai"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Yandex's robot table says it does not follow the general rules (User-agent: *) in robots.txt, only rules addressed to it.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-06",
+    "id": "you-youbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [
+          "Signature",
+          "Signature-Input"
+        ],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Not applied as a feed. You.com's YouBot page states in prose that legitimate YouBot requests originate from 68.67.112.0/24, but publishes no machine-readable list, so there is no feed to snapshot or refresh. Verify by Web Bot Auth or FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "You.com's YouBot page: hostnames have the form youbot-{octets-with-hyphens}.search.you.com (for example youbot-68-67-112-106.search.you.com), and a forward lookup of the hostname should resolve back to the connecting IP.",
+        "suffixes": [
+          "*.search.you.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-06",
+          "pattern": "YouBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; YouBot/1.0; +https://docs.you.com/youbot; env:prod) Chrome/X.X.X.X Safari/537.36"
+          ],
+          "source": "https://you.com/docs/youbot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": "https://you.com/.well-known/http-message-signatures-directory",
+        "signature_agent": null,
+        "signs_requests": true
+      }
+    },
+    "last_verified": "2026-12-06",
+    "name": "YouBot",
+    "operator": {
+      "name": "You.com",
+      "url": "https://you.com"
+    },
+    "purpose": "The web crawler that powers the You.com search engine. It discovers and indexes web pages for You.com's search results.",
+    "robots": {
+      "control_token": "YouBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://you.com/docs/youbot",
+      "https://you.com/.well-known/http-message-signatures-directory"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "web-bot-auth",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed. You.com recommends Web Bot Auth: verify the HTTP Message Signature against the Ed25519 keys in its key directory (one key on 2026-12-06). Its page does not give the Signature-Agent header value, so signature_agent is left empty. FCrDNS to search.you.com is the documented fallback. The page's example user agent carries env:prod and a Chrome version placeholder (X.X.X.X).",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-06",
+    "id": "cloudflare-browser-rendering-crawler",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [
+          "cf-brapi-request-id",
+          "cf-biso-devtools",
+          "Signature-Agent",
+          "Signature",
+          "Signature-Input"
+        ],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Cloudflare publishes no IP list for Browser Run; it tells sites to verify requests with Web Bot Auth signatures instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Cloudflare's Browser Run documentation (checked 2026-12-06) publishes no reverse-DNS rule; verify by Web Bot Auth.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-06",
+          "pattern": "CloudflareBrowserRenderingCrawler/\\d+\\.\\d+",
+          "samples": [
+            "CloudflareBrowserRenderingCrawler/1.0"
+          ],
+          "source": "https://developers.cloudflare.com/browser-run/reference/automatic-request-headers/"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": "https://web-bot-auth.cloudflare-browser-rendering-085.workers.dev/.well-known/http-message-signatures-directory",
+        "signature_agent": null,
+        "signs_requests": true
+      }
+    },
+    "last_verified": "2026-12-06",
+    "name": "CloudflareBrowserRenderingCrawler",
+    "operator": {
+      "name": "Cloudflare",
+      "url": "https://www.cloudflare.com"
+    },
+    "purpose": "The /crawl endpoint of Cloudflare Browser Run (formerly Browser Rendering): Cloudflare customers call it to crawl a website, following links to a configurable depth, and receive the rendered content. Its User-Agent is fixed; Browser Run's other methods send an ordinary Chrome User-Agent and are not covered by this record.",
+    "robots": {
+      "control_token": "CloudflareBrowserRenderingCrawler",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://developers.cloudflare.com/browser-run/reference/automatic-request-headers/",
+      "https://developers.cloudflare.com/browser-run/quick-actions/crawl-endpoint/",
+      "https://developers.cloudflare.com/browser-run/reference/robots-txt/"
+    ],
+    "status": "active",
+    "verification": {
+      "attribution": "operator-customer",
+      "methods": [
+        "web-bot-auth"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; Cloudflare says the User-Agent is not a reliable way to identify Browser Run. Cloudflare attaches Signature, Signature-Input and Signature-Agent headers to every Browser Run request; verify the signature against the key directory. The same keys sign all Browser Run methods, so a valid signature shows the request came through Browser Run for some Cloudflare customer, not that it came from the /crawl endpoint or which customer sent it. The documentation links the Signature-Agent value to https://web-bot-auth.cloudflare-browser-rendering-085.workers.dev but does not print the header's exact form, so signature_agent is left empty. The key directory host could not be fetched when this record was written; the directory URL is taken from Cloudflare's documentation.",
+      "tier": "vendor-verified"
+    }
   }
 ]
