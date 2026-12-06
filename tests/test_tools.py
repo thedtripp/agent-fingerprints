@@ -13,6 +13,7 @@ import build_agentdex as dex
 import build_preview
 import import_census as census
 import snapshot_feeds as snap
+import stale_report
 
 
 class Snapshots(unittest.TestCase):
@@ -409,6 +410,41 @@ class Pages(unittest.TestCase):
         page = dex.render(rows, 0, 0)
         self.assertNotIn("<b>x</b>", page)
         self.assertIn("of 1 caught", page)
+
+
+class StaleReport(unittest.TestCase):
+    TODAY = datetime.date(2027, 3, 1)
+
+    def records(self, *dates):
+        return [{"id": f"r{n}", "last_verified": d} for n, d in enumerate(dates)]
+
+    def test_stale_on_the_same_day_the_validator_warns(self):
+        import validate
+        for verified in ("2026-11-30", "2026-12-01"):
+            rec = record("openai-gptbot")
+            rec["last_verified"] = verified
+            with TempRepo() as repo:
+                repo.write([rec])
+                _, warnings, _ = validate.check(repo.root, today=self.TODAY)
+            stale, _ = stale_report.due_records([rec], self.TODAY)
+            self.assertEqual(bool(stale), bool(warnings), verified)
+
+    def test_splits_stale_due_soon_and_fine(self):
+        recs = self.records("2026-11-28", "2026-12-15", "2027-02-01")
+        stale, due = stale_report.due_records(recs, self.TODAY)
+        self.assertEqual(stale, [(datetime.date(2027, 2, 27), "r0")])
+        self.assertEqual(due, [(datetime.date(2027, 3, 16), "r1")])
+
+    def test_report_groups_by_date_and_says_who_may_move_last_verified(self):
+        recs = self.records("2026-11-28", "2026-11-28")
+        body = stale_report.report(*stale_report.due_records(recs, self.TODAY), self.TODAY)
+        self.assertIn("- stale from 2027-02-27: `r0`, `r1`", body)
+        self.assertIn("Nothing automated changes `last_verified`", body)
+
+    def test_nothing_due(self):
+        body = stale_report.report([], [], self.TODAY)
+        self.assertIn("Nothing is stale or due soon.", body)
+        self.assertNotIn("###", body)
 
 
 if __name__ == "__main__":

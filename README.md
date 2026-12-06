@@ -81,6 +81,10 @@ Maintainers:
 - Enable Settings > Actions > General > Workflow permissions > "Allow GitHub Actions to create and approve pull requests". Without it, the workflow cannot open the pull request.
 - GitHub disables scheduled workflows in a public repository after 60 days without activity. Merging the weekly pull request counts as activity.
 
+## Stale records
+
+A record is stale once its `last_verified` date is more than 90 days old. Every Monday the `Stale records` workflow (`.github/workflows/stale-records.yml`, also runnable by hand) runs `tools/stale_report.py` and keeps one issue, labelled `stale-records`, listing the records that are stale or will be within 30 days, grouped by the date they go stale. It comments on the issue when more records go stale, and closes it when none are left. The workflow can't write to the repository, so it never changes `last_verified`: a person sets that after re-reading the vendor's documentation. Run `python3 tools/stale_report.py --today YYYY-MM-DD` locally to see what will be due on a given date.
+
 ## Contributing
 
 Corrections and new records are welcome. The bar is sources: a vendor page, a published feed, or capture evidence for observed data. Never submit raw visitor IP addresses; fingerprints and counts only. [CONTRIBUTING.md](CONTRIBUTING.md) explains the evidence each field needs, how to add or correct a record step by step, and the checks to run before opening a pull request.
