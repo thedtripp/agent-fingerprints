@@ -1558,7 +1558,7 @@
           {
             "alpn": "h2",
             "alternate_ja4": [],
-            "captured_on": "2026-11-29",
+            "captured_on": "2026-12-06",
             "client_version": "151.0.7922.34",
             "http2_fingerprint": "1:65536;2:0;3:4294967295;4:6291456;5:16384;6:262144;8:0|?|1:?:?:16|m,a,s,p",
             "http_version": "2.0",
@@ -1583,7 +1583,7 @@
         "signs_requests": false
       }
     },
-    "last_verified": "2026-11-29",
+    "last_verified": "2026-12-06",
     "name": "Playwright Chromium (headless)",
     "operator": {
       "name": "Microsoft",
@@ -1592,7 +1592,8 @@
     "purpose": "Headless Chromium driven by Playwright; the engine under many browser agents.",
     "sources": [
       "plzbot.me capture harness run 2026-11-28 (observed)",
-      "https://playwright.dev"
+      "https://playwright.dev",
+      "plzbot.me capture harness run 2026-12-05 (observed)"
     ],
     "status": "active",
     "verification": {
@@ -6155,6 +6156,132 @@
       "methods": [],
       "spoofing_notes": "Anthropic documents that WebFetch's user agent begins with Claude-User; the full form here (claude-code/<version>) is observed, in a third-party header test and in real server logs. No check is possible: the address is the user's own, so a match is a claim, never proof, and never evidence of impersonation. One TLS capture (Claude Code 2.1.325 on macOS, 2026-11-16, plzbot.me) identifies its runtime's TLS stack, which other software can share; it is not a check.",
       "tier": "documented"
+    }
+  },
+  {
+    "category": "automation-stack",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-06",
+    "id": "stack-playwright-firefox",
+    "identity": {
+      "headers": {
+        "accept": "*/*",
+        "distinctive_headers": [
+          "te"
+        ],
+        "header_order_notes": "Observed order: user-agent, accept, accept-language, accept-encoding, referer, content-type, content-length, origin, sec-fetch-dest, sec-fetch-mode, sec-fetch-site, priority, te"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": "1:65536;2:0;3:4294967295;4:131072;5:16384;6:4294967295;8:0|?|1:?:?:16|m,p,a,s",
+        "ja4": "t13d1617h2_86a278354501_3cbfd9057e0d",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": "h2",
+            "alternate_ja4": [],
+            "captured_on": "2026-12-06",
+            "client_version": "153.0",
+            "http2_fingerprint": "1:65536;2:0;3:4294967295;4:131072;5:16384;6:4294967295;8:0|?|1:?:?:16|m,p,a,s",
+            "http_version": "2.0",
+            "ja4": "t13d1617h2_86a278354501_3cbfd9057e0d",
+            "runtime": "Node.js v25.2.1",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:153.0) Gecko/20100101 Firefox/153.0"
+          }
+        ]
+      },
+      "user_agents": [],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-06",
+    "name": "Playwright Firefox (headless)",
+    "operator": {
+      "name": "Microsoft",
+      "url": "https://playwright.dev"
+    },
+    "purpose": "Headless Firefox driven by Playwright, using Playwright's patched Firefox build.",
+    "sources": [
+      "plzbot.me capture harness run 2026-12-05 (observed)",
+      "https://playwright.dev"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "It sends the stock User-Agent of the browser it is built on, so this record claims no User-Agent pattern: one would match every real user of that browser. The observed User-Agent is kept in tls.observations. The JA4 and HTTP/2 fingerprint identify the browser engine's network stack, which the stock browser of the same version most likely shares (not measured here), so they show that a request claiming this browser really runs its engine, not that it is automated.",
+      "tier": "observed"
+    }
+  },
+  {
+    "category": "automation-stack",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-06",
+    "id": "stack-playwright-webkit",
+    "identity": {
+      "headers": {
+        "accept": "*/*",
+        "distinctive_headers": [],
+        "header_order_notes": "Observed order: content-type, accept, sec-fetch-site, priority, accept-language, accept-encoding, sec-fetch-mode, origin, user-agent, referer, content-length, sec-fetch-dest"
+      },
+      "ip_ranges": null,
+      "mcp": null,
+      "rdns": null,
+      "tls": {
+        "capture_status": "captured",
+        "http2_fingerprint": "1:4096;2:0;3:100;4:4194304;5:16384;6:4294967295;8:0|?|1:?:?:16|m,s,p,a",
+        "ja4": "t13d2013h2_a09f3c656075_7f0f34a4126d",
+        "ja4h": null,
+        "observations": [
+          {
+            "alpn": "h2",
+            "alternate_ja4": [],
+            "captured_on": "2026-12-06",
+            "client_version": "26.5",
+            "http2_fingerprint": "1:4096;2:0;3:100;4:4194304;5:16384;6:4294967295;8:0|?|1:?:?:16|m,s,p,a",
+            "http_version": "2.0",
+            "ja4": "t13d2013h2_a09f3c656075_7f0f34a4126d",
+            "runtime": "Node.js v25.2.1",
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15"
+          }
+        ]
+      },
+      "user_agents": [],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-06",
+    "name": "Playwright WebKit (headless)",
+    "operator": {
+      "name": "Microsoft",
+      "url": "https://playwright.dev"
+    },
+    "purpose": "Headless WebKit driven by Playwright, using Playwright's own WebKit build.",
+    "sources": [
+      "plzbot.me capture harness run 2026-12-05 (observed)",
+      "https://playwright.dev"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "tls-capture"
+      ],
+      "spoofing_notes": "It sends the stock User-Agent of the browser it is built on, so this record claims no User-Agent pattern: one would match every real user of that browser. The observed User-Agent is kept in tls.observations. The JA4 and HTTP/2 fingerprint identify the browser engine's network stack, which the stock browser of the same version most likely shares (not measured here), so they show that a request claiming this browser really runs its engine, not that it is automated.",
+      "tier": "observed"
     }
   }
 ]

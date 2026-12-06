@@ -44,9 +44,8 @@ async function sdk(pkg, ctor, opts) {
   return pkgVersion(modules, pkg);
 }
 
-async function browser() {
-  const { chromium } = requireFrom(pwModules)("playwright");
-  const b = await chromium.launch({ headless: true });
+async function browser(engine) {
+  const b = await requireFrom(pwModules)("playwright")[engine].launch({ headless: true });
   try {
     for (let i = 1; i <= n; i++) {
       const ctx = await b.newContext();
@@ -67,7 +66,9 @@ const drivers = {
   "stack-node-https": async () => ({ v: process.version, r: await httpsGet() }),
   "sdk-openai-node": async () => ({ v: await sdk("openai", (m) => m.OpenAI ?? m.default ?? m, {}) }),
   "sdk-anthropic-node": async () => ({ v: await sdk("@anthropic-ai/sdk", (m) => m.Anthropic ?? m.default ?? m, {}) }),
-  "stack-playwright-chromium": async () => ({ v: await browser() }),
+  "stack-playwright-chromium": async () => ({ v: await browser("chromium") }),
+  "stack-playwright-firefox": async () => ({ v: await browser("firefox") }),
+  "stack-playwright-webkit": async () => ({ v: await browser("webkit") }),
 };
 
 const res = await drivers[clientId]();

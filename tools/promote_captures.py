@@ -11,7 +11,9 @@ one record per matrix client in data/agents.json:
 
 Guardrails:
   - A client whose observed User-Agent does not match its matrix ua_pattern is
-    refused and reported, never written.
+    refused and reported, never written. A stock_ua client (one that sends its
+    browser's ordinary User-Agent) claims no pattern; its User-Agent is kept
+    in the observation instead.
   - A capture without a client version is refused (a fingerprint without a
     version is not a usable record).
   - Clients that are wire-identical to another captured client (same UA
@@ -72,8 +74,17 @@ def build_record(client, entry, run_date, twins):
         "ja4": s["ja4"], "alternate_ja4": alt_ja4, "http2_fingerprint": s["http2_fingerprint"],
         "http_version": s["http_version"], "alpn": s["alpn"], "captured_on": observed_on,
     }
-    spoof = ("A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, "
-             "not the SDK, so use it to catch clients that claim a different stack.")
+    if client.get("stock_ua"):
+        obs["user_agent"] = s["user_agent"]
+        spoof = ("It sends the stock User-Agent of the browser it is built on, so this record claims no "
+                 "User-Agent pattern: one would match every real user of that browser. The observed "
+                 "User-Agent is kept in tls.observations. The JA4 and HTTP/2 fingerprint identify the "
+                 "browser engine's network stack, which the stock browser of the same version most likely "
+                 "shares (not measured here), so they show that a request claiming this browser really runs "
+                 "its engine, not that it is automated.")
+    else:
+        spoof = ("A User-Agent match is a claim. The JA4 identifies the TLS stack of the runtime, "
+                 "not the SDK, so use it to catch clients that claim a different stack.")
     if twins:
         spoof += " Wire-identical to " + ", ".join(sorted(twins)) + " in this capture: the UA family, JA4 and HTTP/2 fingerprint match, so they cannot be told apart by these signals."
     purpose = client["purpose"]
@@ -153,7 +164,11 @@ def promote(records, manifest):
         if pat and not (s["user_agent"] and re.search(pat, s["user_agent"])):
             refused.append((entry["id"], f"observed UA {s['user_agent']!r} does not match {pat!r}"))
             continue
-        if not pat and s["user_agent"]:
+        if client.get("stock_ua"):
+            if not s["user_agent"]:
+                refused.append((entry["id"], "expected a stock browser User-Agent, saw none"))
+                continue
+        elif not pat and s["user_agent"]:
             refused.append((entry["id"], f"expected no User-Agent, saw {s['user_agent']!r}"))
             continue
         twins = [i for i in groups[wire_key(entry)] if i != entry["id"]]

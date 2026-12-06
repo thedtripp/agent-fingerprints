@@ -15,7 +15,13 @@ Each entry:
   operator      (name, url) of whoever maintains the client
   purpose       one sentence for the record
   ua_pattern    token-anchored regex for the User-Agent the client sends by
-                default, or None when the client sends no User-Agent
+                default, or None when the client sends no User-Agent (or
+                sends a stock one, see stock_ua)
+  stock_ua      set when the client sends the same User-Agent as the ordinary
+                browser it is built on. Its record claims no UA pattern, since
+                any pattern would match every real user of that browser; it is
+                identified by its JA4 and HTTP/2 fingerprint, and the observed
+                User-Agent is kept as a note
   runner        which snippet drives it (py / node / go / java / curl / browser)
   via           set when the client is captured through its underlying HTTP
                 client because the framework cannot be pointed at a fingerprint
@@ -63,6 +69,14 @@ MATRIX = [
          operator=("Microsoft", "https://playwright.dev"),
          purpose="Headless Chromium driven by Playwright; the engine under many browser agents.",
          ua_pattern=r"HeadlessChrome/\d+"),
+    dict(id="stack-playwright-firefox", name="Playwright Firefox (headless)", category=CAT_STACK, runner="browser",
+         operator=("Microsoft", "https://playwright.dev"),
+         purpose="Headless Firefox driven by Playwright, using Playwright's patched Firefox build.",
+         ua_pattern=None, stock_ua=True),
+    dict(id="stack-playwright-webkit", name="Playwright WebKit (headless)", category=CAT_STACK, runner="browser",
+         operator=("Microsoft", "https://playwright.dev"),
+         purpose="Headless WebKit driven by Playwright, using Playwright's own WebKit build.",
+         ua_pattern=None, stock_ua=True),
     # --- AI SDKs and frameworks ----------------------------------------------
     dict(id="sdk-openai-python", name="OpenAI Python SDK", category=CAT_SDK, runner="py",
          operator=("OpenAI", "https://openai.com"),

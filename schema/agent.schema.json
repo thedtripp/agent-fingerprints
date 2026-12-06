@@ -324,6 +324,13 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "user_agent": {
+                    "description": "The User-Agent observed in this capture. Kept here when the record claims no user_agents pattern because the client sends the stock User-Agent of the browser it is built on.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 },
                 "required": [

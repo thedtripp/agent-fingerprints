@@ -106,6 +106,32 @@ class Promote(unittest.TestCase):
         _, _, refused2 = promo.promote(records2, manifest(entry("stack-node-https", version="v25", user_agent="node")))
         self.assertIn("expected no User-Agent", refused2[0][1])
 
+    FIREFOX_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:153.0) Gecko/20100101 Firefox/153.0"
+
+    def test_stock_ua_browser_claims_no_pattern_and_keeps_the_ua_as_a_note(self):
+        with TempRepo() as repo:
+            records = [r for r in repo.records() if not r["id"].startswith(("stack-", "sdk-"))]
+            e = entry("stack-playwright-firefox", version="153.0", user_agent=self.FIREFOX_UA)
+            created, _, refused = promo.promote(records, manifest(e))
+            self.assertEqual((created, refused), (["stack-playwright-firefox"], []))
+            rec = next(r for r in records if r["id"] == "stack-playwright-firefox")
+            self.assertEqual(rec["identity"]["user_agents"], [])
+            self.assertEqual(rec["identity"]["tls"]["observations"][0]["user_agent"], self.FIREFOX_UA)
+            self.assertIn("claims no User-Agent pattern", rec["verification"]["spoofing_notes"])
+            ok, out = __import__("import_plzbot").validates(repo.root, records)
+            self.assertTrue(ok, out)
+
+    def test_stock_ua_browser_must_send_a_ua(self):
+        records = fresh_records()
+        _, _, refused = promo.promote(records, manifest(entry("stack-playwright-webkit", version="26.5", user_agent=None)))
+        self.assertIn("expected a stock browser User-Agent", refused[0][1])
+
+    def test_only_stock_ua_clients_record_the_ua_in_observations(self):
+        records = fresh_records()
+        promo.promote(records, manifest(entry("sdk-openai-python")))
+        rec = next(r for r in records if r["id"] == "sdk-openai-python")
+        self.assertNotIn("user_agent", rec["identity"]["tls"]["observations"][0])
+
     def test_wire_identical_clients_are_flagged_as_twins(self):
         records = fresh_records()
         promo.promote(records, manifest(entry("sdk-openai-python"), entry("sdk-langchain-python", version="1.8.5")))
