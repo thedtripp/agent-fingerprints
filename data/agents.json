@@ -558,8 +558,8 @@
         {
           "excludes": [
             {
-              "pattern": "Claude-User \\(claude-code/",
-              "reason": "Claude Code's WebFetch tool sends a user agent beginning with Claude-User (\"Claude-User (claude-code/<version>; +https://support.anthropic.com/)\"), but Claude Code runs on the user's own machine, so the fetch comes from the user's network, not from the addresses Anthropic publishes for Claude-User. Judged as Claude-User it would be a false impersonation (found auditing real logs). It is the anthropic-claude-code record.",
+              "pattern": "Claude-User \\(claude-code(?:/|[;) ]|$)",
+              "reason": "Claude Code's WebFetch tool sends a user agent beginning with Claude-User (\"Claude-User (claude-code/<version>; +https://support.anthropic.com/)\"; also matched without the version, in case a release drops it), but Claude Code runs on the user's own machine, so the fetch comes from the user's network, not from the addresses Anthropic publishes for Claude-User. Judged as Claude-User it would be a false impersonation (found auditing real logs). It is the anthropic-claude-code record.",
               "source": "https://code.claude.com/docs/en/tools-reference#webfetch-tool-behavior"
             }
           ],
@@ -6119,7 +6119,7 @@
       "user_agents": [
         {
           "last_verified": "2026-12-06",
-          "pattern": "Claude-User \\(claude-code/\\d+\\.\\d+",
+          "pattern": "Claude-User \\(claude-code(?:/\\d|[;) ]|$)",
           "samples": [
             "Claude-User (claude-code/2.1.318; +https://support.anthropic.com/)",
             "Claude-User (claude-code/2.1.325; +https://support.anthropic.com/)"
