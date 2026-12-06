@@ -36,7 +36,17 @@ modified. A matched fingerprint contributes its JA4 / HTTP/2 fingerprint
 to identity.tls (the most recent capture goes in tls.ja4; any other JA4 the
 same agent presented is kept in tls.other_captures, never overwritten), and its user-agent string as a NEW user_agents entry
 reusing the matched declared pattern, sourced to the plzbot export.
-IP addresses and hostnames from the export are never written anywhere.
+
+A claim is checked before it is credited. When the matched record is verified
+by the operator's IP feed or reverse DNS, a visit is merged only if its source
+address is inside one of that record's feed snapshots; otherwise the visit is
+left out (and listed in docs/import-candidates.json without its address),
+because a user agent alone is self-declared. Example: Claude Code's WebFetch
+sends a Claude-User user agent from the user's own machine, and crediting that
+capture once gave Claude-User a laptop's TLS fingerprint. Records verified by
+reverse DNS only cannot be checked offline, so they take no plzbot captures.
+The address is read for this check only. IP addresses and hostnames from the
+export are never written anywhere.
 
 Usage:
   python3 tools/import_plzbot.py EXPORT.json [--dry-run] [--repo PATH]
@@ -54,6 +64,7 @@ If the merged dataset would fail tools/validate.py, nothing is written.
 import argparse
 import copy
 import datetime
+import ipaddress
 import json
 import re
 import shutil
@@ -65,6 +76,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import validate  # noqa: E402
 
 PLZBOT_SOURCE = "plzbot.me admin export"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+# Verification methods that make a user-agent match only a claim to be checked.
+VENDOR_METHODS = {"ip-feed", "rdns"}
 MCP_SOURCE = "plzbot.me admin export (MCP handshake)"
 DEFAULT_DATE = datetime.date.today().isoformat()  # fallback capture date if a record has none
 
@@ -140,7 +154,9 @@ def _http2_fingerprint(doc):
 def extract(item):
     """Pull the fields we import out of one raw export item.
 
-    Deliberately never reads ip / hostname / host / target.
+    Never reads hostname / host / target. The source address is kept only to
+    check the claim against the matched record's IP feed (see merge); it is
+    never written anywhere.
     Returns None if the item carries nothing importable.
     """
     doc = item.get("doc") if isinstance(item.get("doc"), dict) else {}
@@ -175,8 +191,9 @@ def extract(item):
     if not (ua or agent or ja4 or mcp):
         return None
     visit_id = item.get("id") if isinstance(item.get("id"), str) else None
+    ip = item.get("ip") if isinstance(item.get("ip"), str) else None
     return {"ua": ua, "agent": agent, "ja4": ja4, "http2": http2, "date": date, "mcp": mcp,
-            "visit_id": visit_id}
+            "visit_id": visit_id, "ip": ip}
 
 
 MAX_MCP_PARTS = 50
@@ -426,7 +443,61 @@ def merge_tls(tls, ja4, http2, date):
     return changed, kept
 
 
-def merge(records, extracted, create_mcp=False):
+class FeedIndex:
+    """The prefixes of every stored snapshot of each record's IP feed."""
+
+    def __init__(self, repo=REPO_ROOT):
+        self.repo = Path(repo)
+        self._networks = {}
+        self._history = None
+
+    def _feed_files(self, record):
+        if self._history is None:
+            path = self.repo / "data" / "ip-history.json"
+            self._history = json.loads(path.read_text()).get("feeds", {}) if path.exists() else {}
+        files = {entry["file"] for entry in self._history.get(record["id"], []) if entry.get("file")}
+        current = ((record.get("identity") or {}).get("ip_ranges") or {}).get("snapshot_file")
+        if current:
+            files.add(current)
+        return sorted(files)
+
+    def networks(self, record):
+        rid = record["id"]
+        if rid not in self._networks:
+            nets = []
+            for rel in self._feed_files(record):
+                try:
+                    doc = json.loads((self.repo / rel).read_text())
+                except (OSError, json.JSONDecodeError):
+                    continue
+                for entry in doc.get("prefixes", []) if isinstance(doc, dict) else []:
+                    for key in validate.PREFIX_KEYS:
+                        value = entry.get(key) if isinstance(entry, dict) else None
+                        if value:
+                            try:
+                                nets.append(ipaddress.ip_network(value, strict=False))
+                            except ValueError:
+                                pass
+            self._networks[rid] = nets
+        return self._networks[rid]
+
+
+def needs_verification(record):
+    """True if the operator publishes a check, so a user-agent match is only a claim."""
+    methods = set((record.get("verification") or {}).get("methods") or [])
+    return bool(methods & VENDOR_METHODS)
+
+
+def address_verifies(record, ip, feeds):
+    """True if ip is inside any stored snapshot of the record's IP feed."""
+    try:
+        addr = ipaddress.ip_address(ip or "")
+    except ValueError:
+        return False
+    return any(addr in net for net in feeds.networks(record))
+
+
+def merge(records, extracted, create_mcp=False, feeds=None):
     """Merge extracted fingerprints into records (mutated in place).
 
     Returns (stats, candidates). Never touches declared entries. Records in
@@ -434,8 +505,9 @@ def merge(records, extracted, create_mcp=False):
     changed here: arbitrary visitor traffic that happens to look like curl or
     Node says nothing about the versioned captures those records hold.
     """
+    feeds = feeds if feeds is not None else FeedIndex()
     stats = {"read": len(extracted), "matched": 0, "tls_merged": 0,
-             "ua_entries_added": 0, "unmatched": 0, "harness_owned": 0,
+             "ua_entries_added": 0, "unmatched": 0, "harness_owned": 0, "unverified": 0,
              "mcp_merged": 0, "mcp_created": 0, "mcp_bridged": 0, "tls_kept": 0}
     candidates = []
     seen_candidates = set()
@@ -455,6 +527,19 @@ def merge(records, extracted, create_mcp=False):
 
         if record is not None and record.get("category") in HARNESS_CATEGORIES:
             stats["harness_owned"] += 1
+            continue
+
+        if record is not None and needs_verification(record) and not address_verifies(record, fp.get("ip"), feeds):
+            stats["unverified"] += 1
+            key = (fp["ja4"], fp["ua"], record["id"])
+            if key not in seen_candidates:
+                seen_candidates.add(key)
+                candidates.append({
+                    "ja4": fp["ja4"],
+                    "user_agent": fp["ua"],
+                    "reason": f"claims {record['id']}, but the source address is not in its published "
+                              "IP feed (or it has no feed to check offline): not credited",
+                })
             continue
 
         if record is None and mcp and create_mcp:
@@ -604,7 +689,8 @@ def main() -> int:
 
     records = json.loads(data_path.read_text())
     merged = copy.deepcopy(records)
-    stats, candidates = merge(merged, extracted, create_mcp=args.create_mcp_clients)
+    stats, candidates = merge(merged, extracted, create_mcp=args.create_mcp_clients,
+                              feeds=FeedIndex(repo))
 
     census_path = repo / "data" / "census.json"
     sightings_path = repo / "data" / "sightings.json"
@@ -618,7 +704,8 @@ def main() -> int:
     print(f"census sightings added: {new_sightings}")
     print(f"fingerprints read: {stats['read']}")
     print(f"matched: {stats['matched']}  unmatched: {stats['unmatched']}  "
-          f"left to the harness: {stats['harness_owned']}")
+          f"left to the harness: {stats['harness_owned']}  "
+          f"not credited (address failed the claimed agent's feed): {stats['unverified']}")
     print(f"tls merges: {stats['tls_merged']}  other JA4 captures kept: {stats['tls_kept']}  "
           f"observed UA entries added: {stats['ua_entries_added']}")
     print(f"mcp handshakes merged: {stats['mcp_merged']}  mcp clients created: "
