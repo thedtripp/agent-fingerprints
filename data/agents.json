@@ -18,7 +18,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://openai.com/gptbot.json",
         "snapshot_file": "data/ip-snapshots/openai-gptbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -98,7 +98,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://claude.com/crawling/bots.json",
         "snapshot_file": "data/ip-snapshots/anthropic-claudebot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed. The feed is shared by Anthropic's bots and does not say which of the three Anthropic bots a range belongs to."
@@ -168,7 +168,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://index.commoncrawl.org/ccbot.json",
         "snapshot_file": "data/ip-snapshots/commoncrawl-ccbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."
@@ -243,7 +243,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://www.perplexity.ai/perplexitybot.json",
         "snapshot_file": "data/ip-snapshots/perplexity-perplexitybot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -313,7 +313,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://www.perplexity.ai/perplexity-user.json",
         "snapshot_file": "data/ip-snapshots/perplexity-perplexity-user-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -383,7 +383,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://openai.com/chatgpt-user.json",
         "snapshot_file": "data/ip-snapshots/openai-chatgpt-user-2026-12-04.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -462,7 +462,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://openai.com/searchbot.json",
         "snapshot_file": "data/ip-snapshots/openai-oai-searchbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -538,7 +538,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://claude.com/crawling/bots.json",
         "snapshot_file": "data/ip-snapshots/anthropic-claude-user-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed. The feed is shared by Anthropic's bots and does not say which of the three Anthropic bots a range belongs to."
@@ -615,7 +615,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://mistral.ai/mistralai-user-ips.json",
         "snapshot_file": "data/ip-snapshots/mistral-mistralai-user-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -685,7 +685,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://duckduckgo.com/duckassistbot.json",
         "snapshot_file": "data/ip-snapshots/duckduckgo-duckassistbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -755,7 +755,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://search.developer.apple.com/applebot.json",
         "snapshot_file": "data/ip-snapshots/apple-applebot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified if FCrDNS confirms an *.applebot.apple.com hostname or its source IP is in the current feed."
@@ -829,7 +829,7 @@
         "header_order_notes": "To be captured."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://openai.com/adsbot.json",
         "snapshot_file": "data/ip-snapshots/openai-oai-adsbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -899,7 +899,7 @@
         "header_order_notes": "To be captured."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://mistral.ai/mistralai-index-ips.json",
         "snapshot_file": "data/ip-snapshots/mistral-mistralai-index-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed."
@@ -2170,7 +2170,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-googlebot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not Googlebot alone."
@@ -2270,7 +2270,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-googleother-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not GoogleOther alone."
@@ -2353,7 +2353,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://www.bing.com/toolbox/bingbot.json",
         "snapshot_file": "data/ip-snapshots/microsoft-bingbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."
@@ -2437,7 +2437,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developer.amazon.com/amazonbot/ip-addresses/",
         "snapshot_file": "data/ip-snapshots/amazon-amazonbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."
@@ -2503,7 +2503,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developer.amazon.com/amazonbot/searchbot-ip-addresses/",
         "snapshot_file": "data/ip-snapshots/amazon-amzn-searchbot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."
@@ -2569,7 +2569,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developer.amazon.com/amazonbot/live-ip-addresses/",
         "snapshot_file": "data/ip-snapshots/amazon-amzn-user-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current published list. Amazon publishes the list as JSON embedded in the linked page rather than as a standalone file."
@@ -2789,7 +2789,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://search.seznam.cz/ipranges/seznambot.json",
         "snapshot_file": "data/ip-snapshots/seznam-seznambot-2026-11-28.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname."
@@ -2861,9 +2861,9 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
-        "snapshot_file": "data/ip-snapshots/meta-externalagent-2026-12-05.json",
+        "snapshot_file": "data/ip-snapshots/meta-externalagent-2026-12-06.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, including routes only a few RIS peers see (min_peers_seeing=1), standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
       },
       "mcp": null,
@@ -2953,9 +2953,9 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
-        "snapshot_file": "data/ip-snapshots/meta-externalfetcher-2026-12-05.json",
+        "snapshot_file": "data/ip-snapshots/meta-externalfetcher-2026-12-06.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, including routes only a few RIS peers see (min_peers_seeing=1), standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
       },
       "mcp": null,
@@ -3027,9 +3027,9 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
-        "snapshot_file": "data/ip-snapshots/meta-webindexer-2026-12-05.json",
+        "snapshot_file": "data/ip-snapshots/meta-webindexer-2026-12-06.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, including routes only a few RIS peers see (min_peers_seeing=1), standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
       },
       "mcp": null,
@@ -3101,9 +3101,9 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
-        "snapshot_file": "data/ip-snapshots/meta-facebookexternalhit-2026-12-05.json",
+        "snapshot_file": "data/ip-snapshots/meta-facebookexternalhit-2026-12-06.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, including routes only a few RIS peers see (min_peers_seeing=1), standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
       },
       "mcp": null,
@@ -3181,7 +3181,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://duckduckgo.com/duckduckbot.json",
         "snapshot_file": "data/ip-snapshots/duckduckgo-duckduckbot-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed. On 2026-12-05 this feed was byte-for-byte identical to DuckAssistBot's feed (duckassistbot.json), so an address in it does not tell DuckDuckBot from DuckAssistBot; the UA does."
@@ -3251,7 +3251,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_service": "Claude-Agent",
         "feed_url": "https://claude.com/.well-known/sail",
         "snapshot_file": "data/ip-snapshots/anthropic-claude-agent-2026-12-05.json",
@@ -3387,7 +3387,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-agents.json",
         "snapshot_file": "data/ip-snapshots/google-agent-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says Google-Agent uses the ranges in user-triggered-agents.json, a feed of its own."
@@ -3464,7 +3464,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
         "snapshot_file": "data/ip-snapshots/google-gemininotebook-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
@@ -3539,7 +3539,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
         "snapshot_file": "data/ip-snapshots/google-read-aloud-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
@@ -3615,7 +3615,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
         "snapshot_file": "data/ip-snapshots/google-site-verifier-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
@@ -3689,7 +3689,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-googleother-image-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not GoogleOther-Image alone."
@@ -3763,7 +3763,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-googleother-video-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not GoogleOther-Video alone."
@@ -3837,7 +3837,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-cloudvertexbot-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not Google-CloudVertexBot alone. Google documents only a substring of this crawler's user agent, so the sample is that substring."
@@ -4085,7 +4085,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-googlebot-image-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not Googlebot-Image alone."
@@ -4160,7 +4160,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-googlebot-video-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not Googlebot-Video alone."
@@ -4235,7 +4235,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-inspectiontool-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms the source hostname. The feed covers all of Google's common crawlers, not Google-InspectionTool alone."
@@ -4311,7 +4311,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-adsbot-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not AdsBot-Google alone."
@@ -4385,7 +4385,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-adsbot-mobile-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not AdsBot-Google-Mobile alone."
@@ -4459,7 +4459,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-analytics-postbacks-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not Google-analytics-postbacks alone."
@@ -4533,7 +4533,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-calendar-importer-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not Google-Calendar-Importer alone."
@@ -4607,7 +4607,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-docs-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not GoogleDocs alone."
@@ -4681,7 +4681,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-edu-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not Google-Edu alone."
@@ -4755,7 +4755,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-safety-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not Google-Safety alone."
@@ -4829,7 +4829,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-storebot-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not Storebot-Google alone."
@@ -4904,7 +4904,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-mediapartners-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not Mediapartners-Google alone."
@@ -4979,7 +4979,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-pageburst-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not Pageburst alone."
@@ -5054,7 +5054,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
         "snapshot_file": "data/ip-snapshots/google-playstore-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google says its special-case crawlers operate from the ranges in special-crawlers.json, a range separate from the common crawlers' because they may ignore robots.txt. The feed is shared by all of Google's special-case crawlers, not PlayStore-Google alone."
@@ -5129,7 +5129,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
         "snapshot_file": "data/ip-snapshots/google-cws-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
@@ -5203,7 +5203,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
         "snapshot_file": "data/ip-snapshots/google-feedfetcher-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
@@ -5277,7 +5277,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
         "snapshot_file": "data/ip-snapshots/google-imageproxy-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
@@ -5351,7 +5351,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
         "snapshot_file": "data/ip-snapshots/google-lens-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
@@ -5425,7 +5425,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
         "snapshot_file": "data/ip-snapshots/google-messages-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
@@ -5499,7 +5499,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
         "snapshot_file": "data/ip-snapshots/google-pinpoint-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
@@ -5573,7 +5573,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
         "snapshot_file": "data/ip-snapshots/google-producer-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
@@ -5647,7 +5647,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
         "snapshot_file": "data/ip-snapshots/google-web-preview-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: it says fetchers controlled by Google originate from user-triggered-fetchers-google.json and resolve to google.com hostnames, while user-triggered-fetchers.json holds Google Cloud customers' fetches (gae.googleusercontent.com). This fetcher is a Google product, so the record uses the Google feed. The feed is shared by all of Google's own user-triggered fetchers, not this one alone."
@@ -5721,7 +5721,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
         "snapshot_file": "data/ip-snapshots/google-apis-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com or gae.googleusercontent.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: fetchers controlled by Google originate from user-triggered-fetchers-google.json (google.com hostnames), and fetches that Google Cloud customers' own code or configuration causes come from user-triggered-fetchers.json (gae.googleusercontent.com). Google's APIs-Google page says a reverse DNS lookup of an APIs-Google address shows either the google.com or the gae.googleusercontent.com domain, so this fetcher uses both. The record therefore uses user-triggered-fetchers.json and also accepts both documented hostname masks, so a request from either origin verifies; addresses outside that feed are only rejected when their hostname is under neither. Addresses in user-triggered-fetchers.json spot-checked on 2026-12-05 did not all resolve to gae.googleusercontent.com (some had no working reverse DNS), so for them the feed is the check. The feed is shared by every customer-driven user-triggered fetcher, not this one alone."
@@ -5798,7 +5798,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
         "snapshot_file": "data/ip-snapshots/google-appengine-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com or gae.googleusercontent.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: fetchers controlled by Google originate from user-triggered-fetchers-google.json (google.com hostnames), and fetches that Google Cloud customers' own code or configuration causes come from user-triggered-fetchers.json (gae.googleusercontent.com). App Engine URL Fetch runs customers' application code, the case Google gives for user-triggered-fetchers.json. The record therefore uses user-triggered-fetchers.json and also accepts both documented hostname masks, so a request from either origin verifies; addresses outside that feed are only rejected when their hostname is under neither. Addresses in user-triggered-fetchers.json spot-checked on 2026-12-05 did not all resolve to gae.googleusercontent.com (some had no working reverse DNS), so for them the feed is the check. The feed is shared by every customer-driven user-triggered fetcher, not this one alone."
@@ -5874,7 +5874,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
         "snapshot_file": "data/ip-snapshots/google-apps-script-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com or gae.googleusercontent.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: fetchers controlled by Google originate from user-triggered-fetchers-google.json (google.com hostnames), and fetches that Google Cloud customers' own code or configuration causes come from user-triggered-fetchers.json (gae.googleusercontent.com). Apps Script runs code its users write, and Google does not say which of the two origins its fetches use. The record therefore uses user-triggered-fetchers.json and also accepts both documented hostname masks, so a request from either origin verifies; addresses outside that feed are only rejected when their hostname is under neither. Addresses in user-triggered-fetchers.json spot-checked on 2026-12-05 did not all resolve to gae.googleusercontent.com (some had no working reverse DNS), so for them the feed is the check. The feed is shared by every customer-driven user-triggered fetcher, not this one alone."
@@ -5950,7 +5950,7 @@
         "header_order_notes": "To be captured (section 6, layer 3)."
       },
       "ip_ranges": {
-        "checked_on": "2026-12-05",
+        "checked_on": "2026-12-06",
         "feed_url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
         "snapshot_file": "data/ip-snapshots/google-cloud-tasks-2026-12-05.json",
         "verification_use": "A request claiming this UA is verified only if its source IP is in the current feed or FCrDNS confirms a google.com or gae.googleusercontent.com hostname. Google publishes two feeds for user-triggered fetchers and does not assign each fetcher to one: fetchers controlled by Google originate from user-triggered-fetchers-google.json (google.com hostnames), and fetches that Google Cloud customers' own code or configuration causes come from user-triggered-fetchers.json (gae.googleusercontent.com). Cloud Tasks sends requests its customers configure, and Google does not say which of the two origins they use. The record therefore uses user-triggered-fetchers.json and also accepts both documented hostname masks, so a request from either origin verifies; addresses outside that feed are only rejected when their hostname is under neither. Addresses in user-triggered-fetchers.json spot-checked on 2026-12-05 did not all resolve to gae.googleusercontent.com (some had no working reverse DNS), so for them the feed is the check. The feed is shared by every customer-driven user-triggered fetcher, not this one alone."
