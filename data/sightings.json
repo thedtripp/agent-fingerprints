@@ -28,6 +28,15 @@
         "79c42bc0-8dcb-4a4c-a873-c747b49886d2"
       ]
     },
+    "GPTBot": {
+      "count": 2,
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "visit_ids": [
+        "648c2bc0-9952-4f24-8f58-eeb9bb70e968",
+        "87fd5b2e-4e1d-481f-a220-144f3144396f"
+      ]
+    },
     "GoogleOther": {
       "count": 2,
       "first_seen": "2026-11-17",
@@ -63,9 +72,9 @@
       ]
     },
     "facebookexternalhit": {
-      "count": 7,
+      "count": 8,
       "first_seen": "2026-11-16",
-      "last_seen": "2026-11-29",
+      "last_seen": "2026-12-04",
       "visit_ids": [
         "9d2c7f2e-bf88-44c7-8e28-5d1b54b77c8c",
         "d58276ea-3ecb-4d4d-8e10-74ddcb717c0f",
@@ -73,7 +82,36 @@
         "54b6cfc3-0e79-4cea-ac2a-093086e61f65",
         "a5388b31-2b05-428c-ac88-20d214e98da5",
         "b069035b-fb54-4668-bb3b-e180855406bc",
-        "fd7c4fa6-df8c-4ff0-93ad-42a33292aacd"
+        "fd7c4fa6-df8c-4ff0-93ad-42a33292aacd",
+        "a2a0f4cb-48ef-44f1-bf9f-2906016d9745"
+      ]
+    },
+    "meta-externalagent": {
+      "count": 4,
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05",
+      "visit_ids": [
+        "6bf89515-121d-4eee-90e6-e017567defab",
+        "2b466d22-d99d-4a3e-83ef-4ff72d02b394",
+        "69cfad17-74a6-468f-93b1-c7462c2a72e4",
+        "e7379c72-3c05-4649-a7ba-d7eebfdeef4c"
+      ]
+    },
+    "nbot": {
+      "count": 2,
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "visit_ids": [
+        "9f1fdbf1-6e71-446f-beef-69bfc59f04cb",
+        "bddb7808-4a7b-4205-acb9-2c7ca36332ba"
+      ]
+    },
+    "wpbot": {
+      "count": 1,
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "visit_ids": [
+        "2d22f4a6-4fed-42be-9702-eff338b8ea4e"
       ]
     }
   }

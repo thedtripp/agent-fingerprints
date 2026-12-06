@@ -2,8 +2,24 @@ import copy
 import json
 import unittest
 
-from helpers import TempRepo, load_records
+from helpers import TempRepo, load_records as load_dataset
 import import_plzbot as imp
+
+
+def load_records():
+    """The real dataset, with GPTBot reset to never captured.
+
+    These tests feed synthetic GPTBot captures and check what the importer
+    makes of them, so they need GPTBot as it was before any real plzbot import:
+    no TLS capture and only its declared user agent.
+    """
+    records = load_dataset()
+    gpt = next(r for r in records if r["id"] == "openai-gptbot")
+    gpt["identity"]["tls"] = {"capture_status": "not-captured", "http2_fingerprint": None,
+                              "ja4": None, "ja4h": None}
+    gpt["identity"]["user_agents"] = [u for u in gpt["identity"]["user_agents"]
+                                      if u["source"] != imp.PLZBOT_SOURCE]
+    return records
 
 
 GPTBOT_IP = "132.196.86.77"  # inside 132.196.86.0/24 in GPTBot's published feed

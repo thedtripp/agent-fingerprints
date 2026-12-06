@@ -2,7 +2,12 @@
   {
     "category": "training-crawler",
     "declared_vs_observed": {
-      "discrepancies": []
+      "discrepancies": [
+        {
+          "date": "2026-12-05",
+          "summary": "The user agent captured on 2026-12-04 (from an address in GPTBot's published feed) puts the closing parenthesis after the URL: '(KHTML, like Gecko; compatible; GPTBot/1.4; +https://openai.com/gptbot)'. OpenAI's documentation closes it after 'Gecko': '(KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot'. The declared pattern matches both, so verification is unaffected; the declared sample is kept as documented."
+        }
+      ]
     },
     "first_seen": "2026-11-27",
     "id": "openai-gptbot",
@@ -24,9 +29,10 @@
         "suffixes": []
       },
       "tls": {
-        "capture_status": "not-captured",
+        "capture_status": "captured",
+        "captured_on": "2026-12-04",
         "http2_fingerprint": null,
-        "ja4": null,
+        "ja4": "t13d311100_e8f1e7e78f70_d41ae481755e",
         "ja4h": null
       },
       "user_agents": [
@@ -37,6 +43,14 @@
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot"
           ],
           "source": "https://developers.openai.com/api/docs/bots"
+        },
+        {
+          "last_verified": "2026-12-04",
+          "pattern": "GPTBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.4; +https://openai.com/gptbot)"
+          ],
+          "source": "plzbot.me admin export"
         }
       ],
       "web_bot_auth": {
@@ -58,7 +72,8 @@
     },
     "sources": [
       "https://developers.openai.com/api/docs/bots",
-      "https://openai.com/gptbot.json"
+      "https://openai.com/gptbot.json",
+      "plzbot.me admin export"
     ],
     "status": "active",
     "verification": {
@@ -2857,9 +2872,10 @@
         "suffixes": []
       },
       "tls": {
-        "capture_status": "not-captured",
+        "capture_status": "captured",
+        "captured_on": "2026-12-05",
         "http2_fingerprint": null,
-        "ja4": null,
+        "ja4": "t13d3111h2_e8f1e7e78f70_5ac7197df9d2",
         "ja4h": null
       },
       "user_agents": [
@@ -2871,6 +2887,22 @@
             "meta-externalagent/1.1"
           ],
           "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+        },
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "meta-externalagent/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))"
+          ],
+          "source": "plzbot.me admin export"
+        },
+        {
+          "last_verified": "2026-12-05",
+          "pattern": "meta-externalagent/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))"
+          ],
+          "source": "plzbot.me admin export"
         }
       ],
       "web_bot_auth": {
@@ -2894,7 +2926,8 @@
       "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
       "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
       "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
-      "https://github.com/monperrus/crawler-user-agents/blob/34c219c0709b26ad2f313dd52e6dfac7cc3b5501/crawler-user-agents.json"
+      "https://github.com/monperrus/crawler-user-agents/blob/34c219c0709b26ad2f313dd52e6dfac7cc3b5501/crawler-user-agents.json",
+      "plzbot.me admin export"
     ],
     "status": "active",
     "verification": {

@@ -150,6 +150,7 @@ class Failures(unittest.TestCase):
         def mutate(rs):
             tls = next(r for r in rs if r["id"] == "openai-gptbot")["identity"]["tls"]
             tls["capture_status"] = "captured"
+            tls["ja4"] = tls["http2_fingerprint"] = None
         self.assertIn("captured but no JA4", self.check(mutate))
 
     def test_noncanonical_format_is_rejected(self):
