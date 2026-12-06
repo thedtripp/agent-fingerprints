@@ -6,9 +6,12 @@ from helpers import TempRepo, load_records
 import import_plzbot as imp
 
 
+GPTBOT_IP = "132.196.86.77"  # inside 132.196.86.0/24 in GPTBot's published feed
+
+
 def item(**kw):
     base = {"id": "11111111-1111-1111-1111-111111111111", "seen_at": "2026-11-20T10:00:00Z",
-            "kind": "api_get", "ip": "203.0.113.77", "hostname": "crawl-77.example.net", "host": "plzbot.me",
+            "kind": "api_get", "ip": GPTBOT_IP, "hostname": "crawl-77.example.net", "host": "plzbot.me",
             "ja4": None, "ua": None, "agent": None}
     base.update(kw)
     return base
@@ -136,7 +139,7 @@ class Privacy(unittest.TestCase):
         records = load_records()
         run(records, [item(ua=GPTBOT_UA, ja4="t13d1516h2_aaaaaaaaaaaa_bbbbbbbbbbbb")])
         blob = json.dumps(records)
-        self.assertNotIn("203.0.113.77", blob)
+        self.assertNotIn(GPTBOT_IP, blob)
         self.assertNotIn("crawl-77.example.net", blob)
 
     def test_detail_doc_ip_fields_are_not_read(self):
@@ -144,9 +147,49 @@ class Privacy(unittest.TestCase):
                "server": {"network": [{"id": "network.client_ip", "raw": "198.51.100.9"}],
                           "http": [{"id": "http.headers.user_agent", "raw": GPTBOT_UA}]},
                "derived": [{"id": "derived.ja4", "value": "t13d1516h2_aaaaaaaaaaaa_bbbbbbbbbbbb"}]}
-        e = imp.extract({"doc": doc, "ip": "198.51.100.9", "hostname": "h.example"})
+        e = imp.extract({"doc": doc, "hostname": "h.example"})
         self.assertNotIn("198.51.100.9", json.dumps(e))
         self.assertNotIn("h.example", json.dumps(e))
+
+    def test_unverified_address_is_not_written_to_candidates(self):
+        records = load_records()
+        _, cands, _ = run(records, [item(ua=GPTBOT_UA, ja4="t13d1516h2_aaaaaaaaaaaa_bbbbbbbbbbbb", ip="203.0.113.77")])
+        self.assertNotIn("203.0.113.77", json.dumps(cands) + json.dumps(records))
+
+
+class ClaimVerification(unittest.TestCase):
+    """A user-agent match on a vendor-checked record is credited only from the vendor's addresses."""
+
+    CC_UA = "Claude-User (claude-code/2.1.325; +https://support.anthropic.com/)"
+
+    def test_capture_from_outside_the_feed_is_not_credited(self):
+        records = load_records()
+        before = copy.deepcopy(next(r for r in records if r["id"] == "openai-gptbot"))
+        stats, cands, _ = run(records, [item(ua=GPTBOT_UA, ja4="t13d1516h2_aaaaaaaaaaaa_bbbbbbbbbbbb", ip="203.0.113.77")])
+        self.assertEqual(next(r for r in records if r["id"] == "openai-gptbot"), before)
+        self.assertEqual(stats["unverified"], 1)
+        self.assertEqual(stats["tls_merged"], 0)
+        self.assertIn("openai-gptbot", cands[0]["reason"])
+
+    def test_capture_from_inside_the_feed_is_credited(self):
+        records = load_records()
+        stats, _, _ = run(records, [item(ua=GPTBOT_UA, ja4="t13d1516h2_aaaaaaaaaaaa_bbbbbbbbbbbb", ip=GPTBOT_IP)])
+        self.assertEqual(stats["unverified"], 0)
+        self.assertEqual(stats["tls_merged"], 1)
+
+    def test_missing_or_malformed_address_is_not_credited(self):
+        for ip in (None, "", "not-an-ip"):
+            records = load_records()
+            stats, _, _ = run(records, [item(ua=GPTBOT_UA, ja4="t13d1516h2_aaaaaaaaaaaa_bbbbbbbbbbbb", ip=ip)])
+            self.assertEqual(stats["unverified"], 1, ip)
+
+    def test_claude_code_from_a_home_network_never_touches_claude_user(self):
+        # The 2026-11-16 plzbot visit that gave Claude-User a laptop's JA4 (fixed 2026-12-06).
+        records = load_records()
+        before = copy.deepcopy(next(r for r in records if r["id"] == "anthropic-claude-user"))
+        run(records, [item(ua=self.CC_UA, agent="Claude-User", ja4="t13d181000_5d04281c6031_25d8bb11352d",
+                           ip="203.0.113.35", seen_at="2026-11-16T22:44:00Z")])
+        self.assertEqual(next(r for r in records if r["id"] == "anthropic-claude-user"), before)
 
 
 class Mcp(unittest.TestCase):

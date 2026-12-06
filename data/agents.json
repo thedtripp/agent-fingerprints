@@ -507,7 +507,12 @@
   {
     "category": "user-fetcher",
     "declared_vs_observed": {
-      "discrepancies": []
+      "discrepancies": [
+        {
+          "date": "2026-12-06",
+          "summary": "A JA4 captured on 2026-11-16 (t13d181000_5d04281c6031_25d8bb11352d) was credited to Claude-User by user agent alone. It came from Claude Code's WebFetch on a residential address outside Anthropic's feed, so it moved to anthropic-claude-code. Claude-User has no captured JA4. tools/import_plzbot.py now credits a capture to a feed-verified agent only when the address is in that agent's feed."
+        }
+      ]
     },
     "first_seen": "2026-11-27",
     "id": "anthropic-claude-user",
@@ -529,10 +534,9 @@
         "suffixes": []
       },
       "tls": {
-        "capture_status": "captured",
-        "captured_on": "2026-11-16",
+        "capture_status": "not-captured",
         "http2_fingerprint": null,
-        "ja4": "t13d181000_5d04281c6031_25d8bb11352d",
+        "ja4": null,
         "ja4h": null
       },
       "user_agents": [
@@ -571,8 +575,7 @@
     },
     "sources": [
       "https://claude.com/crawling/bots.json",
-      "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
-      "plzbot.me admin export"
+      "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
     ],
     "status": "active",
     "verification": {
@@ -6073,9 +6076,10 @@
         "suffixes": []
       },
       "tls": {
-        "capture_status": "not-captured",
+        "capture_status": "captured",
+        "captured_on": "2026-11-16",
         "http2_fingerprint": null,
-        "ja4": null,
+        "ja4": "t13d181000_5d04281c6031_25d8bb11352d",
         "ja4h": null
       },
       "user_agents": [
@@ -6083,7 +6087,8 @@
           "last_verified": "2026-12-06",
           "pattern": "Claude-User \\(claude-code/\\d+\\.\\d+",
           "samples": [
-            "Claude-User (claude-code/2.1.318; +https://support.anthropic.com/)"
+            "Claude-User (claude-code/2.1.318; +https://support.anthropic.com/)",
+            "Claude-User (claude-code/2.1.325; +https://support.anthropic.com/)"
           ],
           "source": "https://code.claude.com/docs/en/tools-reference#webfetch-tool-behavior"
         }
@@ -6109,12 +6114,13 @@
       "https://code.claude.com/docs/en/tools-reference#webfetch-tool-behavior",
       "https://code.claude.com/docs/en/data-usage",
       "https://code.claude.com/docs/en/network-config",
-      "https://braindetox.kr/en/posts/claude_code_web_fetch_request_headers_check.html"
+      "https://braindetox.kr/en/posts/claude_code_web_fetch_request_headers_check.html",
+      "plzbot.me admin export"
     ],
     "status": "active",
     "verification": {
       "methods": [],
-      "spoofing_notes": "Anthropic documents that WebFetch's user agent begins with Claude-User; the full form here (claude-code/<version>) is observed, in a third-party header test and in real server logs. No check is possible: the address is the user's own, so a match is a claim, never proof, and never evidence of impersonation.",
+      "spoofing_notes": "Anthropic documents that WebFetch's user agent begins with Claude-User; the full form here (claude-code/<version>) is observed, in a third-party header test and in real server logs. No check is possible: the address is the user's own, so a match is a claim, never proof, and never evidence of impersonation. One TLS capture (Claude Code 2.1.325 on macOS, 2026-11-16, plzbot.me) identifies its runtime's TLS stack, which other software can share; it is not a check.",
       "tier": "documented"
     }
   }
