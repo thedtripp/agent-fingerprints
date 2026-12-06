@@ -1,0 +1,77 @@
+name: Stale records
+
+# Weekly: list the records whose last_verified is older than validate.py's
+# STALE_DAYS, or will be within 30 days, and keep one open issue (label
+# "stale-records") up to date with that list. When nothing is stale or due,
+# the issue is closed.
+#
+# This workflow can read the repository but not write to it, so it can never
+# move last_verified: only a person who re-read the vendor's documentation
+# does that. Feed drift is reported by refresh-feeds.yml.
+on:
+  schedule:
+    - cron: "41 5 * * 1" # Mondays 05:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: stale-records
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LABEL: stale-records
+      TITLE: Records due for re-verification
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+
+      - name: Find stale and soon-stale records
+        id: report
+        run: |
+          python3 tools/stale_report.py --output "$RUNNER_TEMP/body.md" --github-output "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open, update or close the issue
+        env:
+          STALE: ${{ steps.report.outputs.stale }}
+          DUE_SOON: ${{ steps.report.outputs.due_soon }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          gh label create "$LABEL" --color FBCA04 \
+            --description "Records due for a person to re-verify" --force
+          existing="$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number // empty')"
+
+          if [ "$STALE" = 0 ] && [ "$DUE_SOON" = 0 ]; then
+            if [ -n "$existing" ]; then
+              gh issue close "$existing" --comment "Nothing is stale or due within 30 days any more."
+              echo "Closed #${existing}." >> "$GITHUB_STEP_SUMMARY"
+            fi
+            exit 0
+          fi
+
+          title="${TITLE}: ${STALE} stale, ${DUE_SOON} due soon"
+          if [ -n "$existing" ]; then
+            # Editing the body notifies nobody, so comment when more records
+            # have gone stale since the last run (the count is in the title).
+            was="$(gh issue view "$existing" --json title --jq '.title' | sed -nE 's/.*: ([0-9]+) stale.*/\1/p')"
+            gh issue edit "$existing" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+            if [ "$STALE" -gt "${was:-0}" ]; then
+              gh issue comment "$existing" --body "$((STALE - ${was:-0})) more record(s) went stale. The list above is current."
+            fi
+            echo "Updated #${existing}." >> "$GITHUB_STEP_SUMMARY"
+          else
+            url="$(gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md" \
+              --label "$LABEL" --assignee "$OWNER")"
+            echo "Opened ${url}." >> "$GITHUB_STEP_SUMMARY"
+          fi
