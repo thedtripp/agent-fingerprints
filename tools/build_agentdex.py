@@ -269,7 +269,7 @@ dataset holds a complete, sourced record for it. Caught counts as seen, and both
 <div class="toolbar"><input type="search" id="q" placeholder="Search by name, operator, or kind" aria-label="Search agents">
 <select id="st" aria-label="Filter by state"><option value="">All states</option><option value="caught">Caught</option>
 <option value="seen">Seen</option><option value="known">Known</option></select></div>
-<p class="legend"><strong>Seen</strong> means spotted in plzbot captures, or the dataset has a record that is not complete yet
+<p class="legend"><strong>Seen</strong> means spotted in <a href="https://plzbot.me.ddtripp.com/">plzbot</a> captures, or the dataset has a record that is not complete yet
 (the card says what is missing). <strong>Known</strong> means it is in the census and nothing more.</p>
 <div class="cards">{cards}</div>
 <div class="no-results" id="none" hidden>No agents match.</div></section>
