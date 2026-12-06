@@ -426,6 +426,15 @@
         "first_seen": "2026-12-05"
       }
     ],
+    "meta-externalads": [
+      {
+        "confirmed": [
+          "2026-12-06"
+        ],
+        "file": "data/ip-snapshots/meta-externalads-2026-12-06.json",
+        "first_seen": "2026-12-06"
+      }
+    ],
     "meta-externalagent": [
       {
         "confirmed": [
