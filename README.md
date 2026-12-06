@@ -83,7 +83,7 @@ Maintainers:
 
 ## Contributing
 
-Corrections and new records are welcome. The bar is sources: a vendor page, a published feed, or capture evidence for observed data. Never submit raw visitor IP addresses; fingerprints and counts only.
+Corrections and new records are welcome. The bar is sources: a vendor page, a published feed, or capture evidence for observed data. Never submit raw visitor IP addresses; fingerprints and counts only. [CONTRIBUTING.md](CONTRIBUTING.md) explains the evidence each field needs, how to add or correct a record step by step, and the checks to run before opening a pull request.
 
 ## License
 
