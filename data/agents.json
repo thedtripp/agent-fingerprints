@@ -6283,5 +6283,226 @@
       "spoofing_notes": "It sends the stock User-Agent of the browser it is built on, so this record claims no User-Agent pattern: one would match every real user of that browser. The observed User-Agent is kept in tls.observations. The JA4 and HTTP/2 fingerprint identify the browser engine's network stack, which the stock browser of the same version most likely shares (not measured here), so they show that a request claiming this browser really runs its engine, not that it is automated.",
       "tier": "observed"
     }
+  },
+  {
+    "category": "ads-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-06",
+    "id": "microsoft-adidxbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Not applied. Microsoft's crawler overview tells sites to verify every Bing crawler with the Verify Bingbot tool or Bing's verification methods. Of those, the IP list (bingbot.json) is published as the list of Bingbot's addresses, not of this crawler's, so it is not used to judge AdIdxBot: an address outside it would not show impersonation. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Bing's verification page: a reverse lookup that ends in search.msn.com and forward-resolves to the same address identifies \"a verified Bing crawler\" (example hostname msnbot-157-55-33-18.search.msn.com). The crawler overview points every Bing crawler to these methods. The suffix is shared by Bing's crawlers, so it proves the request came from Bing, not which Bing crawler sent it.",
+        "suffixes": [
+          "*.search.msn.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-06",
+          "pattern": "adidxbot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; adidxbot/2.0; +http://www.bing.com/bingbot.htm)",
+            "Mozilla/5.0 (iPhone; CPU iPhone OS 7_0 like Mac OS X) AppleWebKit/537.51.1 (KHTML, like Gecko) Version/7.0 Mobile/11A465 Safari/9537.53 (compatible; adidxbot/2.0; +http://www.bing.com/bingbot.htm)",
+            "Mozilla/5.0 (Windows Phone 8.1; ARM; Trident/7.0; Touch; rv:11.0; IEMobile/11.0; NOKIA; Lumia 530) like Gecko (compatible; adidxbot/2.0; +http://www.bing.com/bingbot.htm)"
+          ],
+          "source": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-06",
+    "name": "AdIdxBot",
+    "operator": {
+      "name": "Microsoft",
+      "url": "https://www.microsoft.com"
+    },
+    "purpose": "The crawler used by Bing Ads (Microsoft Advertising). It crawls ads and follows the websites from those ads for quality control. It has desktop and mobile variants.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+      "https://www.bing.com/webmasters/help/how-to-verify-bingbot-3905dc26",
+      "https://www.bing.com/webmasters/help/verify-bingbot-2195837f"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "user-fetcher",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-06",
+    "id": "microsoft-microsoftpreview",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Not applied. Microsoft's crawler overview tells sites to verify every Bing crawler with the Verify Bingbot tool or Bing's verification methods. Of those, the IP list (bingbot.json) is published as the list of Bingbot's addresses, not of this crawler's, so it is not used to judge MicrosoftPreview: an address outside it would not show impersonation. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Bing's verification page: a reverse lookup that ends in search.msn.com and forward-resolves to the same address identifies \"a verified Bing crawler\" (example hostname msnbot-157-55-33-18.search.msn.com). The crawler overview points every Bing crawler to these methods. The suffix is shared by Bing's crawlers, so it proves the request came from Bing, not which Bing crawler sent it.",
+        "suffixes": [
+          "*.search.msn.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-06",
+          "pattern": "MicrosoftPreview/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MicrosoftPreview/2.0; +https://aka.ms/MicrosoftPreview) Chrome/W.X.Y.Z Safari/537.36",
+            "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36  (compatible; MicrosoftPreview/2.0; +https://aka.ms/MicrosoftPreview)"
+          ],
+          "source": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-06",
+    "name": "MicrosoftPreview",
+    "operator": {
+      "name": "Microsoft",
+      "url": "https://www.microsoft.com"
+    },
+    "purpose": "Generates page snapshots (previews) for Microsoft products. It has desktop and mobile variants.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+      "https://www.bing.com/webmasters/help/how-to-verify-bingbot-3905dc26",
+      "https://www.bing.com/webmasters/help/verify-bingbot-2195837f"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Microsoft's page prints the mobile variant with a narrow no-break space (U+202F) before 'Mobile Safari'; the sample uses an ordinary space, as a user-agent header is ASCII.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-06",
+    "id": "microsoft-bingvideopreview",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Not applied. Microsoft's crawler overview tells sites to verify every Bing crawler with the Verify Bingbot tool or Bing's verification methods. Of those, the IP list (bingbot.json) is published as the list of Bingbot's addresses, not of this crawler's, so it is not used to judge BingVideoPreview: an address outside it would not show impersonation. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Bing's verification page: a reverse lookup that ends in search.msn.com and forward-resolves to the same address identifies \"a verified Bing crawler\" (example hostname msnbot-157-55-33-18.search.msn.com). The crawler overview points every Bing crawler to these methods. The suffix is shared by Bing's crawlers, so it proves the request came from Bing, not which Bing crawler sent it.",
+        "suffixes": [
+          "*.search.msn.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-06",
+          "pattern": "BingVideoPreview/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; BingVideoPreview/1.0; +https://aka.ms/microsoftbots) Chrome/W.X.Y.Z Safari/537.36",
+            "Mozilla/5.0 (compatible; BingVideoPreview/1.0; +https://aka.ms/microsoftbots) W.X.Y.Z Safari/537.36",
+            "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36  (compatible; BingVideoPreview/1.0; +https://aka.ms/microsoftbots)"
+          ],
+          "source": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-06",
+    "name": "BingVideoPreview",
+    "operator": {
+      "name": "Microsoft",
+      "url": "https://www.microsoft.com"
+    },
+    "purpose": "Fetches videos to provide video previews in Bing only. It has desktop and mobile variants.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+      "https://www.bing.com/webmasters/help/how-to-verify-bingbot-3905dc26",
+      "https://www.bing.com/webmasters/help/verify-bingbot-2195837f"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Microsoft's page prints the mobile variant with a narrow no-break space (U+202F) before 'Mobile Safari'; the sample uses an ordinary space, as a user-agent header is ASCII.",
+      "tier": "vendor-verified"
+    }
   }
 ]
