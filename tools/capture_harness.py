@@ -24,6 +24,14 @@ Usage:
   --playwright-modules  a directory whose node_modules has playwright (browsers
                         must already be installed; this tool installs nothing)
 
+The dataset's own captures use the maintainer's deployment,
+https://plzbot.me.ddtripp.com/api/v1/fingerprint. The 2026-12-06 browser
+captures used Playwright 1.62.1 from a plzbot.me checkout as
+--playwright-modules, with its browsers installed by
+`./node_modules/.bin/playwright install chromium firefox webkit` in that
+checkout. Keep to one Playwright version per run so each browser version
+matches its record.
+
 A client whose runtime or package is missing is reported as skipped, never
 silently dropped. Exit code 0 unless a client that was attempted failed.
 """
