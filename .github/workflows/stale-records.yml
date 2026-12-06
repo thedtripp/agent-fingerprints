@@ -30,8 +30,8 @@ jobs:
       LABEL: stale-records
       TITLE: Records due for re-verification
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
