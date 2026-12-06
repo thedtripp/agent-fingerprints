@@ -6585,5 +6585,80 @@
       "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Yandex's robot table says it does not follow the general rules (User-agent: *) in robots.txt, only rules addressed to it.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-06",
+    "id": "you-youbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [
+          "Signature",
+          "Signature-Input"
+        ],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Not applied as a feed. You.com's YouBot page states in prose that legitimate YouBot requests originate from 68.67.112.0/24, but publishes no machine-readable list, so there is no feed to snapshot or refresh. Verify by Web Bot Auth or FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "You.com's YouBot page: hostnames have the form youbot-{octets-with-hyphens}.search.you.com (for example youbot-68-67-112-106.search.you.com), and a forward lookup of the hostname should resolve back to the connecting IP.",
+        "suffixes": [
+          "*.search.you.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-06",
+          "pattern": "YouBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; YouBot/1.0; +https://docs.you.com/youbot; env:prod) Chrome/X.X.X.X Safari/537.36"
+          ],
+          "source": "https://you.com/docs/youbot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": "https://you.com/.well-known/http-message-signatures-directory",
+        "signature_agent": null,
+        "signs_requests": true
+      }
+    },
+    "last_verified": "2026-12-06",
+    "name": "YouBot",
+    "operator": {
+      "name": "You.com",
+      "url": "https://you.com"
+    },
+    "purpose": "The web crawler that powers the You.com search engine. It discovers and indexes web pages for You.com's search results.",
+    "robots": {
+      "control_token": "YouBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://you.com/docs/youbot",
+      "https://you.com/.well-known/http-message-signatures-directory"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "web-bot-auth",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed. You.com recommends Web Bot Auth: verify the HTTP Message Signature against the Ed25519 keys in its key directory (one key on 2026-12-06). Its page does not give the Signature-Agent header value, so signature_agent is left empty. FCrDNS to search.you.com is the documented fallback. The page's example user agent carries env:prod and a Chrome version placeholder (X.X.X.X).",
+      "tier": "vendor-verified"
+    }
   }
 ]
