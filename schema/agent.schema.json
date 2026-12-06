@@ -74,10 +74,11 @@
   "description": "One record per AI agent (or per distinct wire identity) in the Agent Fingerprints dataset.",
   "properties": {
     "category": {
-      "description": "automation-stack: generic HTTP clients, CLIs and headless browsers. framework-identity: AI SDKs and frameworks identified by their own headers. control-token: a robots.txt token that never sends traffic.",
+      "description": "ads-crawler: crawls for advertising products (ad quality, targeting, landing-page checks). automation-stack: generic HTTP clients, CLIs and headless browsers. framework-identity: AI SDKs and frameworks identified by their own headers. control-token: a robots.txt token that never sends traffic.",
       "enum": [
         "training-crawler",
         "search-crawler",
+        "ads-crawler",
         "user-fetcher",
         "coding-agent",
         "browser-agent",

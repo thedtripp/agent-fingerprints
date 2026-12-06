@@ -5968,5 +5968,78 @@
       "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS. The fetch is configured or coded by a Google Cloud or Workspace customer, so a verified request proves it came through Google's service on someone's behalf, not who that is.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "ads-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-06",
+    "id": "meta-externalads",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-06",
+        "feed_url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1",
+        "snapshot_file": "data/ip-snapshots/meta-externalads-2026-12-06.json",
+        "verification_use": "A request claiming this UA is verified only if its source IP is in the routes announced by Meta's autonomous system, AS32934. Meta publishes no crawler-specific IP feed: its crawler page (updated 2026-05-21) tells sites to allowlist the crawlers' IP addresses as the more secure option but no longer lists them or says how to get them, and Meta's developer documentation elsewhere (WhatsApp webhooks) gives Meta's IP addresses as the routes registered for AS32934 in RADB (whois -h whois.radb.net -- '-i origin AS32934'). The snapshot is RIPEstat's list of prefixes AS32934 announced in BGP over the two weeks before the query, including routes only a few RIS peers see (min_peers_seeing=1), standing in for that RADB query, which needs whois on port 43. The set covers all of Meta's network, not this crawler alone, and is shared by Meta's crawlers."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "The operator's documentation (checked 2026-12-06) publishes no reverse-DNS rule for Meta's crawlers; verify by IP.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-06",
+          "pattern": "meta-externalads/\\d+\\.\\d+",
+          "samples": [
+            "meta-externalads/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)",
+            "meta-externalads/1.1"
+          ],
+          "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-06",
+    "name": "Meta-ExternalAds",
+    "operator": {
+      "name": "Meta",
+      "url": "https://www.meta.com"
+    },
+    "purpose": "Crawls the web to improve Meta's advertising and other business products and services.",
+    "robots": {
+      "control_token": "meta-externalads",
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
+      "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
+      "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&min_peers_seeing=1"
+    ],
+    "status": "active",
+    "verification": {
+      "attribution": "operator-network",
+      "methods": [
+        "ip-feed"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the source IP being in AS32934's routes. That check is operator-wide: it shows the request came from Meta's network, not which Meta crawler sent it. Meta's page does not say whether this crawler honors robots.txt, though its robots.txt example names the token.",
+      "tier": "vendor-verified"
+    }
   }
 ]
