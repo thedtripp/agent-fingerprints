@@ -537,6 +537,13 @@
       },
       "user_agents": [
         {
+          "excludes": [
+            {
+              "pattern": "Claude-User \\(claude-code/",
+              "reason": "Claude Code's WebFetch tool sends a user agent beginning with Claude-User (\"Claude-User (claude-code/<version>; +https://support.anthropic.com/)\"), but Claude Code runs on the user's own machine, so the fetch comes from the user's network, not from the addresses Anthropic publishes for Claude-User. Judged as Claude-User it would be a false impersonation (found auditing real logs). It is the anthropic-claude-code record.",
+              "source": "https://code.claude.com/docs/en/tools-reference#webfetch-tool-behavior"
+            }
+          ],
           "last_verified": "2026-11-28",
           "pattern": "Claude-User/\\d+\\.\\d+",
           "samples": [
@@ -6040,6 +6047,75 @@
       ],
       "spoofing_notes": "UA is trivially spoofed; rely on the source IP being in AS32934's routes. That check is operator-wide: it shows the request came from Meta's network, not which Meta crawler sent it. Meta's page does not say whether this crawler honors robots.txt, though its robots.txt example names the token.",
       "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "coding-agent",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-06",
+    "id": "anthropic-claude-code",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "None possible. Claude Code runs on the user's machine (\"Claude Code runs locally\", data-usage page), so the fetch comes from the user's own address. Anthropic's Claude-User ranges do not apply, and a request from outside them is not evidence of impersonation."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "No reverse-DNS rule applies: the request comes from the user's own network.",
+        "suffixes": []
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-06",
+          "pattern": "Claude-User \\(claude-code/\\d+\\.\\d+",
+          "samples": [
+            "Claude-User (claude-code/2.1.318; +https://support.anthropic.com/)"
+          ],
+          "source": "https://code.claude.com/docs/en/tools-reference#webfetch-tool-behavior"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-06",
+    "name": "Claude Code (WebFetch)",
+    "operator": {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com"
+    },
+    "purpose": "Fetches a web page when a Claude Code user, or Claude working in their session, asks for it. Claude Code is a command-line tool that runs on the user's own computer or in their own environment, so the request comes from the user's network.",
+    "robots": {
+      "control_token": null,
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://code.claude.com/docs/en/tools-reference#webfetch-tool-behavior",
+      "https://code.claude.com/docs/en/data-usage",
+      "https://code.claude.com/docs/en/network-config",
+      "https://braindetox.kr/en/posts/claude_code_web_fetch_request_headers_check.html"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [],
+      "spoofing_notes": "Anthropic documents that WebFetch's user agent begins with Claude-User; the full form here (claude-code/<version>) is observed, in a third-party header test and in real server logs. No check is possible: the address is the user's own, so a match is a claim, never proof, and never evidence of impersonation.",
+      "tier": "documented"
     }
   }
 ]
