@@ -7900,5 +7900,77 @@
       "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS or the IP feed. Qwant's robots.txt instructions use the single token Qwantbot; the page names no separate token for the news robot.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "coccoc-coccocbot-web",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Coc Coc does not publish an IP list for its robots. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Coc Coc's robots page (Vietnamese, last updated 2022-07-15, read 2026-12-07): reverse-look up the IP, the hostname must end in .coccoc.com, then forward-look up the hostname and it must return the original IP; otherwise someone may be impersonating a Coc Coc robot. The rule covers every Coc Coc robot, so it proves the request came from Coc Coc, not which robot sent it.",
+        "suffixes": [
+          "*.coccoc.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "coccocbot-web/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; coccocbot-web/1.0; +http://help.coccoc.com/searchengine)",
+            "coccocbot-web/1.0 (+http://help.coccoc.com/searchengine)"
+          ],
+          "source": "https://coccoc.com/search/console/coc-coc-robots"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "coccocbot-web",
+    "operator": {
+      "name": "Coc Coc",
+      "url": "https://coccoc.com"
+    },
+    "purpose": "Coc Coc's main web robot. It crawls pages for the index of Coc Coc Search, a Vietnamese search engine.",
+    "robots": {
+      "control_token": "coccocbot-web",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://coccoc.com/search/console/coc-coc-robots",
+      "https://coccoc.com/search/console/robots.txt"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Coc Coc says it sometimes uses the shorter coccocbot-web/1.0 string; both are samples. A robots.txt record for coccocbot applies to every Coc Coc robot.",
+      "tier": "vendor-verified"
+    }
   }
 ]
