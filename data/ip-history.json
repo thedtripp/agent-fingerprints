@@ -10,6 +10,15 @@
         "first_seen": "2026-12-07"
       }
     ],
+    "ahrefs-ahrefssiteaudit": [
+      {
+        "confirmed": [
+          "2026-12-07"
+        ],
+        "file": "data/ip-snapshots/ahrefs-ahrefssiteaudit-2026-12-07.json",
+        "first_seen": "2026-12-07"
+      }
+    ],
     "amazon-amazonbot": [
       {
         "confirmed": [

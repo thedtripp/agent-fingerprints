@@ -6886,5 +6886,80 @@
       "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "ahrefs-ahrefssiteaudit",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-07",
+        "feed_url": "https://api.ahrefs.com/v3/public/crawler-ip-ranges",
+        "snapshot_file": "data/ip-snapshots/ahrefs-ahrefssiteaudit-2026-12-07.json",
+        "verification_use": "A request claiming this UA is verified if its source IP is in the current feed or FCrDNS confirms an *.ahrefs.com or *.ahrefs.net hostname. Ahrefs publishes one list for both of its crawlers (AhrefsBot and AhrefsSiteAudit), so an address in it does not tell them apart; the UA does."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Ahrefs's robot page (read 2026-12-07): the reverse-DNS suffix of its crawlers' hostnames is always ahrefs.com or ahrefs.net. The page does not spell out the forward lookup; the record applies the usual forward confirmation. The rule covers both Ahrefs crawlers.",
+        "suffixes": [
+          "*.ahrefs.com",
+          "*.ahrefs.net"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "AhrefsSiteAudit/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; AhrefsSiteAudit/6.1; +http://ahrefs.com/robot/site-audit)",
+            "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.7922.173 Mobile Safari/537.36 (compatible; AhrefsSiteAudit/6.1; +http://ahrefs.com/robot/site-audit)"
+          ],
+          "source": "https://ahrefs.com/robot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "AhrefsSiteAudit",
+    "operator": {
+      "name": "Ahrefs",
+      "url": "https://ahrefs.com"
+    },
+    "purpose": "Crawls and renders sites for Ahrefs's Site Audit tool, which checks them for technical and on-page SEO issues. It is limited to 30 URLs a minute unless the site's verified owner raises it.",
+    "robots": {
+      "control_token": "AhrefsSiteAudit",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://ahrefs.com/robot",
+      "https://api.ahrefs.com/v3/public/crawler-ip-ranges"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS. Ahrefs says it respects robots.txt, but a site's verified owner can let it ignore robots.txt on that site, so a request to a disallowed path is not by itself a sign of impersonation.",
+      "tier": "vendor-verified"
+    }
   }
 ]
