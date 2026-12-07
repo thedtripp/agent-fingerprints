@@ -580,6 +580,15 @@
         "first_seen": "2026-11-28"
       }
     ],
+    "naver-yeti": [
+      {
+        "confirmed": [
+          "2026-12-07"
+        ],
+        "file": "data/ip-snapshots/naver-yeti-2026-12-07.json",
+        "first_seen": "2026-12-07"
+      }
+    ],
     "openai-chatgpt-user": [
       {
         "confirmed": [

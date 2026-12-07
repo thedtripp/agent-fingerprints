@@ -6737,5 +6737,80 @@
       "spoofing_notes": "UA is trivially spoofed; Cloudflare says the User-Agent is not a reliable way to identify Browser Run. Cloudflare attaches Signature, Signature-Input and Signature-Agent headers to every Browser Run request; verify the signature against the key directory. The same keys sign all Browser Run methods, so a valid signature shows the request came through Browser Run for some Cloudflare customer, not that it came from the /crawl endpoint or which customer sent it. The documentation links the Signature-Agent value to https://web-bot-auth.cloudflare-browser-rendering-085.workers.dev but does not print the header's exact form, so signature_agent is left empty. The key directory host could not be fetched when this record was written; the directory URL is taken from Cloudflare's documentation.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "naver-yeti",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-07",
+        "feed_url": "https://searchadvisor.naver.com/doc/naverbot.json",
+        "snapshot_file": "data/ip-snapshots/naver-yeti-2026-12-07.json",
+        "verification_use": "A request claiming this UA is verified if its source IP is in the current feed or FCrDNS confirms a *.naver.com hostname. Naver describes the feed as the IP ranges its search robot uses and says it can change without notice; on 2026-12-07 the feed's own creationTime was 2024-07-12, so an address missing from it is not by itself proof of impersonation while FCrDNS can still confirm it."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Naver's page (in Korean, read 2026-12-07): the reverse-DNS hostname must end in .naver.com and must forward-resolve to the source IP; its example is crawl.125-209-235-169.web.naver.com. The rule is for telling Naver's robots apart in general, so it proves the request came from Naver, not which Naver robot sent it; the UA names the robot.",
+        "suffixes": [
+          "*.naver.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "Yeti/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko; compatible; Yeti/1.1; +https://naver.me/spd) Chrome/W.X.Y.Z Safari/537.36",
+            "Mozilla/5.0 (compatible; Yeti/1.1; +https://naver.me/spd)"
+          ],
+          "source": "https://searchadvisor.naver.com/guide/seo-basic-firewall"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "Yeti",
+    "operator": {
+      "name": "Naver",
+      "url": "https://www.naver.com"
+    },
+    "purpose": "Naver's search robot, which collects web pages for Naver Search.",
+    "robots": {
+      "control_token": "Yeti",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://searchadvisor.naver.com/guide/seo-basic-firewall",
+      "https://searchadvisor.naver.com/guide/seo-basic-robots",
+      "https://searchadvisor.naver.com/doc/naverbot.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS. Naver says the version in the UA can change without notice.",
+      "tier": "vendor-verified"
+    }
   }
 ]
