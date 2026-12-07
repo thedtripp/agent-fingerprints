@@ -7684,5 +7684,75 @@
       "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "dataforseo-dataforseobot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "DataForSEO lists six subnets (three IPv4, three IPv6) on its bot page, but publishes no machine-readable feed, so the record does not use them. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "DataForSEO's bot page (read 2026-12-07): a legitimate DataForSEO Bot can be verified by reverse DNS, with the mask crawling-gateway-*.dataforseo.com (example: crawling-gateway-136-243-228-176.dataforseo.com). The page does not spell out the forward lookup; the record applies the usual forward confirmation. The dataset's suffix rules match whole domains, so the record uses *.dataforseo.com; a stricter check can also require the crawling-gateway- prefix.",
+        "suffixes": [
+          "*.dataforseo.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "DataForSeoBot",
+          "samples": [
+            "Mozilla/5.0 (compatible; DataForSeoBot; +https://dataforseo.com/dataforseo-bot)"
+          ],
+          "source": "https://dataforseo.com/dataforseo-bot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "DataForSEO Bot",
+    "operator": {
+      "name": "DataForSEO",
+      "url": "https://dataforseo.com"
+    },
+    "purpose": "DataForSEO's link crawler (DataForSEO Link Bot). It collects backlink data for DataForSEO's Backlinks API.",
+    "robots": {
+      "control_token": "DataForSeoBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://dataforseo.com/dataforseo-bot"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. The documented user agent has no version number, so the pattern matches the DataForSeoBot token alone.",
+      "tier": "vendor-verified"
+    }
   }
 ]
