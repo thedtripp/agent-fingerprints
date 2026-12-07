@@ -7684,5 +7684,364 @@
       "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "dataforseo-dataforseobot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "DataForSEO lists six subnets (three IPv4, three IPv6) on its bot page, but publishes no machine-readable feed, so the record does not use them. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "DataForSEO's bot page (read 2026-12-07): a legitimate DataForSEO Bot can be verified by reverse DNS, with the mask crawling-gateway-*.dataforseo.com (example: crawling-gateway-136-243-228-176.dataforseo.com). The page does not spell out the forward lookup; the record applies the usual forward confirmation. The dataset's suffix rules match whole domains, so the record uses *.dataforseo.com; a stricter check can also require the crawling-gateway- prefix.",
+        "suffixes": [
+          "*.dataforseo.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "DataForSeoBot",
+          "samples": [
+            "Mozilla/5.0 (compatible; DataForSeoBot; +https://dataforseo.com/dataforseo-bot)"
+          ],
+          "source": "https://dataforseo.com/dataforseo-bot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "DataForSEO Bot",
+    "operator": {
+      "name": "DataForSEO",
+      "url": "https://dataforseo.com"
+    },
+    "purpose": "DataForSEO's link crawler (DataForSEO Link Bot). It collects backlink data for DataForSEO's Backlinks API.",
+    "robots": {
+      "control_token": "DataForSeoBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://dataforseo.com/dataforseo-bot"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. The documented user agent has no version number, so the pattern matches the DataForSeoBot token alone.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "qwant-qwantbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-07",
+        "feed_url": "https://help.qwant.com/qwantbot.json",
+        "snapshot_file": "data/ip-snapshots/qwant-qwantbot-2026-12-07.json",
+        "verification_use": "A request claiming this UA is verified if its source IP is in the current feed or FCrDNS confirms an *.qwant.com hostname. Qwant publishes one list for its robots, so an address in it does not tell Qwantbot apart from Qwant's other robot; the UA does. The page's own reverse-DNS example address (91.242.162.1) is outside the feed as read on 2026-12-07, so the feed may not hold every crawler address; a miss is not proof of a fake, and FCrDNS is Qwant's recommended method."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Qwant's bot page (read 2026-12-07) names reverse DNS as the recommended check: the hostname must end in qwant.com and must forward-resolve to the source IP (example: qwantbot-1-162-242-91.qwant.com). The rule covers Qwant's robots in general, so it proves the request came from Qwant, not which Qwant robot sent it.",
+        "suffixes": [
+          "*.qwant.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "Qwantbot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; Qwantbot/1.0_12345; +https://help.qwant.com/bot/)"
+          ],
+          "source": "https://help.qwant.com/hc/fr-fr/articles/51146433634833-Le-bot-Qwant-QwantBot-et-le-fichier-robots-txt"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "Qwantbot",
+    "operator": {
+      "name": "Qwant",
+      "url": "https://www.qwant.com"
+    },
+    "purpose": "Qwant's crawler. It crawls the web to build and refresh the index behind the Qwant search engine.",
+    "robots": {
+      "control_token": "Qwantbot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://help.qwant.com/hc/fr-fr/articles/51146433634833-Le-bot-Qwant-QwantBot-et-le-fichier-robots-txt",
+      "https://help.qwant.com/qwantbot.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS or the IP feed. Qwant's documented format is Qwantbot{-news}/X.Y_{worker_id}, where the optional worker_id names the machine that sent the request.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "qwant-qwantbot-news",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-07",
+        "feed_url": "https://help.qwant.com/qwantbot.json",
+        "snapshot_file": "data/ip-snapshots/qwant-qwantbot-news-2026-12-07.json",
+        "verification_use": "A request claiming this UA is verified if its source IP is in the current feed or FCrDNS confirms an *.qwant.com hostname. Qwant publishes one list for its robots, so an address in it does not tell Qwantbot-news apart from Qwant's other robot; the UA does. The page's own reverse-DNS example address (91.242.162.1) is outside the feed as read on 2026-12-07, so the feed may not hold every crawler address; a miss is not proof of a fake, and FCrDNS is Qwant's recommended method."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Qwant's bot page (read 2026-12-07) names reverse DNS as the recommended check: the hostname must end in qwant.com and must forward-resolve to the source IP (example: qwantbot-1-162-242-91.qwant.com). The rule covers Qwant's robots in general, so it proves the request came from Qwant, not which Qwant robot sent it.",
+        "suffixes": [
+          "*.qwant.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "Qwantbot-news/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; Qwantbot-news/2.0; +https://help.qwant.com/bot/)"
+          ],
+          "source": "https://help.qwant.com/hc/fr-fr/articles/51146433634833-Le-bot-Qwant-QwantBot-et-le-fichier-robots-txt"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "Qwantbot-news",
+    "operator": {
+      "name": "Qwant",
+      "url": "https://www.qwant.com"
+    },
+    "purpose": "Qwant's crawler for Qwant News.",
+    "robots": {
+      "control_token": "Qwantbot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://help.qwant.com/hc/fr-fr/articles/51146433634833-Le-bot-Qwant-QwantBot-et-le-fichier-robots-txt",
+      "https://help.qwant.com/qwantbot.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS or the IP feed. Qwant's robots.txt instructions use the single token Qwantbot; the page names no separate token for the news robot.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "coccoc-coccocbot-web",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Coc Coc does not publish an IP list for its robots. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Coc Coc's robots page (Vietnamese, last updated 2022-07-15, read 2026-12-07): reverse-look up the IP, the hostname must end in .coccoc.com, then forward-look up the hostname and it must return the original IP; otherwise someone may be impersonating a Coc Coc robot. The rule covers every Coc Coc robot, so it proves the request came from Coc Coc, not which robot sent it.",
+        "suffixes": [
+          "*.coccoc.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "coccocbot-web/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; coccocbot-web/1.0; +http://help.coccoc.com/searchengine)",
+            "coccocbot-web/1.0 (+http://help.coccoc.com/searchengine)"
+          ],
+          "source": "https://coccoc.com/search/console/coc-coc-robots"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "coccocbot-web",
+    "operator": {
+      "name": "Coc Coc",
+      "url": "https://coccoc.com"
+    },
+    "purpose": "Coc Coc's main web robot. It crawls pages for the index of Coc Coc Search, a Vietnamese search engine.",
+    "robots": {
+      "control_token": "coccocbot-web",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://coccoc.com/search/console/coc-coc-robots",
+      "https://coccoc.com/search/console/robots.txt"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Coc Coc says it sometimes uses the shorter coccocbot-web/1.0 string; both are samples. A robots.txt record for coccocbot applies to every Coc Coc robot.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "coccoc-coccocbot-image",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Coc Coc does not publish an IP list for its robots. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Coc Coc's robots page (Vietnamese, last updated 2022-07-15, read 2026-12-07): reverse-look up the IP, the hostname must end in .coccoc.com, then forward-look up the hostname and it must return the original IP; otherwise someone may be impersonating a Coc Coc robot. The rule covers every Coc Coc robot, so it proves the request came from Coc Coc, not which robot sent it.",
+        "suffixes": [
+          "*.coccoc.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "coccocbot-image/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; coccocbot-image/1.0; +http://help.coccoc.com/searchengine)"
+          ],
+          "source": "https://coccoc.com/search/console/coc-coc-robots"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "coccocbot-image",
+    "operator": {
+      "name": "Coc Coc",
+      "url": "https://coccoc.com"
+    },
+    "purpose": "Coc Coc's image robot. It crawls images for Coc Coc Search.",
+    "robots": {
+      "control_token": "coccocbot-image",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://coccoc.com/search/console/coc-coc-robots",
+      "https://coccoc.com/search/console/robots.txt"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. A robots.txt record for coccocbot applies to every Coc Coc robot.",
+      "tier": "vendor-verified"
+    }
   }
 ]

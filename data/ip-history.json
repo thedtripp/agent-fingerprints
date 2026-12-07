@@ -744,6 +744,24 @@
         "first_seen": "2026-11-28"
       }
     ],
+    "qwant-qwantbot": [
+      {
+        "confirmed": [
+          "2026-12-07"
+        ],
+        "file": "data/ip-snapshots/qwant-qwantbot-2026-12-07.json",
+        "first_seen": "2026-12-07"
+      }
+    ],
+    "qwant-qwantbot-news": [
+      {
+        "confirmed": [
+          "2026-12-07"
+        ],
+        "file": "data/ip-snapshots/qwant-qwantbot-news-2026-12-07.json",
+        "first_seen": "2026-12-07"
+      }
+    ],
     "seznam-seznambot": [
       {
         "confirmed": [
