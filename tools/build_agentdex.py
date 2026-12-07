@@ -45,17 +45,47 @@ def norm(text):
     return re.sub(r"[^a-z0-9]", "", (text or "").lower())
 
 
+# A census token ending in a version ("MistralAI-User/1.0") names the same
+# agent as the token without it.
+VERSION_SUFFIX = re.compile(r"/\d+(?:\.\d+)*$")
+
+# Census tokens that name an agent differently from its record, mapped to the
+# record's id. Each needs the operator's own documentation:
+# - Google-NotebookLM: Google's list of user-triggered fetchers gives it as the
+#   former user agent of Gemini Notebook ("supported until August 2026").
+# - CloudVertexBot: Google's list of common crawlers names this crawler
+#   Google-CloudVertexBot; the census drops the "Google-" prefix.
+CENSUS_ALIASES = {
+    "Google-NotebookLM": "google-gemininotebook",
+    "CloudVertexBot": "google-cloudvertexbot",
+}
+
+
+def census_key(token):
+    return norm(VERSION_SUFFIX.sub("", token or ""))
+
+
 def match_records(census, records):
-    """Map census token -> record, by name or robots control token."""
+    """Map census token -> record, by name or robots control token.
+
+    A version at the end of a census token is ignored, and CENSUS_ALIASES
+    maps the tokens that name an agent differently from its record.
+    """
     index = {}
+    by_id = {}
     for rec in records:
+        by_id[rec.get("id")] = rec
         keys = {norm(rec.get("name"))}
         token = (rec.get("robots") or {}).get("control_token")
         if token:
             keys.add(norm(token))
         for k in keys:
             index.setdefault(k, rec)
-    return {e["token"]: index.get(norm(e["token"])) for e in census}
+    matched = {}
+    for e in census:
+        alias = CENSUS_ALIASES.get(e["token"])
+        matched[e["token"]] = by_id.get(alias) if alias else index.get(census_key(e["token"]))
+    return matched
 
 
 def missing_for_completeness(rec):
