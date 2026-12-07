@@ -7396,5 +7396,77 @@
       "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Yandex's robot table says it does not follow the general rules (User-agent: *) in robots.txt, only rules addressed to it.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "ads-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "yandex-yadirectfetcher",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Yandex does not publish an IP list; its robots use frequently changing addresses in AS13238, AS208722 and AS212066. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Yandex's verification page: all Yandex robots have reverse-DNS hostnames ending in yandex.ru, yandex.net or yandex.com, and the hostname must forward-resolve to the source IP; any other ending is not Yandex. The rule covers every Yandex robot, so it proves the request came from Yandex, not which Yandex robot sent it.",
+        "suffixes": [
+          "*.yandex.ru",
+          "*.yandex.net",
+          "*.yandex.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "YaDirectFetcher/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; YaDirectFetcher/1.0; Dyatel; +http://yandex.com/bots)"
+          ],
+          "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "YaDirectFetcher",
+    "operator": {
+      "name": "Yandex",
+      "url": "https://yandex.com"
+    },
+    "purpose": "Downloads the landing pages of Yandex ads to check that they are available and on topic, for ad placement in search results and on partner sites.",
+    "robots": {
+      "control_token": "YaDirectFetcher",
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Yandex's robot table says it does not use robots.txt and ignores directives set for it.",
+      "tier": "vendor-verified"
+    }
   }
 ]
