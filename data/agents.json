@@ -6812,5 +6812,79 @@
       "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS. Naver says the version in the UA can change without notice.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "ahrefs-ahrefsbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-07",
+        "feed_url": "https://api.ahrefs.com/v3/public/crawler-ip-ranges",
+        "snapshot_file": "data/ip-snapshots/ahrefs-ahrefsbot-2026-12-07.json",
+        "verification_use": "A request claiming this UA is verified if its source IP is in the current feed or FCrDNS confirms an *.ahrefs.com or *.ahrefs.net hostname. Ahrefs publishes one list for both of its crawlers (AhrefsBot and AhrefsSiteAudit), so an address in it does not tell them apart; the UA does."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Ahrefs's robot page (read 2026-12-07): the reverse-DNS suffix of its crawlers' hostnames is always ahrefs.com or ahrefs.net. The page does not spell out the forward lookup; the record applies the usual forward confirmation. The rule covers both Ahrefs crawlers.",
+        "suffixes": [
+          "*.ahrefs.com",
+          "*.ahrefs.net"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "AhrefsBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)"
+          ],
+          "source": "https://ahrefs.com/robot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "AhrefsBot",
+    "operator": {
+      "name": "Ahrefs",
+      "url": "https://ahrefs.com"
+    },
+    "purpose": "Ahrefs's main crawler. It builds the link and site database behind Ahrefs's SEO tools and the index of Yep, Ahrefs's search engine.",
+    "robots": {
+      "control_token": "AhrefsBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://ahrefs.com/robot",
+      "https://api.ahrefs.com/v3/public/crawler-ip-ranges"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
   }
 ]
