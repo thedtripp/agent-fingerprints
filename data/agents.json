@@ -2349,9 +2349,11 @@
     "id": "microsoft-bingbot",
     "identity": {
       "headers": {
-        "accept": null,
-        "distinctive_headers": [],
-        "header_order_notes": "To be captured (section 6, layer 3)."
+        "accept": "*/*",
+        "distinctive_headers": [
+          "from"
+        ],
+        "header_order_notes": "Order varies between requests: 9 verified visits to plzbot.me (HTTP/2, 2026-11-19 to 2026-12-06) used 9 different orders of the same four headers (accept, accept-encoding, from, user-agent); one visit also sent cache-control and pragma first. Do not use header order to identify Bingbot."
       },
       "ip_ranges": {
         "checked_on": "2026-12-07",
@@ -2368,10 +2370,17 @@
       },
       "tls": {
         "capture_status": "captured",
-        "captured_on": "2026-12-02",
-        "http2_fingerprint": "1:4096;2:0;3:4294967295;4:65535;5:16384;6:4294967295;8:0|?|1:?:?:16|m,s,a,p",
-        "ja4": "t13d2212h2_231e334592e8_36bf25f296df",
-        "ja4h": null
+        "captured_on": "2026-12-06",
+        "http2_fingerprint": "1:4096;2:0;3:4294967295;4:10485760;5:16384;6:4294967295;8:0|?|1:?:?:16|m,p,a,s",
+        "ja4": "t13d2013h2_2b729b4bf6f3_e24568c0d440",
+        "ja4h": null,
+        "other_captures": [
+          {
+            "captured_on": "2026-12-02",
+            "http2_fingerprint": "1:4096;2:0;3:4294967295;4:65535;5:16384;6:4294967295;8:0|?|1:?:?:16|m,s,a,p",
+            "ja4": "t13d2212h2_231e334592e8_36bf25f296df"
+          }
+        ]
       },
       "user_agents": [
         {
@@ -2412,7 +2421,8 @@
       "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
       "https://www.bing.com/toolbox/bingbot.json",
       "https://blogs.bing.com/webmaster/June-2010/Bing-crawler-bingbot-on-the-horizon",
-      "plzbot.me admin export"
+      "plzbot.me admin export",
+      "plzbot.me crawler harvest 2026-12-07 (verified by the Agent Fingerprints API)"
     ],
     "status": "active",
     "verification": {
