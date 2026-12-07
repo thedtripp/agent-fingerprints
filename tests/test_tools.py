@@ -379,6 +379,26 @@ class Agentdex(unittest.TestCase):
         self.assertEqual(rows, {"GPTBot": "caught", "MistralAI-Training": "seen",
                                 "Bytespider": "seen", "NeverHeardOf": "known"})
 
+    def test_census_token_with_a_version_matches_its_record(self):
+        matched = dex.match_records([{"token": "MistralAI-User/1.0"}], load_records())
+        self.assertEqual(matched["MistralAI-User/1.0"]["id"], "mistral-mistralai-user")
+
+    def test_census_aliases_match_their_records(self):
+        entries = [{"token": "Google-NotebookLM"}, {"token": "CloudVertexBot"}]
+        matched = dex.match_records(entries, load_records())
+        self.assertEqual(matched["Google-NotebookLM"]["id"], "google-gemininotebook")
+        self.assertEqual(matched["CloudVertexBot"]["id"], "google-cloudvertexbot")
+
+    def test_every_census_alias_names_a_record(self):
+        ids = {r["id"] for r in load_records()}
+        for token, rec_id in dex.CENSUS_ALIASES.items():
+            self.assertIn(rec_id, ids, token)
+
+    def test_a_version_alone_does_not_make_a_match(self):
+        recs = [{"id": "x-a", "name": "Agent"}]
+        self.assertIsNone(dex.match_records([{"token": "Agent2/1.0"}], recs)["Agent2/1.0"])
+        self.assertEqual(dex.match_records([{"token": "Agent/2.0"}], recs)["Agent/2.0"]["id"], "x-a")
+
     def test_summary_counts(self):
         rows = [{"entry": {"function": "A"}, "state": "caught"}, {"entry": {"function": "A"}, "state": "known"},
                 {"entry": {"function": "B"}, "state": "seen"}]
