@@ -13,9 +13,12 @@
     "id": "openai-gptbot",
     "identity": {
       "headers": {
-        "accept": null,
-        "distinctive_headers": [],
-        "header_order_notes": "To be captured (section 6, layer 3)."
+        "accept": "*/*",
+        "distinctive_headers": [
+          "x-openai-host-hash",
+          "from"
+        ],
+        "header_order_notes": "Observed order (plzbot.me, HTTP/1.1, 2 of 2 verified visits, 2026-12-04): x-openai-host-hash, from, user-agent, accept, accept-encoding, host; one of the two also sent referer after user-agent. Host comes last."
       },
       "ip_ranges": {
         "checked_on": "2026-12-07",
@@ -73,7 +76,8 @@
     "sources": [
       "https://developers.openai.com/api/docs/bots",
       "https://openai.com/gptbot.json",
-      "plzbot.me admin export"
+      "plzbot.me admin export",
+      "plzbot.me crawler harvest 2026-12-07 (verified by the Agent Fingerprints API)"
     ],
     "status": "active",
     "verification": {
@@ -2166,9 +2170,11 @@
     "id": "google-googlebot",
     "identity": {
       "headers": {
-        "accept": null,
-        "distinctive_headers": [],
-        "header_order_notes": "To be captured (section 6, layer 3)."
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "distinctive_headers": [
+          "From"
+        ],
+        "header_order_notes": "Observed order (plzbot.me, HTTP/1.1, 5 of 7 verified visits, 2026-11-17 to 2026-11-28): Host, Connection, Accept, From, User-Agent, Accept-Encoding. The other 2 (2026-12-06 and 2026-12-07, plain Googlebot user agent) sent no From and Accept text/plain,text/html,*/*: Host, Connection, Accept, User-Agent, Accept-Encoding."
       },
       "ip_ranges": {
         "checked_on": "2026-12-07",
@@ -2245,7 +2251,8 @@
     },
     "sources": [
       "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
-      "plzbot.me admin export"
+      "plzbot.me admin export",
+      "plzbot.me crawler harvest 2026-12-07 (verified by the Agent Fingerprints API)"
     ],
     "status": "active",
     "verification": {
@@ -2266,9 +2273,11 @@
     "id": "google-googleother",
     "identity": {
       "headers": {
-        "accept": null,
-        "distinctive_headers": [],
-        "header_order_notes": "To be captured (section 6, layer 3)."
+        "accept": "text/html,application/xhtml+xml,application/signed-exchange;v=b3,application/xml;q=0.9,*/*;q=0.8",
+        "distinctive_headers": [
+          "From"
+        ],
+        "header_order_notes": "Observed order (plzbot.me, HTTP/1.1, 1 of 1 verified visits, 2026-11-17): Host, Connection, Accept, From, User-Agent, Accept-Encoding. The same order as Googlebot; the Accept value differs (it includes application/signed-exchange)."
       },
       "ip_ranges": {
         "checked_on": "2026-12-07",
@@ -2328,7 +2337,8 @@
     },
     "sources": [
       "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
-      "plzbot.me admin export"
+      "plzbot.me admin export",
+      "plzbot.me crawler harvest 2026-12-07 (verified by the Agent Fingerprints API)"
     ],
     "status": "active",
     "verification": {
