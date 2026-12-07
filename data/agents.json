@@ -7105,5 +7105,77 @@
       "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Yandex's robot table says it does not follow the general rules (User-agent: *) in robots.txt, only rules addressed to it.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "yandex-yandexrenderresourcesbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Yandex does not publish an IP list; its robots use frequently changing addresses in AS13238, AS208722 and AS212066. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Yandex's verification page: all Yandex robots have reverse-DNS hostnames ending in yandex.ru, yandex.net or yandex.com, and the hostname must forward-resolve to the source IP; any other ending is not Yandex. The rule covers every Yandex robot, so it proves the request came from Yandex, not which Yandex robot sent it.",
+        "suffixes": [
+          "*.yandex.ru",
+          "*.yandex.net",
+          "*.yandex.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "YandexRenderResourcesBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; YandexRenderResourcesBot/1.0; +http://yandex.com/bots)"
+          ],
+          "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "YandexRenderResourcesBot",
+    "operator": {
+      "name": "Yandex",
+      "url": "https://yandex.com"
+    },
+    "purpose": "Loads the resources (scripts, styles) Yandex needs to render pages with JavaScript.",
+    "robots": {
+      "control_token": "YandexRenderResourcesBot",
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Yandex says it ignores robots.txt for a resource when the HTML page that uses it is open to YandexBot, and does not fetch resources of pages disallowed in robots.txt; it does not follow the general rules (User-agent: *). So honors_robots_txt is left null: neither true nor false describes it.",
+      "tier": "vendor-verified"
+    }
   }
 ]
