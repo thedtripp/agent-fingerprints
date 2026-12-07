@@ -6812,5 +6812,877 @@
       "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS. Naver says the version in the UA can change without notice.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "ahrefs-ahrefsbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-07",
+        "feed_url": "https://api.ahrefs.com/v3/public/crawler-ip-ranges",
+        "snapshot_file": "data/ip-snapshots/ahrefs-ahrefsbot-2026-12-07.json",
+        "verification_use": "A request claiming this UA is verified if its source IP is in the current feed or FCrDNS confirms an *.ahrefs.com or *.ahrefs.net hostname. Ahrefs publishes one list for both of its crawlers (AhrefsBot and AhrefsSiteAudit), so an address in it does not tell them apart; the UA does."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Ahrefs's robot page (read 2026-12-07): the reverse-DNS suffix of its crawlers' hostnames is always ahrefs.com or ahrefs.net. The page does not spell out the forward lookup; the record applies the usual forward confirmation. The rule covers both Ahrefs crawlers.",
+        "suffixes": [
+          "*.ahrefs.com",
+          "*.ahrefs.net"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "AhrefsBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)"
+          ],
+          "source": "https://ahrefs.com/robot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "AhrefsBot",
+    "operator": {
+      "name": "Ahrefs",
+      "url": "https://ahrefs.com"
+    },
+    "purpose": "Ahrefs's main crawler. It builds the link and site database behind Ahrefs's SEO tools and the index of Yep, Ahrefs's search engine.",
+    "robots": {
+      "control_token": "AhrefsBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://ahrefs.com/robot",
+      "https://api.ahrefs.com/v3/public/crawler-ip-ranges"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "ahrefs-ahrefssiteaudit",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-07",
+        "feed_url": "https://api.ahrefs.com/v3/public/crawler-ip-ranges",
+        "snapshot_file": "data/ip-snapshots/ahrefs-ahrefssiteaudit-2026-12-07.json",
+        "verification_use": "A request claiming this UA is verified if its source IP is in the current feed or FCrDNS confirms an *.ahrefs.com or *.ahrefs.net hostname. Ahrefs publishes one list for both of its crawlers (AhrefsBot and AhrefsSiteAudit), so an address in it does not tell them apart; the UA does."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Ahrefs's robot page (read 2026-12-07): the reverse-DNS suffix of its crawlers' hostnames is always ahrefs.com or ahrefs.net. The page does not spell out the forward lookup; the record applies the usual forward confirmation. The rule covers both Ahrefs crawlers.",
+        "suffixes": [
+          "*.ahrefs.com",
+          "*.ahrefs.net"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "AhrefsSiteAudit/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; AhrefsSiteAudit/6.1; +http://ahrefs.com/robot/site-audit)",
+            "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.7922.173 Mobile Safari/537.36 (compatible; AhrefsSiteAudit/6.1; +http://ahrefs.com/robot/site-audit)"
+          ],
+          "source": "https://ahrefs.com/robot"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "AhrefsSiteAudit",
+    "operator": {
+      "name": "Ahrefs",
+      "url": "https://ahrefs.com"
+    },
+    "purpose": "Crawls and renders sites for Ahrefs's Site Audit tool, which checks them for technical and on-page SEO issues. It is limited to 30 URLs a minute unless the site's verified owner raises it.",
+    "robots": {
+      "control_token": "AhrefsSiteAudit",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://ahrefs.com/robot",
+      "https://api.ahrefs.com/v3/public/crawler-ip-ranges"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on the IP feed or FCrDNS. Ahrefs says it respects robots.txt, but a site's verified owner can let it ignore robots.txt on that site, so a request to a disallowed path is not by itself a sign of impersonation.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "yandex-yandeximages",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Yandex does not publish an IP list; its robots use frequently changing addresses in AS13238, AS208722 and AS212066. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Yandex's verification page: all Yandex robots have reverse-DNS hostnames ending in yandex.ru, yandex.net or yandex.com, and the hostname must forward-resolve to the source IP; any other ending is not Yandex. The rule covers every Yandex robot, so it proves the request came from Yandex, not which Yandex robot sent it.",
+        "suffixes": [
+          "*.yandex.ru",
+          "*.yandex.net",
+          "*.yandex.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "YandexImages/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; YandexImages/3.0; +http://yandex.com/bots)"
+          ],
+          "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "YandexImages",
+    "operator": {
+      "name": "Yandex",
+      "url": "https://yandex.com"
+    },
+    "purpose": "Indexes images for Yandex Images.",
+    "robots": {
+      "control_token": "YandexImages",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "yandex-yandexmobilebot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Yandex does not publish an IP list; its robots use frequently changing addresses in AS13238, AS208722 and AS212066. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Yandex's verification page: all Yandex robots have reverse-DNS hostnames ending in yandex.ru, yandex.net or yandex.com, and the hostname must forward-resolve to the source IP; any other ending is not Yandex. The rule covers every Yandex robot, so it proves the request came from Yandex, not which Yandex robot sent it.",
+        "suffixes": [
+          "*.yandex.ru",
+          "*.yandex.net",
+          "*.yandex.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "YandexMobileBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (iPhone; CPU iPhone OS 8_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12B411 Safari/600.1.4 (compatible; YandexMobileBot/3.0; +http://yandex.com/bots)"
+          ],
+          "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "YandexMobileBot",
+    "operator": {
+      "name": "Yandex",
+      "url": "https://yandex.com"
+    },
+    "purpose": "Checks whether pages have a layout suited to mobile devices.",
+    "robots": {
+      "control_token": "YandexMobileBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Yandex's robot table says it does not follow the general rules (User-agent: *) in robots.txt, only rules addressed to it.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "yandex-yandexrenderresourcesbot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Yandex does not publish an IP list; its robots use frequently changing addresses in AS13238, AS208722 and AS212066. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Yandex's verification page: all Yandex robots have reverse-DNS hostnames ending in yandex.ru, yandex.net or yandex.com, and the hostname must forward-resolve to the source IP; any other ending is not Yandex. The rule covers every Yandex robot, so it proves the request came from Yandex, not which Yandex robot sent it.",
+        "suffixes": [
+          "*.yandex.ru",
+          "*.yandex.net",
+          "*.yandex.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "YandexRenderResourcesBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; YandexRenderResourcesBot/1.0; +http://yandex.com/bots)"
+          ],
+          "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "YandexRenderResourcesBot",
+    "operator": {
+      "name": "Yandex",
+      "url": "https://yandex.com"
+    },
+    "purpose": "Loads the resources (scripts, styles) Yandex needs to render pages with JavaScript.",
+    "robots": {
+      "control_token": "YandexRenderResourcesBot",
+      "honors_robots_txt": null
+    },
+    "sources": [
+      "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Yandex says it ignores robots.txt for a resource when the HTML page that uses it is open to YandexBot, and does not fetch resources of pages disallowed in robots.txt; it does not follow the general rules (User-agent: *). So honors_robots_txt is left null: neither true nor false describes it.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "yandex-yandexmetrika",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Yandex does not publish an IP list; its robots use frequently changing addresses in AS13238, AS208722 and AS212066. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Yandex's verification page: all Yandex robots have reverse-DNS hostnames ending in yandex.ru, yandex.net or yandex.com, and the hostname must forward-resolve to the source IP; any other ending is not Yandex. The rule covers every Yandex robot, so it proves the request came from Yandex, not which Yandex robot sent it.",
+        "suffixes": [
+          "*.yandex.ru",
+          "*.yandex.net",
+          "*.yandex.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "YandexMetrika/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; YandexMetrika/2.0; +http://yandex.com/bots yabs01)",
+            "Mozilla/5.0 (compatible; YandexMetrika/2.0; +http://yandex.com/bots)",
+            "Mozilla/5.0 (compatible; YandexMetrika/3.0; +http://yandex.com/bots)",
+            "Mozilla/5.0 (compatible; YandexMetrika/4.0; +http://yandex.com/bots)"
+          ],
+          "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "YandexMetrika",
+    "operator": {
+      "name": "Yandex",
+      "url": "https://yandex.com"
+    },
+    "purpose": "The Yandex Metrica robot. Its versions check that site pages (including Yandex Direct ad landing pages) are available and cache CSS to replay pages in Metrica's Webvisor.",
+    "robots": {
+      "control_token": "YandexMetrika",
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Yandex's robot table says the 2.0 variant with 'yabs01' and the 4.0 variant do not use robots.txt at all, and no variant follows the general rules (User-agent: *). Yandex lists four user agents under this name; one pattern covers them.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "yandex-yandexaccessibilitybot",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Yandex does not publish an IP list; its robots use frequently changing addresses in AS13238, AS208722 and AS212066. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Yandex's verification page: all Yandex robots have reverse-DNS hostnames ending in yandex.ru, yandex.net or yandex.com, and the hostname must forward-resolve to the source IP; any other ending is not Yandex. The rule covers every Yandex robot, so it proves the request came from Yandex, not which Yandex robot sent it.",
+        "suffixes": [
+          "*.yandex.ru",
+          "*.yandex.net",
+          "*.yandex.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "YandexAccessibilityBot/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; YandexAccessibilityBot/3.0; +http://yandex.com/bots)"
+          ],
+          "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "YandexAccessibilityBot",
+    "operator": {
+      "name": "Yandex",
+      "url": "https://yandex.com"
+    },
+    "purpose": "Downloads pages to check that they are accessible to users. It sends up to 3 requests a second and ignores the crawl-rate setting in Yandex Webmaster.",
+    "robots": {
+      "control_token": "YandexAccessibilityBot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Yandex's robot table says it does not follow the general rules (User-agent: *) in robots.txt, only rules addressed to it.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "yandex-yandexfavicons",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Yandex does not publish an IP list; its robots use frequently changing addresses in AS13238, AS208722 and AS212066. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Yandex's verification page: all Yandex robots have reverse-DNS hostnames ending in yandex.ru, yandex.net or yandex.com, and the hostname must forward-resolve to the source IP; any other ending is not Yandex. The rule covers every Yandex robot, so it proves the request came from Yandex, not which Yandex robot sent it.",
+        "suffixes": [
+          "*.yandex.ru",
+          "*.yandex.net",
+          "*.yandex.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "YandexFavicons/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; YandexFavicons/1.0; +http://yandex.com/bots)"
+          ],
+          "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "YandexFavicons",
+    "operator": {
+      "name": "Yandex",
+      "url": "https://yandex.com"
+    },
+    "purpose": "Downloads sites' favicons to show in Yandex search results.",
+    "robots": {
+      "control_token": "YandexFavicons",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Yandex's robot table says it does not follow the general rules (User-agent: *) in robots.txt, only rules addressed to it.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "ads-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "yandex-yadirectfetcher",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Yandex does not publish an IP list; its robots use frequently changing addresses in AS13238, AS208722 and AS212066. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Yandex's verification page: all Yandex robots have reverse-DNS hostnames ending in yandex.ru, yandex.net or yandex.com, and the hostname must forward-resolve to the source IP; any other ending is not Yandex. The rule covers every Yandex robot, so it proves the request came from Yandex, not which Yandex robot sent it.",
+        "suffixes": [
+          "*.yandex.ru",
+          "*.yandex.net",
+          "*.yandex.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "YaDirectFetcher/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; YaDirectFetcher/1.0; Dyatel; +http://yandex.com/bots)"
+          ],
+          "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "YaDirectFetcher",
+    "operator": {
+      "name": "Yandex",
+      "url": "https://yandex.com"
+    },
+    "purpose": "Downloads the landing pages of Yandex ads to check that they are available and on topic, for ad placement in search results and on partner sites.",
+    "robots": {
+      "control_token": "YaDirectFetcher",
+      "honors_robots_txt": false
+    },
+    "sources": [
+      "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Yandex's robot table says it does not use robots.txt and ignores directives set for it.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "ads-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "yandex-yandexdirect",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Yandex does not publish an IP list; its robots use frequently changing addresses in AS13238, AS208722 and AS212066. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Yandex's verification page: all Yandex robots have reverse-DNS hostnames ending in yandex.ru, yandex.net or yandex.com, and the hostname must forward-resolve to the source IP; any other ending is not Yandex. The rule covers every Yandex robot, so it proves the request came from Yandex, not which Yandex robot sent it.",
+        "suffixes": [
+          "*.yandex.ru",
+          "*.yandex.net",
+          "*.yandex.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "YandexDirect/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; YandexDirect/3.0; +http://yandex.com/bots)"
+          ],
+          "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "YandexDirect",
+    "operator": {
+      "name": "Yandex",
+      "url": "https://yandex.com"
+    },
+    "purpose": "Downloads pages of Yandex Advertising Network partner sites to work out their topics, so matching ads can be shown.",
+    "robots": {
+      "control_token": "YandexDirect",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS. Yandex's robot table says it does not follow the general rules (User-agent: *) in robots.txt, only rules addressed to it.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "yandex-yandexvideo",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Yandex does not publish an IP list; its robots use frequently changing addresses in AS13238, AS208722 and AS212066. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Yandex's verification page: all Yandex robots have reverse-DNS hostnames ending in yandex.ru, yandex.net or yandex.com, and the hostname must forward-resolve to the source IP; any other ending is not Yandex. The rule covers every Yandex robot, so it proves the request came from Yandex, not which Yandex robot sent it.",
+        "suffixes": [
+          "*.yandex.ru",
+          "*.yandex.net",
+          "*.yandex.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "YandexVideo/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; YandexVideo/3.0; +http://yandex.com/bots)"
+          ],
+          "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "YandexVideo",
+    "operator": {
+      "name": "Yandex",
+      "url": "https://yandex.com"
+    },
+    "purpose": "Indexes videos for Yandex video search.",
+    "robots": {
+      "control_token": "YandexVideo",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS.",
+      "tier": "vendor-verified"
+    }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "yandex-yandexwebmaster",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "feed_url": null,
+        "snapshot_file": null,
+        "verification_use": "Yandex does not publish an IP list; its robots use frequently changing addresses in AS13238, AS208722 and AS212066. Verify by FCrDNS instead."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Yandex's verification page: all Yandex robots have reverse-DNS hostnames ending in yandex.ru, yandex.net or yandex.com, and the hostname must forward-resolve to the source IP; any other ending is not Yandex. The rule covers every Yandex robot, so it proves the request came from Yandex, not which Yandex robot sent it.",
+        "suffixes": [
+          "*.yandex.ru",
+          "*.yandex.net",
+          "*.yandex.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "YandexWebmaster/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; YandexWebmaster/2.0; +http://yandex.com/bots)"
+          ],
+          "source": "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "YandexWebmaster",
+    "operator": {
+      "name": "Yandex",
+      "url": "https://yandex.com"
+    },
+    "purpose": "The Yandex Webmaster robot, which fetches pages for site owners' Yandex Webmaster tools.",
+    "robots": {
+      "control_token": "YandexWebmaster",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://yandex.com/support/webmaster/en/robot-workings/check-yandex-robots.html"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS.",
+      "tier": "vendor-verified"
+    }
   }
 ]

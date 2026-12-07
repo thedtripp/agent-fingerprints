@@ -1,6 +1,24 @@
 {
   "about": "History of every vendor IP feed snapshot: for each record, each distinct prefix set the feed has published, the date it was first seen (the date in the file name), and every date it was confirmed against the live feed. Written by tools/snapshot_feeds.py; see README.md.",
   "feeds": {
+    "ahrefs-ahrefsbot": [
+      {
+        "confirmed": [
+          "2026-12-07"
+        ],
+        "file": "data/ip-snapshots/ahrefs-ahrefsbot-2026-12-07.json",
+        "first_seen": "2026-12-07"
+      }
+    ],
+    "ahrefs-ahrefssiteaudit": [
+      {
+        "confirmed": [
+          "2026-12-07"
+        ],
+        "file": "data/ip-snapshots/ahrefs-ahrefssiteaudit-2026-12-07.json",
+        "first_seen": "2026-12-07"
+      }
+    ],
     "amazon-amazonbot": [
       {
         "confirmed": [
