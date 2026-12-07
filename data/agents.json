@@ -5796,9 +5796,12 @@
     "id": "google-appengine",
     "identity": {
       "headers": {
-        "accept": null,
-        "distinctive_headers": [],
-        "header_order_notes": "To be captured (section 6, layer 3)."
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "distinctive_headers": [
+          "Accept-Charset",
+          "X-Cloud-Trace-Context"
+        ],
+        "header_order_notes": "Observed order (plzbot.me, HTTP/1.1, 2 of 2 verified visits): Host, Accept, Accept-Language, Accept-Charset, Pragma, Cache-Control, referer, X-Cloud-Trace-Context, Connection, User-Agent, Accept-Encoding"
       },
       "ip_ranges": {
         "checked_on": "2026-12-07",
@@ -5815,9 +5818,10 @@
         ]
       },
       "tls": {
-        "capture_status": "not-captured",
+        "capture_status": "captured",
+        "captured_on": "2026-12-07",
         "http2_fingerprint": null,
-        "ja4": null,
+        "ja4": "t13d181200_e8a523a41297_6a3d802a7139",
         "ja4h": null
       },
       "user_agents": [
@@ -5828,6 +5832,15 @@
             "AppEngine-Google; (+http://code.google.com/appengine; appid: APPID)"
           ],
           "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers"
+        },
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "AppEngine-Google",
+          "samples": [
+            "Mozilla/5.0 (Android 13; Mobile; rv:109.0) Gecko/112.0 Firefox/112.0 AppEngine-Google; (+http://code.google.com/appengine; appid: s~virustotalcloud)",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36 AppEngine-Google; (+http://code.google.com/appengine; appid: s~virustotalcloud)"
+          ],
+          "source": "plzbot.me crawler harvest 2026-12-07 (verified by the Agent Fingerprints API)"
         }
       ],
       "web_bot_auth": {
@@ -5850,7 +5863,8 @@
     "sources": [
       "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
       "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
-      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests"
+      "https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests",
+      "plzbot.me crawler harvest 2026-12-07 (verified by the Agent Fingerprints API)"
     ],
     "status": "active",
     "verification": {
