@@ -7827,5 +7827,78 @@
       "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS or the IP feed. Qwant's documented format is Qwantbot{-news}/X.Y_{worker_id}, where the optional worker_id names the machine that sent the request.",
       "tier": "vendor-verified"
     }
+  },
+  {
+    "category": "search-crawler",
+    "declared_vs_observed": {
+      "discrepancies": []
+    },
+    "first_seen": "2026-12-07",
+    "id": "qwant-qwantbot-news",
+    "identity": {
+      "headers": {
+        "accept": null,
+        "distinctive_headers": [],
+        "header_order_notes": "To be captured (section 6, layer 3)."
+      },
+      "ip_ranges": {
+        "checked_on": "2026-12-07",
+        "feed_url": "https://help.qwant.com/qwantbot.json",
+        "snapshot_file": "data/ip-snapshots/qwant-qwantbot-news-2026-12-07.json",
+        "verification_use": "A request claiming this UA is verified if its source IP is in the current feed or FCrDNS confirms an *.qwant.com hostname. Qwant publishes one list for its robots, so an address in it does not tell Qwantbot-news apart from Qwant's other robot; the UA does. The page's own reverse-DNS example address (91.242.162.1) is outside the feed as read on 2026-12-07, so the feed may not hold every crawler address; a miss is not proof of a fake, and FCrDNS is Qwant's recommended method."
+      },
+      "mcp": null,
+      "rdns": {
+        "notes": "Qwant's bot page (read 2026-12-07) names reverse DNS as the recommended check: the hostname must end in qwant.com and must forward-resolve to the source IP (example: qwantbot-1-162-242-91.qwant.com). The rule covers Qwant's robots in general, so it proves the request came from Qwant, not which Qwant robot sent it.",
+        "suffixes": [
+          "*.qwant.com"
+        ]
+      },
+      "tls": {
+        "capture_status": "not-captured",
+        "http2_fingerprint": null,
+        "ja4": null,
+        "ja4h": null
+      },
+      "user_agents": [
+        {
+          "last_verified": "2026-12-07",
+          "pattern": "Qwantbot-news/\\d+\\.\\d+",
+          "samples": [
+            "Mozilla/5.0 (compatible; Qwantbot-news/2.0; +https://help.qwant.com/bot/)"
+          ],
+          "source": "https://help.qwant.com/hc/fr-fr/articles/51146433634833-Le-bot-Qwant-QwantBot-et-le-fichier-robots-txt"
+        }
+      ],
+      "web_bot_auth": {
+        "key_directory": null,
+        "signature_agent": null,
+        "signs_requests": false
+      }
+    },
+    "last_verified": "2026-12-07",
+    "name": "Qwantbot-news",
+    "operator": {
+      "name": "Qwant",
+      "url": "https://www.qwant.com"
+    },
+    "purpose": "Qwant's crawler for Qwant News.",
+    "robots": {
+      "control_token": "Qwantbot",
+      "honors_robots_txt": true
+    },
+    "sources": [
+      "https://help.qwant.com/hc/fr-fr/articles/51146433634833-Le-bot-Qwant-QwantBot-et-le-fichier-robots-txt",
+      "https://help.qwant.com/qwantbot.json"
+    ],
+    "status": "active",
+    "verification": {
+      "methods": [
+        "ip-feed",
+        "fcrdns"
+      ],
+      "spoofing_notes": "UA is trivially spoofed; rely on FCrDNS or the IP feed. Qwant's robots.txt instructions use the single token Qwantbot; the page names no separate token for the news robot.",
+      "tier": "vendor-verified"
+    }
   }
 ]
