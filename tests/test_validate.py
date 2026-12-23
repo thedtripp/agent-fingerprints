@@ -49,7 +49,18 @@ class Failures(unittest.TestCase):
 
     def test_exclude_must_be_re2_compatible(self):
         for pattern in ("facebookexternalhit(?=.*Twitterbot)", "(?<!meta)Facebot", "(Facebot) \\1"):
-            self.assertIn("which RE2", self.excluding(pattern), pattern)
+            self.assertIn("does not compile in RE2", self.excluding(pattern), pattern)
+
+    def test_pattern_must_be_re2_compatible(self):
+        # All of these compile in Python and match GPTBot's samples; Go rejects them.
+        def with_pattern(pattern):
+            def mutate(rs):
+                next(r for r in rs if r["id"] == "openai-gptbot")["identity"]["user_agents"][0]["pattern"] = pattern
+            return self.check(mutate)
+        for pattern in ("GPTBot(?=/\\d)", "(?<!x)GPTBot/\\d", "GPTBot/\\d++", "(?x)GPTBot/\\d"):
+            out = with_pattern(pattern)
+            self.assertIn(f"openai-gptbot: pattern {pattern!r} does not compile in RE2", out)
+            self.assertNotIn("does not match its sample", out)
 
     def test_exclude_must_not_match_own_samples(self):
         # Applied case-insensitively, so "FACEBOOKEXTERNALHIT" excludes the record's own sample.
@@ -104,15 +115,11 @@ class Failures(unittest.TestCase):
         self.assertTrue(re.search(ua["pattern"], imessage, re.IGNORECASE))
         self.assertTrue(any(re.search(ex["pattern"], imessage, re.IGNORECASE) for ex in ua["excludes"]))
 
-    def test_non_re2_scanner(self):
-        self.assertIsNone(validate.non_re2("Facebot Twitterbot"))
-        self.assertIsNone(validate.non_re2("\\(?=x"))  # escaped paren, then optional "("
-        self.assertIsNone(validate.non_re2("[(?=]x"))  # inside a character class
-        self.assertIsNone(validate.non_re2("a\\\\1"))  # a literal backslash, then "1"
-        self.assertIsNone(validate.non_re2("(?P<n>a)(?i)b"))
-        self.assertEqual(validate.non_re2("a(?!b)"), "(?!")
-        self.assertEqual(validate.non_re2("(?P<n>a)(?P=n)"), "(?P=")
-        self.assertEqual(validate.non_re2("(a)\\2"), "\\2")
+    def test_non_re2(self):
+        for pattern in ("Facebot Twitterbot", "\\(?=x", "[(?=]x", "a\\\\1", "(?P<n>a)(?i:b)"):
+            self.assertIsNone(validate.non_re2(pattern), pattern)
+        for pattern in ("a(?!b)", "(?P<n>a)(?P=n)", "(a)\\1", "a\\Z", "a{1001}"):
+            self.assertTrue(validate.non_re2(pattern), pattern)
 
     def test_missing_snapshot_file(self):
         def mutate(rs):
@@ -163,6 +170,31 @@ class Failures(unittest.TestCase):
         def mutate(rs):
             rs[0]["category"] = "not-a-category"
         self.assertIn("schema error at category", self.check(mutate))
+
+    def test_impossible_dates_are_rejected(self):
+        def find(rs, rid):
+            return next(r for r in rs if r["id"] == rid)
+
+        def discrepancy(rs, d):
+            find(rs, "openai-gptbot")["declared_vs_observed"] = {"discrepancies": [{"date": d, "summary": "test"}]}
+
+        def capture(rs, d):
+            find(rs, "openai-gptbot")["identity"]["tls"]["captured_on"] = d
+
+        fields = {
+            "last_verified": lambda rs, d: find(rs, "openai-gptbot").update(last_verified=d),
+            "first_seen": lambda rs, d: find(rs, "openai-gptbot").update(first_seen=d),
+            "identity.user_agents.0.last_verified":
+                lambda rs, d: find(rs, "openai-gptbot")["identity"]["user_agents"][0].update(last_verified=d),
+            "identity.ip_ranges.checked_on":
+                lambda rs, d: find(rs, "openai-gptbot")["identity"]["ip_ranges"].update(checked_on=d),
+            "identity.tls.captured_on": capture,
+            "declared_vs_observed.discrepancies.0.date": discrepancy,
+        }
+        for path, put in fields.items():
+            for bad in ("2026-13-45", "2026-02-29", "20261205", "soon"):
+                with self.subTest(path=path, date=bad):
+                    self.assertIn(f"openai-gptbot: schema error at {path}:", self.check(lambda rs: put(rs, bad)))
 
 
 if __name__ == "__main__":

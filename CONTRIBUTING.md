@@ -83,7 +83,8 @@ Both commands should pass on a fresh clone.
 
    The validator checks:
    - the schema and the canonical format;
-   - that every pattern matches its samples and no exclusion matches them;
+   - that every date is a real calendar date;
+   - that every pattern compiles in RE2 and matches its samples, and no exclusion matches them;
    - that no sample is claimed by two records;
    - that every feed has a snapshot on disk and agrees with the feed history;
    - that each tier is backed by a method;
