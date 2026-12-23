@@ -17,6 +17,8 @@ Every fact in a record must be citable. Downstream services use this dataset to 
 
 If an agent can't be sourced yet, it stays in the census (`data/census.json`) until it can. Claude-SearchBot, for example, is documented but has no published user-agent string, so it waits there.
 
+Two records from the initial release, ClaudeBot and Claude-User, predate this rule: Anthropic names both bots but publishes neither full user-agent string. Their `source` says so in place of a link. Don't add new records this way; if you find a source for either string, please send it.
+
 **Never submit raw visitor IP addresses or hostnames.** Submit fingerprints and counts only. The import tools never read them, and a pull request that contains them will be closed.
 
 ## Setup
