@@ -42,7 +42,7 @@
           "$ref": "#/$defs/date"
         },
         "pattern": {
-          "description": "Token-anchored regex; must compile and must match every entry in samples.",
+          "description": "Token-anchored regex; must compile, must be RE2-compatible (no lookarounds or backreferences) and must match every entry in samples.",
           "minLength": 1,
           "type": "string"
         },
@@ -94,7 +94,14 @@
       "additionalProperties": true,
       "properties": {
         "discrepancies": {
-          "description": "Declared-vs-observed identity discrepancies. Item shape is not fixed yet.",
+          "description": "Declared-vs-observed identity discrepancies. Item shape is not fixed yet, but a date must be a real one.",
+          "items": {
+            "properties": {
+              "date": {
+                "$ref": "#/$defs/date"
+              }
+            }
+          },
           "type": "array"
         }
       },
@@ -177,6 +184,7 @@
                 "null"
               ],
               "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
               "description": "Date the snapshot's prefixes were last confirmed against the live feed (set by tools/snapshot_feeds.py)."
             }
           },

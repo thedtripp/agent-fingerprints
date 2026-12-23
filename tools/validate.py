@@ -6,13 +6,15 @@ Failing checks (exit code 1):
   2. data/agents.json is a JSON array in canonical format
      (json.dumps(indent=2, sort_keys=True) plus a trailing newline), so every
      tool that rewrites it produces minimal diffs.
-  3. Every record validates against the schema.
+  3. Every record validates against the schema, and every date in it is a real
+     calendar date.
   4. Record ids are unique and every record has at least one source.
-  5. Every user_agents pattern compiles and matches each of its own samples,
-     and has at least one sample (an empty list would make the check vacuous).
-     Every user_agents[].excludes pattern compiles, uses only RE2 syntax (no
-     lookarounds or backreferences, so the Go API can use it), and matches
-     none of the record's own samples (case-insensitively, as it is applied).
+  5. Every user_agents pattern compiles, in Python and in RE2 (which has no
+     lookarounds or backreferences; the Go API needs RE2 syntax), matches each
+     of its own samples, and has at least one sample (an empty list would make
+     the check vacuous). Every user_agents[].excludes pattern compiles in both
+     too, and matches none of the record's own samples (case-insensitively, as
+     it is applied).
   6. A record with ip_ranges.feed_url has a snapshot_file that exists, parses,
      and holds at least one CIDR prefix.
   7. A vendor-verified record names at least one verification method.
@@ -41,48 +43,27 @@ import re
 import sys
 from pathlib import Path
 
-from jsonschema import Draft202012Validator
+import re2
+from jsonschema import Draft202012Validator, FormatChecker
 
 STALE_DAYS = 90
 PREFIX_KEYS = ("ipv4Prefix", "ipv6Prefix", "ip_prefix", "ipv6_prefix")
 
-# Group openers Python accepts and RE2 (Go's regexp) rejects: lookahead,
-# lookbehind, atomic groups, conditionals and named backreferences.
-NON_RE2_GROUPS = ("(?=", "(?!", "(?<=", "(?<!", "(?>", "(?(", "(?P=")
+_RE2_OPTIONS = re2.Options()
+_RE2_OPTIONS.log_errors = False  # reported as failures, not on stderr
 
 
 def non_re2(pattern):
-    """Return the first construct in pattern that RE2 does not support, or None.
+    """Return RE2's reason for rejecting pattern, or None if it compiles.
 
-    Scans the pattern token by token, so escaped characters ("\\(?=") and
-    character classes ("[(?=]") are not mistaken for groups, and a literal
-    backslash ("\\\\1") is not mistaken for a backreference.
+    The Go API compiles patterns with Go's regexp package, which takes RE2's
+    syntax, so a pattern only Python accepts would stop the API from starting.
     """
-    i, n = 0, len(pattern)
-    while i < n:
-        c = pattern[i]
-        if c == "\\":
-            if pattern[i + 1:i + 2] in tuple("123456789"):
-                return pattern[i:i + 2]
-            if pattern[i + 1:i + 3] in ("g<", "k<"):
-                return pattern[i:i + 3]
-            i += 2
-        elif c == "[":
-            i += 1
-            if pattern[i:i + 1] == "^":
-                i += 1
-            if pattern[i:i + 1] == "]":
-                i += 1
-            while i < n and pattern[i] != "]":
-                i += 2 if pattern[i] == "\\" else 1
-            i += 1
-        elif c == "(":
-            for opener in NON_RE2_GROUPS:
-                if pattern.startswith(opener, i):
-                    return opener
-            i += 1
-        else:
-            i += 1
+    try:
+        re2.compile(pattern, _RE2_OPTIONS)
+    except re2.error as exc:
+        reason = exc.args[0] if exc.args else exc
+        return reason.decode("utf-8", "replace") if isinstance(reason, bytes) else str(reason)
     return None
 
 
@@ -117,7 +98,9 @@ def check(root: Path, today=None):
         failures.append("data/agents.json is not in canonical format "
                         "(rewrite with json.dumps(indent=2, sort_keys=True) + newline)")
 
-    validator = Draft202012Validator(schema)
+    # Formats are only annotations unless a checker is passed. "date" rejects
+    # dates that have the right shape but do not exist, such as 2026-13-45.
+    validator = Draft202012Validator(schema, format_checker=FormatChecker(formats=["date"]))
     today = today or datetime.date.today()
     seen_ids = set()
 
@@ -143,6 +126,10 @@ def check(root: Path, today=None):
             except re.error as exc:
                 failures.append(f"{rid}: pattern does not compile: {pattern!r} ({exc})")
                 continue
+            reason = non_re2(pattern)
+            if reason:
+                failures.append(f"{rid}: pattern {pattern!r} does not compile in RE2 "
+                                f"(the Go API's regex engine): {reason}")
             if not ua.get("samples"):
                 failures.append(f"{rid}: pattern {pattern!r} has no samples to test it against")
             for sample in ua.get("samples") or []:
@@ -158,10 +145,10 @@ def check(root: Path, today=None):
                 except re.error as exc:
                     failures.append(f"{rid}: exclude pattern does not compile: {pattern!r} ({exc})")
                     continue
-                construct = non_re2(pattern)
-                if construct:
-                    failures.append(f"{rid}: exclude pattern {pattern!r} uses {construct!r}, "
-                                    "which RE2 (the Go API's regex engine) does not support")
+                reason = non_re2(pattern)
+                if reason:
+                    failures.append(f"{rid}: exclude pattern {pattern!r} does not compile in RE2 "
+                                    f"(the Go API's regex engine): {reason}")
                 for sample in own_samples:
                     if compiled.search(sample):
                         failures.append(f"{rid}: exclude pattern {pattern!r} matches the record's own "
@@ -191,7 +178,7 @@ def check(root: Path, today=None):
             if age > STALE_DAYS:
                 warnings.append(f"{rid}: last verified {age} days ago")
         except ValueError:
-            pass  # a malformed date is already a schema error
+            pass  # already a schema error: the "date" format check above rejects it
 
     failures.extend(check_history(root, records))
     failures.extend(check_ua_overlap(records))
