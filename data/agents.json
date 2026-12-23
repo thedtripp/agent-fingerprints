@@ -125,7 +125,7 @@
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)"
           ],
-          "source": "https://claude.com/crawling/bots.json"
+          "source": "No published source: Anthropic names this bot but does not publish its full user-agent string (checked 2026-12-23). The sample is unsourced."
         }
       ],
       "web_bot_auth": {
@@ -572,7 +572,7 @@
           "samples": [
             "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)"
           ],
-          "source": "https://claude.com/crawling/bots.json"
+          "source": "No published source: Anthropic names this bot but does not publish its full user-agent string (checked 2026-12-23). The sample is unsourced."
         }
       ],
       "web_bot_auth": {
