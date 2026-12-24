@@ -465,16 +465,21 @@ def main():
 
         old_path = ROOT / ip["snapshot_file"] if ip.get("snapshot_file") else None
         previous = None
-        if old_path and old_path.exists():
+        unreadable = None
+        if old_path:
             try:
                 previous = prefixes_of(old_path.read_bytes())
-            except Exception:
-                previous = None
+            except Exception as exc:  # missing, not JSON, or empty
+                unreadable = (f"cannot compare with {ip['snapshot_file']} ({type(exc).__name__}); "
+                              "snapshot not updated")
 
+        # Only allowing any drop (--max-drop 1) skips the comparison.
         drop = prefix_drop(previous, current, args.max_drop)
+        if unreadable and args.max_drop < 1:
+            drop = unreadable
         if drop:
             failures.append(f"{rid}: {url}: {drop}")
-            print(f"{rid}: PREFIX DROP ({drop})")
+            print(f"{rid}: {'OLD SNAPSHOT UNREADABLE' if previous is None else 'PREFIX DROP'} ({drop})")
             continue
 
         if not args.dry_run and ip.get("checked_on") != args.date:
@@ -511,7 +516,7 @@ def main():
         print("ip-history.json updated")
 
     if failures:
-        print(f"{len(failures)} feed(s) failed (could not be fetched or parsed, or lost too many prefixes)")
+        print(f"{len(failures)} feed(s) failed (could not be fetched or parsed, lost too many prefixes, or had an unreadable old snapshot)")
         return 1
     return 0
 
