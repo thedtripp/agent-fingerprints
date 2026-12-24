@@ -12,6 +12,49 @@ class ShippedDataset(unittest.TestCase):
         self.assertGreater(count, 0)
 
 
+class ReportOrder(unittest.TestCase):
+    def test_every_rule_about_one_record_in_order(self):
+        with TempRepo() as repo:
+            records = repo.records()
+            bad = next(r for r in records if r["id"] == "openai-gptbot")
+            bad["last_verified"] = "2026-13-45"
+            bad["sources"] = []
+            bad["identity"]["user_agents"] = [
+                {"pattern": "(", "samples": ["x"]},
+                {"pattern": "Zed(?=/)", "samples": []},
+                {"pattern": "Zed/\\d", "samples": ["zed"],
+                 "excludes": [{"pattern": ")"}, {"pattern": "(?=z)zed"}]},
+            ]
+            bad["identity"]["ip_ranges"] = {"feed_url": "https://example.com/feed.json"}
+            bad["identity"]["tls"] = {"capture_status": "captured"}
+            bad["verification"] = {"tier": "vendor-verified", "methods": []}
+            repo.write(records + [bad])
+            failures, _, _ = validate.check(repo.root)
+
+        mine = [f.removeprefix("openai-gptbot: ") for f in failures if f.startswith("openai-gptbot: ")]
+        rules = [f for f in mine if not f.startswith("schema error at ")]
+        once = [
+            "no sources",
+            "pattern does not compile: '('",
+            "pattern 'Zed(?=/)' does not compile in RE2",
+            "pattern 'Zed(?=/)' has no samples",
+            "pattern 'Zed/\\\\d' does not match its sample 'zed'",
+            "exclude pattern does not compile: ')'",
+            "exclude pattern '(?=z)zed' does not compile in RE2",
+            "exclude pattern '(?=z)zed' matches the record's own sample 'zed'",
+            "has a feed_url but no snapshot_file",
+            "vendor-verified but verification.methods is empty",
+            "tls.capture_status is captured but no JA4",
+        ]
+        expected = once + ["duplicate id"] + once
+        self.assertEqual(len(rules), len(expected), rules)
+        for got, want in zip(rules, expected):
+            self.assertTrue(got.startswith(want), f"{got!r} should start with {want!r}")
+        # Schema errors come before the other rules.
+        self.assertTrue(mine[0].startswith("schema error at "))
+        self.assertEqual([f for f in mine[:mine.index("no sources")] if not f.startswith("schema error at ")], [])
+
+
 class Failures(unittest.TestCase):
     def check(self, mutate):
         with TempRepo() as repo:
