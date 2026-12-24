@@ -60,7 +60,9 @@ jobs:
           fi
           # snapshot_feeds.py exits 1 if any feed could not be fetched or
           # parsed (and prints "<id>: FETCH FAILED (...)" for it) or lost more
-          # than max_drop of its prefixes ("<id>: PREFIX DROP (...)"). Retry
+          # than max_drop of its prefixes ("<id>: PREFIX DROP (...)"), or if its old
+          # snapshot is missing or damaged, so there is nothing to compare
+          # with ("<id>: OLD SNAPSHOT UNREADABLE (...)"). Retry
           # twice for transient network errors and partial vendor responses;
           # a re-run is idempotent.
           ok=false
@@ -72,7 +74,7 @@ jobs:
             [ "$attempt" = 3 ] || { echo "Attempt ${attempt} failed; retrying in 60s"; sleep 60; }
           done
           if [ "$ok" != true ]; then
-            failed="$(grep -E ': (FETCH FAILED|PREFIX DROP) \(' "$RUNNER_TEMP/snapshot.log" || true)"
+            failed="$(grep -E ': (FETCH FAILED|PREFIX DROP|OLD SNAPSHOT UNREADABLE) \(' "$RUNNER_TEMP/snapshot.log" || true)"
             [ -n "$failed" ] || failed="tools/snapshot_feeds.py failed without naming a feed; see the log above"
             while IFS= read -r line; do
               echo "::error title=IP feed refresh failed::$line"
@@ -87,6 +89,10 @@ jobs:
                 echo
                 echo "A PREFIX DROP usually means the vendor answered with part of its list; the next run normally clears it."
                 echo "If the vendor really did withdraw those ranges, check its feed, then run this workflow by hand with **allow_large_drop** ticked."
+              fi
+              if grep -q 'OLD SNAPSHOT UNREADABLE' <<< "$failed"; then
+                echo
+                echo "An OLD SNAPSHOT UNREADABLE means the file in this repo is missing or damaged: restore it from git history."
               fi
             } >> "$GITHUB_STEP_SUMMARY"
             exit 1

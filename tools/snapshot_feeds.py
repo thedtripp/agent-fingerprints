@@ -12,7 +12,7 @@ For each record with a feed_url this tool:
      ip_ranges.feed_service names the service to read), and contains CIDR
      prefixes,
   3. compares its prefix set with the record's current snapshot_file,
-  4. when the prefixes differ (or the snapshot is missing), writes
+  4. when the prefixes differ (or the record has no snapshot yet), writes
      data/ip-snapshots/<record-id>-<date>.json and points snapshot_file at it,
   5. records the date in ip_ranges.checked_on, whether or not the feed
      changed. The snapshot file's date says when the prefixes last changed;
@@ -34,11 +34,15 @@ one. Its snapshot and checked_on are left as they were and the run exits
 1, printing "<id>: PREFIX DROP (...)". For a genuine large change, re-run
 with --max-drop 1 after checking the vendor's feed.
 
+A snapshot_file that is missing or can't be read is a failure too, printed as
+"<id>: OLD SNAPSHOT UNREADABLE (...)": there is nothing to compare the feed
+with. Restore the file from git history, or re-run with --max-drop 1.
+
 Usage:
   python3 tools/snapshot_feeds.py [--dry-run] [--date YYYY-MM-DD] [--force]
                                   [--max-drop FRACTION]
-Exit code 0 on success, 1 if any feed could not be fetched or parsed or
-lost more than --max-drop of its prefixes.
+Exit code 0 on success, 1 if any feed could not be fetched or parsed,
+lost more than --max-drop of its prefixes, or had an unreadable old snapshot.
 """
 
 import argparse
@@ -465,16 +469,21 @@ def main():
 
         old_path = ROOT / ip["snapshot_file"] if ip.get("snapshot_file") else None
         previous = None
-        if old_path and old_path.exists():
+        unreadable = None
+        if old_path:
             try:
                 previous = prefixes_of(old_path.read_bytes())
-            except Exception:
-                previous = None
+            except Exception as exc:  # missing, not JSON, or empty
+                unreadable = (f"cannot compare with {ip['snapshot_file']} ({type(exc).__name__}); "
+                              "snapshot not updated")
 
+        # Only allowing any drop (--max-drop 1) skips the comparison.
         drop = prefix_drop(previous, current, args.max_drop)
+        if unreadable and args.max_drop < 1:
+            drop = unreadable
         if drop:
             failures.append(f"{rid}: {url}: {drop}")
-            print(f"{rid}: PREFIX DROP ({drop})")
+            print(f"{rid}: {'OLD SNAPSHOT UNREADABLE' if previous is None else 'PREFIX DROP'} ({drop})")
             continue
 
         if not args.dry_run and ip.get("checked_on") != args.date:
@@ -511,7 +520,7 @@ def main():
         print("ip-history.json updated")
 
     if failures:
-        print(f"{len(failures)} feed(s) failed (could not be fetched or parsed, or lost too many prefixes)")
+        print(f"{len(failures)} feed(s) failed (could not be fetched or parsed, lost too many prefixes, or had an unreadable old snapshot)")
         return 1
     return 0
 
