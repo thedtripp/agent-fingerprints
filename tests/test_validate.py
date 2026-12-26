@@ -265,8 +265,10 @@ class FeedHistory(unittest.TestCase):
         import json
         doc = json.loads((ROOT / "data" / "ip-history.json").read_text())
         files = [e["file"] for e in doc["feeds"]["openai-chatgpt-user"]]
-        self.assertEqual(files, ["data/ip-snapshots/openai-chatgpt-user-2026-11-28.json",
-                                 "data/ip-snapshots/openai-chatgpt-user-2026-12-04.json"])
+        # Only the first two: the list grows whenever the feed changes, and the
+        # refresh workflow runs these tests on the refreshed data.
+        self.assertEqual(files[:2], ["data/ip-snapshots/openai-chatgpt-user-2026-11-28.json",
+                                     "data/ip-snapshots/openai-chatgpt-user-2026-12-04.json"])
 
     def test_missing_history_for_a_feed(self):
         self.assertIn("has a snapshot_file but no history",
