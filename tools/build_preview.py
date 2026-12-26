@@ -678,14 +678,14 @@ def main():
 <meta property="og:site_name" content="Agent Fingerprints">
 <meta property="og:url" content="https://www.ddtripp.com/agent-fingerprints/dataset.html">
 <meta property="og:title" content="Agent Fingerprints — dataset">
-<meta property="og:description" content="Browse the open dataset of AI agent fingerprints: user agents, IP feeds, TLS/JA4 and MCP client identity, one sourced record per agent.">
+<meta property="og:description" content="Browse the open dataset of AI agent fingerprints: user agents, IP feeds, TLS/JA4 and Web Bot Auth, one sourced record per agent.">
 <meta property="og:image" content="https://www.ddtripp.com/agent-fingerprints/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A glass disc etched with a glowing amber fingerprint that dissolves into a network of connected nodes">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agent Fingerprints — dataset">
-<meta name="twitter:description" content="Browse the open dataset of AI agent fingerprints: user agents, IP feeds, TLS/JA4 and MCP client identity, one sourced record per agent.">
+<meta name="twitter:description" content="Browse the open dataset of AI agent fingerprints: user agents, IP feeds, TLS/JA4 and Web Bot Auth, one sourced record per agent.">
 <meta name="twitter:image" content="https://www.ddtripp.com/agent-fingerprints/og-image.jpg">
 <style>{CSS}</style></head><body>
 <div class="wrap">
@@ -693,7 +693,7 @@ def main():
 <header class="page">
 <h1>Agent Fingerprints</h1>
 <p class="tagline">An open dataset of fingerprints for AI agent traffic, one record per agent,
-joining every public signal that identifies it: user agents, IP ranges, TLS, Web Bot Auth, and MCP identity.</p>
+joining the public signals that identify it: user agents, IP ranges, TLS and Web Bot Auth. The MCP column is empty until a client is captured.</p>
 <p class="tagline" style="margin-top:-8px"><a href="agentdex.html">Agentdex: how much of the agent landscape is covered &rarr;</a></p>
 <div class="stats">
 <span><strong>{len(records)}</strong> records</span>
