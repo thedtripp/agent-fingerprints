@@ -11,6 +11,7 @@ from unittest import mock
 from helpers import ROOT, TempRepo, load_records, record  # noqa: F401
 import build_agentdex as dex
 import build_preview
+import carry_refresh
 import import_census as census
 import snapshot_feeds as snap
 import stale_report
@@ -290,6 +291,62 @@ class FeedHistory(unittest.TestCase):
                 mock.patch("builtins.print"):
             self.assertEqual(snap.main(), 0)
         return json.loads((root / "data" / "ip-history.json").read_text())
+
+    def test_an_unmerged_refresh_is_carried_over(self):
+        import validate
+        rid = "openai-gptbot"
+
+        def feeds(repo, extra):
+            """Serve every feed as in the repo, GPTBot's with one more prefix."""
+            by_url = {}
+            for r in repo.records():
+                ip = (r.get("identity") or {}).get("ip_ranges") or {}
+                if ip.get("feed_url"):
+                    by_url.setdefault(ip["feed_url"], (repo.root / ip["snapshot_file"]).read_bytes())
+                if r["id"] == rid:
+                    url = ip["feed_url"]
+            doc = json.loads(by_url[url])
+            doc["prefixes"].append({"ipv4Prefix": extra})
+            return {**by_url, url: json.dumps(doc).encode()}.__getitem__
+
+        def history(repo):
+            return json.loads((repo.root / "data" / "ip-history.json").read_text())["feeds"]
+
+        with TempRepo() as pending, TempRepo() as main:
+            before = history(main)
+            latest = max(d for entries in before.values() for e in entries for d in e["confirmed"])
+            days = [(datetime.date.fromisoformat(latest) + datetime.timedelta(days=n)).isoformat() for n in (1, 2)]
+            self.run_refresh(pending.root, feeds(pending, "192.0.2.0/25"), days[0])
+
+            # A record edited on main meanwhile keeps the edit; a changed feed is not carried.
+            records = main.records()
+            moved = next(r for r in records if r["id"] == "google-googlebot")
+            moved["identity"]["ip_ranges"]["feed_url"] = "https://example.com/new.json"
+            next(r for r in records if r["id"] == rid)["purpose"] = "edited on main"
+            main.write(records)
+
+            _, problems = carry_refresh.carry(main.root, pending.root)
+            self.assertEqual(problems, ["google-googlebot: NOT CARRIED (the record's feed has changed)"])
+            self.assertEqual(history(main)["google-googlebot"], before["google-googlebot"])
+            self.assertEqual(next(r for r in main.records() if r["id"] == rid)["purpose"], "edited on main")
+            self.assertEqual(validate.check(main.root)[0], [])
+
+            # The next day's run adds to the carried day instead of replacing it.
+            self.run_refresh(main.root, feeds(main, "192.0.2.128/25"), days[1])
+            self.assertEqual([(e["first_seen"], e["confirmed"]) for e in history(main)[rid]],
+                             [(e["first_seen"], e["confirmed"]) for e in before[rid]] + [(d, [d]) for d in days])
+            self.assertEqual(history(main)["anthropic-claudebot"][-1]["confirmed"][-2:], days)
+            self.assertEqual(validate.check(main.root)[0], [])
+
+            # Once main holds the pending history, there is nothing to carry.
+            self.assertEqual(carry_refresh.carry(main.root, pending.root)[0], [])
+
+    def test_a_diverged_history_is_not_carried(self):
+        a, b = ({"file": f, "first_seen": f, "confirmed": [f]} for f in "ab")
+        self.assertTrue(carry_refresh.continues([a], [a, b]))
+        self.assertFalse(carry_refresh.continues([a, b], [a]))
+        self.assertFalse(carry_refresh.continues([a], [b]))
+        self.assertFalse(carry_refresh.continues([dict(a, confirmed=["a", "c"])], [a]))
 
     def test_refresh_confirms_unchanged_and_appends_changed(self):
         from helpers import TempRepo

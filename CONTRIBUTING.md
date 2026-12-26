@@ -104,7 +104,7 @@ Both commands should pass on a fresh clone.
 
 ## Feed refreshes
 
-You don't need to refresh feeds by hand. Every Monday the `Refresh IP feeds` workflow opens a pull request with any feed changes (see the README, "Feed refresh"). If you notice that a feed has moved or disappeared, open an issue or a pull request that changes `feed_url`, and link the vendor's announcement.
+You don't need to refresh feeds by hand. Every day the `Refresh IP feeds` workflow adds any feed changes to one open pull request (see the README, "Feed refresh"). If you notice that a feed has moved or disappeared, open an issue or a pull request that changes `feed_url`, and link the vendor's announcement.
 
 ## Code changes to the tools
 
