@@ -444,7 +444,7 @@ def main():
     args = parser.parse_args()
 
     records = json.loads(DATA_PATH.read_text())
-    history = load_history()
+    history = load_history(HISTORY_PATH)
     changed_history = False
     cache = {}
     failures = []

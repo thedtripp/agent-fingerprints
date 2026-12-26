@@ -1,8 +1,13 @@
 name: Refresh IP feeds
 
-# Weekly: fetch every vendor IP feed, rebuild docs/, run the same checks as
+# Daily: fetch every vendor IP feed, rebuild docs/, run the same checks as
 # ci.yml, and open (or update) one pull request with the result. Nothing is
 # pushed to main: the owner reviews and merges the pull request.
+#
+# There is one refresh pull request, on the branch feeds/refresh. While it is
+# open, each run adds its day to it, so it can be merged at any time and no
+# day's confirmations or snapshots are lost. Closing it unmerged discards what
+# it holds: the next run starts again from main.
 #
 # A feed that cannot be fetched or parsed fails this workflow (GitHub emails
 # the owner) and no pull request is opened, so a refresh never silently drops
@@ -16,7 +21,7 @@ name: Refresh IP feeds
 # ci.yml does not run on them; this job runs its checks itself.
 on:
   schedule:
-    - cron: "23 5 * * 1" # Mondays 05:23 UTC
+    - cron: "23 5 * * *" # daily, 05:23 UTC
   workflow_dispatch:
     inputs:
       allow_large_drop:
@@ -38,12 +43,37 @@ jobs:
     timeout-minutes: 15
     env:
       GH_TOKEN: ${{ github.token }}
+      BRANCH: feeds/refresh
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
+
+      - name: Carry over the unmerged refresh
+        run: |
+          set -o pipefail
+          # Forks can use the same branch name; only this repo's counts.
+          prs="$(gh pr list --head "$BRANCH" --base main --state all --limit 200 \
+            --json state,number,headRefOid,isCrossRepository \
+            --jq '.[] | select(.isCrossRepository | not) | "\(.state) \(.number) \(.headRefOid)"')"
+          pr="$(awk '$1 == "OPEN" {print $2; exit}' <<< "$prs")"
+          echo "PR=${pr}" >> "$GITHUB_ENV"
+          tip="$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)"
+          [ -n "$tip" ] || exit 0
+          # No open pull request: a branch tip that a pull request ended on was
+          # merged or discarded. Any other tip was pushed by a run that then
+          # failed to open its pull request, so its days are still pending.
+          if [ -z "$pr" ] && grep -q " $tip\$" <<< "$prs"; then exit 0; fi
+          git fetch --depth=1 origin "$BRANCH"
+          git worktree add --detach "$RUNNER_TEMP/pending" FETCH_HEAD
+          # A conflict stops the run here, so the pending days stay on the branch.
+          if ! python3 tools/carry_refresh.py "$RUNNER_TEMP/pending" | tee "$RUNNER_TEMP/carry.log"; then
+            grep CONFLICT "$RUNNER_TEMP/carry.log" | sed 's/^/::error title=Pending refresh not carried over::/' || true
+            echo "The pending days are still on $BRANCH. Merge its pull request, resolving the conflict, or close it to discard them." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
 
       - name: Fetch vendor IP feeds
         env:
@@ -118,8 +148,6 @@ jobs:
 
       - name: Summarize changes
         id: summary
-        env:
-          ALLOW_LARGE_DROP: ${{ inputs.allow_large_drop }}
         run: |
           git add -A data/ docs/
           if git diff --cached --quiet; then
@@ -129,7 +157,7 @@ jobs:
           fi
           echo "changed=true" >> "$GITHUB_OUTPUT"
           python3 - "$RUNNER_TEMP/body.md" <<'PY'
-          import json, os, subprocess, sys
+          import json, subprocess, sys
           sys.path.insert(0, "tools")
           from snapshot_feeds import prefixes_of
 
@@ -139,6 +167,12 @@ jobs:
           old = {r["id"]: r for r in json.loads(show("data/agents.json"))}
           new = json.load(open("data/agents.json"))
           drift, confirmed = [], []
+
+          def days(history):
+              return {d for entries in history["feeds"].values() for e in entries for d in e["confirmed"]}
+
+          checked = sorted(days(json.load(open("data/ip-history.json")))
+                           - days(json.loads(show("data/ip-history.json"))))
           for rec in new:
               ip = (rec.get("identity") or {}).get("ip_ranges") or {}
               if not ip.get("feed_url"):
@@ -149,23 +183,26 @@ jobs:
                   now = prefixes_of(open(ip["snapshot_file"], "rb").read())
                   try:
                       was = prefixes_of(show(before["snapshot_file"]))
+                      large = len(was - now) > 0.25 * len(was)
                       drift.append(f"- `{rid}`: +{len(now - was)} / -{len(was - now)} prefixes "
-                                   f"({len(now)} now), `{ip['snapshot_file']}`")
+                                   f"({len(now)} now), `{ip['snapshot_file']}`"
+                                   + (" **Lost more than 25%: check the vendor's feed before merging.**"
+                                      if large else ""))
                   except Exception:
                       drift.append(f"- `{rid}`: new snapshot ({len(now)} prefixes), `{ip['snapshot_file']}`")
               elif ip.get("checked_on") != before.get("checked_on"):
                   confirmed.append(f"`{rid}`")
 
-          lines = ["Weekly refresh of the vendor IP feeds by `.github/workflows/refresh-feeds.yml`.", ""]
+          lines = ["Refresh of the vendor IP feeds by `.github/workflows/refresh-feeds.yml`, compared with main.",
+                   "Each daily run adds to this pull request until it is merged; closing it unmerged "
+                   "discards the days it holds.", "",
+                   f"Days added: {', '.join(checked) or 'none'}.", ""]
           if drift:
               lines += ["### Feeds whose prefixes changed", ""] + drift + [""]
           else:
               lines += ["No feed changed its prefixes.", ""]
           if confirmed:
               lines += ["### Re-confirmed unchanged (only `checked_on` moved)", "", ", ".join(confirmed), ""]
-          if os.environ.get("ALLOW_LARGE_DROP") == "true":
-              lines += ["**Run with `allow_large_drop`:** feeds were allowed to lose more than 25% of "
-                        "their prefixes. Check each drift line above against the vendor's feed before merging.", ""]
           lines += [
               "Every feed was fetched successfully. `tools/validate.py`, the unit tests and the "
               "docs rebuild check passed in the workflow run (CI does not run on pull requests "
@@ -181,29 +218,18 @@ jobs:
       - name: Open or update the pull request
         if: steps.summary.outputs.changed == 'true'
         run: |
-          branch="feeds/refresh-${DATE}"
           title="Refresh vendor IP feeds (${DATE})"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$branch"
+          git switch -c "$BRANCH"
           git commit -q -m "$title"
-          # The branch belongs to this workflow; a same-day re-run replaces it.
-          git push --force origin "$branch"
+          # The branch belongs to this workflow; its earlier days were carried over above.
+          git push --force origin "$BRANCH"
 
-          existing="$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number // empty')"
-          if [ -n "$existing" ]; then
-            gh pr edit "$existing" --title "$title" --body-file "$RUNNER_TEMP/body.md"
-            pr="$existing"
+          if [ -n "$PR" ] && [ "$(gh pr view "$PR" --json state --jq .state)" = OPEN ]; then
+            gh pr edit "$PR" --title "$title" --body-file "$RUNNER_TEMP/body.md"
           else
-            url="$(gh pr create --base main --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/body.md")"
-            pr="${url##*/}"
+            url="$(gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md")"
+            PR="${url##*/}"
           fi
-          echo "Pull request: #${pr}" >> "$GITHUB_STEP_SUMMARY"
-
-          # Close earlier refresh pull requests this one supersedes.
-          gh pr list --base main --state open --limit 100 --json number,headRefName \
-            --jq '.[] | select(.headRefName | startswith("feeds/refresh-")) | .number' |
-          while read -r num; do
-            [ "$num" = "$pr" ] && continue
-            gh pr close "$num" --delete-branch --comment "Superseded by #${pr}."
-          done
+          echo "Pull request: #${PR}" >> "$GITHUB_STEP_SUMMARY"

@@ -69,17 +69,17 @@ A record only enters the dataset with citable sources; agents nobody can source 
 
 ## Feed refresh
 
-Every Monday the `Refresh IP feeds` workflow (`.github/workflows/refresh-feeds.yml`, also runnable by hand from the Actions tab) runs `tools/snapshot_feeds.py`, rebuilds `docs/`, runs `tools/validate.py` and the tests, and opens a pull request on a `feeds/refresh-YYYY-MM-DD` branch. The pull request lists which feeds changed their prefixes and which were only re-confirmed (`checked_on` moved). It replaces any earlier refresh pull request that is still open. Nothing reaches `main` until a maintainer merges it, and merging also updates the Pages site.
+Every day the `Refresh IP feeds` workflow (`.github/workflows/refresh-feeds.yml`, also runnable by hand from the Actions tab) runs `tools/snapshot_feeds.py`, rebuilds `docs/`, runs `tools/validate.py` and the tests, and opens a pull request on the `feeds/refresh` branch. While that pull request is open, each run adds its day to it, so waiting to merge loses no confirmation or snapshot. It lists which feeds changed their prefixes and which were only re-confirmed (`checked_on` moved). Nothing reaches `main` until a maintainer merges it, and merging also updates the Pages site.
 
 If any feed cannot be fetched or parsed (after two retries), the workflow fails, GitHub emails the repository owner, and no pull request is opened, so a refresh never silently drops a feed. The same happens when a feed loses more than 25% of its snapshot's prefixes, or all of them: a vendor that answers with part of its list must not replace a good snapshot. The failed run names each feed in its error annotations and job summary. Run `python3 tools/snapshot_feeds.py --dry-run` locally to see which feed is failing.
 
-If a vendor really did withdraw that many ranges, check its feed, then run the workflow by hand (Actions > Refresh IP feeds > Run workflow) with **allow_large_drop** ticked. The pull request it opens says the override was used. Locally, `python3 tools/snapshot_feeds.py --max-drop 1` does the same. An empty feed fails either way.
+If a vendor really did withdraw that many ranges, check its feed, then run the workflow by hand (Actions > Refresh IP feeds > Run workflow) with **allow_large_drop** ticked. The pull request marks every feed that lost more than 25%. Locally, `python3 tools/snapshot_feeds.py --max-drop 1` does the same. An empty feed fails either way.
 
 Maintainers:
 
-- Merge the weekly refresh pull request. CI does not run on pull requests opened by GitHub Actions, so the workflow runs the same checks itself. To run CI on the pull request anyway, close and reopen it.
+- Merge the refresh pull request when convenient, about once a week: until then, `main` has the older `checked_on` dates. Closing it unmerged discards the days it holds, and the next run starts again from `main`. If its history contradicts `main`'s about a day, the run fails and leaves the branch as it was: merge the pull request, resolving the conflict, or close it. CI does not run on pull requests opened by GitHub Actions, so the workflow runs the same checks itself. To run CI on the pull request anyway, close and reopen it.
 - Enable Settings > Actions > General > Workflow permissions > "Allow GitHub Actions to create and approve pull requests". Without it, the workflow cannot open the pull request.
-- GitHub disables scheduled workflows in a public repository after 60 days without activity. Merging the weekly pull request counts as activity.
+- GitHub disables scheduled workflows in a public repository after 60 days without activity. Merging the refresh pull request counts as activity.
 
 ## Stale records
 

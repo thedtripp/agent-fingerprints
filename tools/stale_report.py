@@ -73,7 +73,7 @@ def report(stale, due_soon, today, due_within=DUE_WITHIN):
         "user agent you re-checked) to the day you did it. Nothing automated changes "
         "`last_verified`: a refreshed IP feed is not a person re-reading the docs.",
         "",
-        "Feed drift is reported separately, by the weekly pull request from "
+        "Feed drift is reported separately, by the pull request from "
         "`.github/workflows/refresh-feeds.yml`.",
     ]
     return "\n".join(lines) + "\n"
