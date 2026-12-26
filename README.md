@@ -77,7 +77,7 @@ If a vendor really did withdraw that many ranges, check its feed, then run the w
 
 Maintainers:
 
-- Merge the refresh pull request when convenient, about once a week: until then, `main` has the older `checked_on` dates. Closing it unmerged discards the days it holds, and the next run starts again from `main`. CI does not run on pull requests opened by GitHub Actions, so the workflow runs the same checks itself. To run CI on the pull request anyway, close and reopen it.
+- Merge the refresh pull request when convenient, about once a week: until then, `main` has the older `checked_on` dates. Closing it unmerged discards the days it holds, and the next run starts again from `main`. If its history contradicts `main`'s about a day, the run fails and leaves the branch as it was: merge the pull request, resolving the conflict, or close it. CI does not run on pull requests opened by GitHub Actions, so the workflow runs the same checks itself. To run CI on the pull request anyway, close and reopen it.
 - Enable Settings > Actions > General > Workflow permissions > "Allow GitHub Actions to create and approve pull requests". Without it, the workflow cannot open the pull request.
 - GitHub disables scheduled workflows in a public repository after 60 days without activity. Merging the refresh pull request counts as activity.
 

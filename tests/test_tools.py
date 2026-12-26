@@ -318,16 +318,11 @@ class FeedHistory(unittest.TestCase):
             days = [(datetime.date.fromisoformat(latest) + datetime.timedelta(days=n)).isoformat() for n in (1, 2)]
             self.run_refresh(pending.root, feeds(pending, "192.0.2.0/25"), days[0])
 
-            # A record edited on main meanwhile keeps the edit; a changed feed is not carried.
+            # A record edited on main meanwhile keeps the edit.
             records = main.records()
-            moved = next(r for r in records if r["id"] == "google-googlebot")
-            moved["identity"]["ip_ranges"]["feed_url"] = "https://example.com/new.json"
             next(r for r in records if r["id"] == rid)["purpose"] = "edited on main"
             main.write(records)
-
-            _, problems = carry_refresh.carry(main.root, pending.root)
-            self.assertEqual(problems, ["google-googlebot: NOT CARRIED (the record's feed has changed)"])
-            self.assertEqual(history(main)["google-googlebot"], before["google-googlebot"])
+            self.assertEqual(carry_refresh.carry(main.root, pending.root)[1], [])
             self.assertEqual(next(r for r in main.records() if r["id"] == rid)["purpose"], "edited on main")
             self.assertEqual(validate.check(main.root)[0], [])
 
@@ -341,12 +336,95 @@ class FeedHistory(unittest.TestCase):
             # Once main holds the pending history, there is nothing to carry.
             self.assertEqual(carry_refresh.carry(main.root, pending.root)[0], [])
 
-    def test_a_diverged_history_is_not_carried(self):
-        a, b = ({"file": f, "first_seen": f, "confirmed": [f]} for f in "ab")
-        self.assertTrue(carry_refresh.continues([a], [a, b]))
-        self.assertFalse(carry_refresh.continues([a, b], [a]))
-        self.assertFalse(carry_refresh.continues([a], [b]))
-        self.assertFalse(carry_refresh.continues([dict(a, confirmed=["a", "c"])], [a]))
+    def carry_gptbot(self, main_days, pending_days, repair=None):
+        """Carry GPTBot's pending history into main's and return the outcome.
+
+        Each argument maps days after the shared history to the feed that day:
+        "" for the shared snapshot's prefixes, else a prefix added to them.
+        repair edits the shared snapshot's text on main. Returns main's new
+        entries as {day: days confirmed}, the problems, and main's files.
+        """
+        import validate
+        rid = "openai-gptbot"
+        with TempRepo() as main, TempRepo() as pending:
+            start = json.loads((main.root / "data" / "ip-history.json").read_text())["feeds"][rid]
+            shared = start[-1]["file"]
+            base = datetime.date.fromisoformat(start[-1]["confirmed"][-1])
+            original = (main.root / shared).read_bytes()
+            for repo, observed in ((main, main_days), (pending, pending_days)):
+                for n, extra in observed.items():
+                    records = repo.records()
+                    ip = next(r for r in records if r["id"] == rid)["identity"]["ip_ranges"]
+                    doc = json.loads(original)
+                    if extra:
+                        doc["prefixes"].append({"ipv4Prefix": extra})
+                    current = snap.prefixes_of((repo.root / ip["snapshot_file"]).read_bytes())
+                    day, changed = (base + datetime.timedelta(days=n)).isoformat(), snap.prefixes_of(json.dumps(doc)) != current
+                    if changed:
+                        ip["snapshot_file"] = f"data/ip-snapshots/{rid}-{day}.json"
+                        (repo.root / ip["snapshot_file"]).write_text(json.dumps(doc))
+                    ip["checked_on"] = day
+                    history = snap.load_history(repo.root / "data" / "ip-history.json")
+                    snap.note_history(history, rid, ip["snapshot_file"], day, changed)
+                    (repo.root / "data" / "ip-history.json").write_text(snap.dump_history(history))
+                    repo.write(records)
+            if repair:
+                (main.root / shared).write_text(repair(original.decode()))
+            state = {f: f.read_bytes() for f in (main.root / "data").rglob("*") if f.is_file()}
+            _, problems = carry_refresh.carry(main.root, pending.root)
+            if problems:
+                self.assertEqual({f: f.read_bytes() for f in state}, state, "a conflict must change nothing")
+            self.assertEqual(validate.check(main.root)[0], [])
+            entries = json.loads((main.root / "data" / "ip-history.json").read_text())["feeds"][rid]
+            number = lambda d: (datetime.date.fromisoformat(d) - base).days
+            new = {number(e["first_seen"]): [number(d) for d in e["confirmed"]] for e in entries[len(start):]}
+            tail = [number(d) for d in entries[len(start) - 1]["confirmed"] if number(d) > 0]
+            return tail, new, problems, (main.root / shared).read_text()
+
+    def test_histories_that_both_moved_on_are_merged(self):
+        a, b = "192.0.2.0/25", "192.0.2.128/25"
+        for name, main_days, pending_days, tail, new in [
+                ("unchanged in both", {1: ""}, {2: "", 3: ""}, [1, 2, 3], {}),
+                ("both saw the same change", {1: a}, {2: a, 3: a}, [], {1: [1], 2: [2, 3]}),
+                ("pending saw it first", {2: a}, {1: a, 3: a}, [], {1: [1], 2: [2, 3]}),
+                ("different changes", {1: a}, {2: b}, [], {1: [1], 2: [2]}),
+                ("changed and back", {2: a}, {1: "", 3: ""}, [1], {2: [2], 3: [3]}),
+                ("same day, same prefixes", {1: a}, {1: a, 2: a}, [], {1: [1, 2]})]:
+            with self.subTest(name):
+                self.assertEqual(self.carry_gptbot(main_days, pending_days)[:3], (tail, new, []))
+
+    def test_conflicting_histories_change_nothing(self):
+        a, b = "192.0.2.0/25", "192.0.2.128/25"
+        for name, main_days, pending_days in [
+                ("one day, one file, two lists", {1: a}, {1: b, 2: b}),
+                ("one day, two files, two lists", {2: a}, {1: b, 2: b, 3: b})]:
+            with self.subTest(name):
+                problems = self.carry_gptbot(main_days, pending_days)[2]
+                self.assertEqual(len(problems), 1)
+                self.assertIn("openai-gptbot: CONFLICT", problems[0])
+
+    def test_a_snapshot_repaired_on_main_is_kept(self):
+        reformat = lambda text: json.dumps(json.loads(text)) + "\n\n"
+        for pending_days in ({1: ""}, {1: "192.0.2.0/25"}):
+            _, _, problems, text = self.carry_gptbot({}, pending_days, reformat)
+            self.assertEqual(problems, [])
+            self.assertTrue(text.endswith("\n\n"), "main's repair was undone")
+        # Days confirmed against prefixes that main has since corrected can't be claimed for the correction.
+        def correct(text):
+            doc = json.loads(text)
+            return json.dumps({**doc, "prefixes": doc["prefixes"][1:]})
+        self.assertIn("CONFLICT", self.carry_gptbot({}, {1: ""}, correct)[2][0])
+
+    def test_a_feed_changed_on_main_is_a_conflict(self):
+        with TempRepo() as main, TempRepo() as pending:
+            history = snap.load_history(pending.root / "data" / "ip-history.json")
+            history["feeds"]["openai-gptbot"][-1]["confirmed"].append("2099-01-01")
+            (pending.root / "data" / "ip-history.json").write_text(snap.dump_history(history))
+            records = main.records()
+            next(r for r in records if r["id"] == "openai-gptbot")["identity"]["ip_ranges"]["feed_url"] = "https://example.com/new.json"
+            main.write(records)
+            self.assertEqual(carry_refresh.carry(main.root, pending.root),
+                             ([], ["openai-gptbot: CONFLICT (the record's feed has changed)"]))
 
     def test_refresh_confirms_unchanged_and_appends_changed(self):
         from helpers import TempRepo

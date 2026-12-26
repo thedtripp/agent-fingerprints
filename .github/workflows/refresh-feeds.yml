@@ -51,18 +51,29 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements.txt
 
-      - name: Carry over the open refresh pull request
+      - name: Carry over the unmerged refresh
         run: |
           set -o pipefail
           # Forks can use the same branch name; only this repo's counts.
-          pr="$(gh pr list --head "$BRANCH" --base main --state open --json number,isCrossRepository \
-            --jq '[.[] | select(.isCrossRepository | not)][0].number // empty')"
+          prs="$(gh pr list --head "$BRANCH" --base main --state all --limit 200 \
+            --json state,number,headRefOid,isCrossRepository \
+            --jq '.[] | select(.isCrossRepository | not) | "\(.state) \(.number) \(.headRefOid)"')"
+          pr="$(awk '$1 == "OPEN" {print $2; exit}' <<< "$prs")"
           echo "PR=${pr}" >> "$GITHUB_ENV"
-          [ -n "$pr" ] || exit 0
+          tip="$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)"
+          [ -n "$tip" ] || exit 0
+          # No open pull request: a branch tip that a pull request ended on was
+          # merged or discarded. Any other tip was pushed by a run that then
+          # failed to open its pull request, so its days are still pending.
+          if [ -z "$pr" ] && grep -q " $tip\$" <<< "$prs"; then exit 0; fi
           git fetch --depth=1 origin "$BRANCH"
           git worktree add --detach "$RUNNER_TEMP/pending" FETCH_HEAD
-          python3 tools/carry_refresh.py "$RUNNER_TEMP/pending" | tee "$RUNNER_TEMP/carry.log"
-          grep 'NOT CARRIED' "$RUNNER_TEMP/carry.log" | sed 's/^/::warning title=Pending refresh::/' || true
+          # A conflict stops the run here, so the pending days stay on the branch.
+          if ! python3 tools/carry_refresh.py "$RUNNER_TEMP/pending" | tee "$RUNNER_TEMP/carry.log"; then
+            grep CONFLICT "$RUNNER_TEMP/carry.log" | sed 's/^/::error title=Pending refresh not carried over::/' || true
+            echo "The pending days are still on $BRANCH. Merge its pull request, resolving the conflict, or close it to discard them." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
 
       - name: Fetch vendor IP feeds
         env:
